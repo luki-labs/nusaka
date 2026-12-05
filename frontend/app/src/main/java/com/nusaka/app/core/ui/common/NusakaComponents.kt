@@ -275,7 +275,7 @@ fun NusakaTextField(
 @Composable
 fun StatPill(
     icon: NusakaIcon, value: String, bg: Color, depth: Color, valueColor: Color,
-    iconColor: Color = Color.Unspecified, onClick: (() -> Unit)? = null, description: String? = null,
+    onClick: (() -> Unit)? = null, description: String? = null,
 ) {
     DepthSurface(
         modifier = Modifier
@@ -284,7 +284,7 @@ fun StatPill(
         color = bg, depthColor = depth, shape = CircleShape, depth = 3.dp, onClick = onClick,
     ) {
         Row(Modifier.padding(start = 8.dp, end = 10.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            NIcon(icon, size = 20.dp, tint = iconColor)
+            NIcon(icon, size = 22.dp)
             Spacer(Modifier.width(4.dp))
             Text(value, style = T.Stat, color = valueColor, maxLines = 1, softWrap = false)
         }
@@ -338,7 +338,7 @@ fun StatsBar(
                     onClick = onStreakClick, description = "${stats.currentStreak} hari beruntun")
                 StatPill(NusakaIcons.Energy, "${stats.energy}", C.EnergySoft, C.EnergyDepth, C.TextPrimary,
                     onClick = onEnergyClick, description = "${stats.energy} energi")
-                StatPill(NusakaIcons.Gem, "${stats.gems}", C.GemSoft, C.GemDepth, C.DangerText, iconColor = C.Gem, onClick = onGemsClick,
+                StatPill(NusakaIcons.Gem, "${stats.gems}", C.GemSoft, C.GemDepth, C.DangerText, onClick = onGemsClick,
                     description = "${stats.gems} permata" + if (onGemsClick != null) ", buka toko" else "")
             }
         }

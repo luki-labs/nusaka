@@ -260,7 +260,7 @@ private fun StatePill(story: Story, c: CoverStyle) {
     ) {
         when {
             !story.isUnlocked -> {
-                NIcon(NusakaIcons.Gem, size = 14.dp, tint = C.Gem)
+                NIcon(NusakaIcons.Gem, size = 16.dp)
                 Spacer(Modifier.width(3.dp))
                 Text("${story.unlockPrice}", style = T.CaptionBold, color = C.DangerText)
             }

@@ -27,6 +27,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -143,8 +144,8 @@ private fun DailyRewardFab(
                 } else {
                     NIcon(
                         NusakaIcons.Gift,
-                        size = 26.dp,
-                        tint = if (active) C.TextPrimary else C.TextSecondary,
+                        size = 28.dp,
+                        modifier = if (active) Modifier else Modifier.alpha(0.45f),
                     )
                 }
             }
@@ -323,16 +324,16 @@ private fun QuestRewards(q: Quest) {
             ).joinToString(", ")
         },
     ) {
-        if (q.rewardGems > 0) RewardItem(NusakaIcons.Gem, "${q.rewardGems}", C.DangerText, C.Gem)
-        if (q.rewardXp > 0) RewardItem(NusakaIcons.Xp, "${q.rewardXp} XP", C.TextPrimary, Color.Unspecified)
-        if (q.rewardEnergy > 0) RewardItem(NusakaIcons.Energy, "${q.rewardEnergy}", C.TextPrimary, Color.Unspecified)
+        if (q.rewardGems > 0) RewardItem(NusakaIcons.Gem, "${q.rewardGems}", C.DangerText)
+        if (q.rewardXp > 0) RewardItem(NusakaIcons.Xp, "${q.rewardXp} XP", C.TextPrimary)
+        if (q.rewardEnergy > 0) RewardItem(NusakaIcons.Energy, "${q.rewardEnergy}", C.TextPrimary)
     }
 }
 
 @Composable
-private fun RewardItem(icon: NusakaIcon, text: String, color: Color, tint: Color) {
+private fun RewardItem(icon: NusakaIcon, text: String, color: Color) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        NIcon(icon, size = 16.dp, tint = tint)
+        NIcon(icon, size = 18.dp)
         Spacer(Modifier.width(4.dp))
         Text(text, style = T.CaptionBold, color = color)
     }

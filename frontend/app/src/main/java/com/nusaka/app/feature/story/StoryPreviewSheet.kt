@@ -114,7 +114,7 @@ internal fun StoryPreviewSheet(
             if (!story.isUnlocked) {
                 NusakaButton(
                     "Buka cerita (${story.unlockPrice})", onClick = onUnlock, loading = unlocking,
-                    leading = { NIcon(NusakaIcons.Gem, size = 20.dp, tint = C.Gem) },
+                    leading = { NIcon(NusakaIcons.Gem, size = 20.dp) },
                 )
             } else {
                 Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(12.dp)) {

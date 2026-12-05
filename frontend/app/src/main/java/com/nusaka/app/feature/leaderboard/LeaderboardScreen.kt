@@ -159,7 +159,7 @@ private fun PodiumSpot(e: LeaderboardEntry, medal: Medal, avatar: Dp, modifier: 
         modifier.clearAndSetSemantics { contentDescription = rowDescription(e) },
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        if (e.rank == 1) NIcon(NusakaIcons.Trophy, size = 28.dp, tint = C.PrimaryDepth)
+        if (e.rank == 1) NIcon(NusakaIcons.Trophy, size = 28.dp)
         Spacer(Modifier.height(6.dp))
         Box(contentAlignment = Alignment.BottomCenter) {
             Box(
@@ -231,7 +231,7 @@ private fun StreakChip(days: Int, onColor: Boolean = false) {
         Modifier.clip(CircleShape).background(if (onColor) C.Surface else C.StreakSoft).padding(horizontal = 8.dp, vertical = 3.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        NIcon(NusakaIcons.Streak, size = 14.dp, tint = C.Streak)
+        NIcon(NusakaIcons.Streak, size = 16.dp)
         Spacer(Modifier.width(3.dp))
         Text("$days", style = T.CaptionBold, color = C.TextPrimary)
     }

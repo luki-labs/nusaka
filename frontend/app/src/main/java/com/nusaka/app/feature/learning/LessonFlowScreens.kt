@@ -13,7 +13,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -54,7 +53,7 @@ internal fun NoEnergyView(vm: LessonViewModel, onClose: () -> Unit, onOpenShop: 
                     description = "${vm.energy} energi",
                 )
                 StatPill(
-                    NusakaIcons.Gem, "${vm.gems}", C.GemSoft, C.GemDepth, C.DangerText, iconColor = C.Gem,
+                    NusakaIcons.Gem, "${vm.gems}", C.GemSoft, C.GemDepth, C.DangerText,
                     description = "${vm.gems} permata",
                 )
             }
@@ -64,7 +63,7 @@ internal fun NoEnergyView(vm: LessonViewModel, onClose: () -> Unit, onOpenShop: 
             val item = vm.refill
             if (item != null && vm.gems >= item.price) {
                 NusakaButton("${item.name} (${item.price})", onClick = vm::buyRefill, loading = vm.buying, style = ButtonStyle.Secondary,
-                    leading = { NIcon(NusakaIcons.Gem, size = 18.dp, tint = C.TextPrimary) })
+                    leading = { NIcon(NusakaIcons.Gem, size = 20.dp) })
             } else {
                 NusakaButton("Lihat Toko", onClick = onOpenShop, style = ButtonStyle.Secondary)
             }
@@ -103,9 +102,7 @@ internal fun StreakView(vm: LessonViewModel, onContinue: () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Spacer(Modifier.weight(1f))
-        Box(Modifier.size(120.dp).clip(CircleShape).background(C.Surface.copy(alpha = 0.25f)), contentAlignment = Alignment.Center) {
-            NIcon(NusakaIcons.Streak, size = 84.dp)
-        }
+        NIcon(NusakaIcons.Streak, size = 108.dp)
         Text("$days", style = T.H1.copy(fontSize = 96.sp, lineHeight = 100.sp), color = C.TextPrimary,
             modifier = Modifier.semantics { contentDescription = "$days hari beruntun" })
         Text("hari beruntun", style = T.H3, color = C.TextPrimary)

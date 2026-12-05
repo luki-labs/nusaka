@@ -26,7 +26,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -76,14 +75,16 @@ fun ProfileScreen(onOpenShop: () -> Unit, onOpenSettings: () -> Unit, vm: Profil
 
             SectionTitle("Statistik", pagePad)
             Row(pagePad.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                StatTile(NusakaIcons.Streak, "${user.stats.currentStreak}", "Hari beruntun", C.StreakSoft, Modifier.weight(1f))
-                StatTile(NusakaIcons.Xp, "${user.stats.xp}", "Total XP", C.PrimarySoft, Modifier.weight(1f))
+                StatTile(NusakaIcons.Streak, "${user.stats.currentStreak}", "Hari beruntun", Modifier.weight(1f))
+                StatTile(NusakaIcons.Xp, "${user.stats.xp}", "Total XP", Modifier.weight(1f))
             }
             Spacer(Modifier.height(12.dp))
             Row(pagePad.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                StatTile(NusakaIcons.Book, "${data.storiesDone ?: 0}", "Cerita selesai", C.Subtle, Modifier.weight(1f), tint = C.TextPrimary)
-                StatTile(NusakaIcons.Gem, "${user.stats.gems}", "Permata", C.GemSoft, Modifier.weight(1f), tint = C.Gem,
-                    onClick = onOpenShop, clickLabel = "Buka toko")
+                StatTile(NusakaIcons.Book, "${data.storiesDone ?: 0}", "Cerita selesai", Modifier.weight(1f))
+                StatTile(
+                    NusakaIcons.Gem, "${user.stats.gems}", "Permata", Modifier.weight(1f),
+                    onClick = onOpenShop, clickLabel = "Buka toko",
+                )
             }
 
             if (data.week.isNotEmpty()) {
@@ -143,9 +144,9 @@ private fun WeeklyStreakCard(days: List<WeekDay>, modifier: Modifier = Modifier)
 private fun WeekDayCircle(state: WeekDay.State) {
     when (state) {
         WeekDay.State.DONE -> Box(
-            Modifier.size(34.dp).clip(CircleShape).background(C.Streak),
+            Modifier.size(34.dp),
             contentAlignment = Alignment.Center,
-        ) { NIcon(NusakaIcons.Streak, size = 18.dp, tint = C.OnColor) }
+        ) { NIcon(NusakaIcons.Streak, size = 30.dp) }
         WeekDay.State.TODAY -> Box(
             Modifier.size(34.dp).clip(CircleShape).background(C.PrimarySoft),
             contentAlignment = Alignment.Center,
@@ -196,18 +197,16 @@ private fun AchievementCard(achievement: Achievement, modifier: Modifier = Modif
 
 @Composable
 private fun StatTile(
-    icon: NusakaIcon, value: String, label: String, soft: Color, modifier: Modifier,
-    tint: Color = Color.Unspecified, onClick: (() -> Unit)? = null, clickLabel: String? = null,
+    icon: NusakaIcon, value: String, label: String, modifier: Modifier,
+    onClick: (() -> Unit)? = null, clickLabel: String? = null,
 ) {
     NusakaCard(
         modifier.semantics(mergeDescendants = true) { clickLabel?.let { contentDescription = "$value $label. $it" } },
         onClick = onClick,
     ) {
         Row(Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(40.dp).clip(CircleShape).background(soft), contentAlignment = Alignment.Center) {
-                NIcon(icon, size = 22.dp, tint = tint)
-            }
-            Spacer(Modifier.width(10.dp))
+            NIcon(icon, size = 32.dp)
+            Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(value, style = T.Stat)
                 Text(label, style = T.Caption, color = C.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)

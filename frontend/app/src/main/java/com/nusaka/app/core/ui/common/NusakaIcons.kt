@@ -38,8 +38,6 @@ object NusakaIcons {
     val Lock = NusakaIcon(R.drawable.icon_lock)
     val Gift = NusakaIcon(R.drawable.icon_gift)
     val Book = NusakaIcon(R.drawable.icon_book)
-    val Story = NusakaIcon(R.drawable.icon_story)
-    val Target = NusakaIcon(R.drawable.icon_target)
     val Timer = NusakaIcon(R.drawable.icon_timer)
     val Trophy = NusakaIcon(R.drawable.icon_trophy)
 

@@ -102,7 +102,7 @@ private fun DownloadRow(story: DownloadedStory, onOpen: () -> Unit, onRemove: ()
                         modifier = Modifier.fillMaxSize(),
                     )
                 } else {
-                    NIcon(NusakaIcons.Book, size = 24.dp, tint = C.TextPrimary)
+                    NIcon(NusakaIcons.Book, size = 28.dp)
                 }
             }
             Spacer(Modifier.width(12.dp))

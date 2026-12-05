@@ -20,12 +20,10 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.nusaka.app.core.model.WeekDay
 import com.nusaka.app.core.ui.common.*
 import com.nusaka.app.core.ui.theme.NusakaColors as C
 import com.nusaka.app.core.ui.theme.NusakaDimens as D
 import com.nusaka.app.core.ui.theme.NusakaType as T
-import java.time.LocalDate
 
 @Composable
 internal fun LessonLoading(text: String) = MascotLoading(text)
@@ -98,7 +96,7 @@ internal fun ResultView(vm: LessonViewModel, onContinue: () -> Unit) {
 internal fun StreakView(vm: LessonViewModel, onContinue: () -> Unit) {
     val days = vm.result?.stats?.currentStreak ?: 0
     Column(
-        Modifier.fillMaxSize().background(C.Secondary).statusBarsPadding().navigationBarsPadding().padding(D.ScreenMargin),
+        Modifier.fillMaxSize().background(C.Page).statusBarsPadding().navigationBarsPadding().padding(D.ScreenMargin),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Spacer(Modifier.weight(1f))
@@ -107,29 +105,11 @@ internal fun StreakView(vm: LessonViewModel, onContinue: () -> Unit) {
             modifier = Modifier.semantics { contentDescription = "$days hari beruntun" })
         Text("hari beruntun", style = T.H3, color = C.TextPrimary)
         Spacer(Modifier.height(24.dp))
-        Row(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(D.RadiusLg)).background(C.Surface).padding(
-                vertical = 14.dp,
-                horizontal = 10.dp,
-            ),
-            horizontalArrangement = Arrangement.SpaceEvenly,
-        ) {
-            vm.week.forEach { d ->
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(d.label, style = T.Caption, color = if (d.date == LocalDate.now()) C.SecondaryText else C.TextSecondary)
-                    Spacer(Modifier.height(6.dp))
-                    if (d.state == WeekDay.State.DONE) {
-                        Box(Modifier.size(30.dp).clip(CircleShape).background(C.Secondary), contentAlignment = Alignment.Center) {
-                            NIcon(NusakaIcons.Check, size = 16.dp, tint = C.OnColor)
-                        }
-                    } else Box(Modifier.size(30.dp).clip(CircleShape).background(C.Subtle))
-                }
-            }
-        }
+        if (vm.week.isNotEmpty()) WeeklyStreakCard(vm.week)
         Spacer(Modifier.height(20.dp))
-        Text("Garu bangga! Lanjut lagi besok, ya.", style = T.Body, color = C.TextPrimary, textAlign = TextAlign.Center)
+        Text("Garu bangga! Lanjut lagi besok, ya.", style = T.Body, color = C.TextSecondary, textAlign = TextAlign.Center)
         Spacer(Modifier.weight(1f))
-        NusakaButton("Lanjut", onClick = onContinue, style = ButtonStyle.Tertiary)
+        NusakaButton("Lanjut", onClick = onContinue)
     }
 }
 

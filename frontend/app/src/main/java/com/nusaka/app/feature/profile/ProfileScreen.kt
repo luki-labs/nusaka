@@ -34,7 +34,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
-import com.nusaka.app.core.model.WeekDay
 import com.nusaka.app.core.ui.common.*
 import com.nusaka.app.core.ui.theme.NusakaColors as C
 import com.nusaka.app.core.ui.theme.NusakaDimens as D
@@ -115,53 +114,6 @@ private fun SectionTitle(text: String, modifier: Modifier = Modifier) {
     Spacer(Modifier.height(D.SectionGap))
     Text(text, style = T.H4, modifier = modifier.semantics { heading() })
     Spacer(Modifier.height(12.dp))
-}
-
-@Composable
-private fun WeeklyStreakCard(days: List<WeekDay>, modifier: Modifier = Modifier) {
-    NusakaCard(modifier.fillMaxWidth()) {
-        Row(
-            Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 16.dp),
-            horizontalArrangement = Arrangement.SpaceEvenly,
-        ) {
-            days.forEach { day ->
-                Column(
-                    Modifier.weight(1f).semantics(mergeDescendants = true) {
-                        contentDescription = dayDescription(day)
-                    },
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Text(day.label, style = T.Caption, color = C.TextSecondary, maxLines = 1)
-                    Spacer(Modifier.height(8.dp))
-                    WeekDayCircle(day.state)
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun WeekDayCircle(state: WeekDay.State) {
-    when (state) {
-        WeekDay.State.DONE -> Box(
-            Modifier.size(34.dp),
-            contentAlignment = Alignment.Center,
-        ) { NIcon(NusakaIcons.Streak, size = 30.dp) }
-        WeekDay.State.TODAY -> Box(
-            Modifier.size(34.dp).clip(CircleShape).background(C.PrimarySoft),
-            contentAlignment = Alignment.Center,
-        ) { Box(Modifier.size(6.dp).clip(CircleShape).background(C.SecondaryText)) }
-        WeekDay.State.MISSED, WeekDay.State.FUTURE -> Box(
-            Modifier.size(34.dp).clip(CircleShape).background(C.Subtle),
-        )
-    }
-}
-
-private fun dayDescription(day: WeekDay): String = when (day.state) {
-    WeekDay.State.DONE -> "${day.label}: selesai"
-    WeekDay.State.TODAY -> "${day.label}: hari ini"
-    WeekDay.State.MISSED -> "${day.label}: belum"
-    WeekDay.State.FUTURE -> "${day.label}: mendatang"
 }
 
 @Composable

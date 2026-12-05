@@ -67,7 +67,7 @@ fun ShopScreen(onBack: () -> Unit, vm: ShopViewModel = hiltViewModel()) {
             Modifier.fillMaxWidth().padding(start = 8.dp, end = D.ScreenMargin, top = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            NusakaIconButton(NusakaIcons.Back, "Kembali", onBack, tint = C.TextPrimary)
+            NusakaIconButton(NusakaIcons.Back, "Kembali", onBack)
             Spacer(Modifier.width(4.dp))
             Text("Toko", style = T.H3, modifier = Modifier.weight(1f))
             (vm.state as? UiState.Success)?.data?.user?.stats?.gems?.let { gems ->

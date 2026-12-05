@@ -71,7 +71,7 @@ internal fun StoryPreviewSheet(
                     Box(
                         Modifier.align(Alignment.TopEnd).padding(12.dp).size(32.dp).clip(CircleShape).background(C.Surface),
                         contentAlignment = Alignment.Center,
-                    ) { NIcon(NusakaIcons.Lock, size = 16.dp, tint = C.TextSecondary) }
+                    ) { NIcon(NusakaIcons.Lock, size = 16.dp) }
                 }
             }
             Spacer(Modifier.height(16.dp))
@@ -136,7 +136,7 @@ private fun StatusLine(story: Story, downloading: Boolean) {
     }
     Spacer(Modifier.height(8.dp))
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) {
-        if (story.download != null && !downloading) { NIcon(NusakaIcons.Check, size = 14.dp, tint = C.SuccessStrong); Spacer(Modifier.width(4.dp)) }
+        if (story.download != null && !downloading) { NIcon(NusakaIcons.Check, size = 14.dp); Spacer(Modifier.width(4.dp)) }
         Text(text, style = T.Label, color = color)
     }
 }
@@ -157,10 +157,9 @@ private fun DownloadButton(story: Story, downloading: Boolean, onDownload: () ->
                 saved -> NIcon(
                     NusakaIcons.Check,
                     size = 24.dp,
-                    tint = C.OnColor,
                     contentDescription = "Tersimpan offline. Ketuk untuk menghapus",
                 )
-                else -> NIcon(NusakaIcons.Download, size = 24.dp, tint = C.TextPrimary, contentDescription = "Unduh untuk dibaca offline")
+                else -> NIcon(NusakaIcons.Download, size = 24.dp, contentDescription = "Unduh untuk dibaca offline")
             }
         }
     }

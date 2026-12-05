@@ -79,7 +79,7 @@ internal fun OfflineBadge(modifier: Modifier = Modifier) {
         modifier.clip(CircleShape).background(C.Success).padding(horizontal = 8.dp, vertical = 2.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        NIcon(NusakaIcons.Check, size = 12.dp, tint = C.SuccessDepth)
+        NIcon(NusakaIcons.Check, size = 12.dp)
         Spacer(Modifier.width(3.dp))
         Text("Offline", style = T.CaptionBold, color = C.SuccessDepth)
     }

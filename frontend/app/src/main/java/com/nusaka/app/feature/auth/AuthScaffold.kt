@@ -88,7 +88,7 @@ internal fun AuthHeroScaffold(
                     Box(Modifier.padding(start = 8.dp, top = 8.dp).size(48.dp)) {
                         if (onBack != null) {
                             Box(Modifier.align(Alignment.Center).size(40.dp).clip(CircleShape).background(C.Surface.copy(alpha = 0.85f)))
-                            NusakaIconButton(NusakaIcons.Back, "Kembali", onBack, tint = C.TextPrimary)
+                            NusakaIconButton(NusakaIcons.Back, "Kembali", onBack)
                         }
                     }
                     Row(

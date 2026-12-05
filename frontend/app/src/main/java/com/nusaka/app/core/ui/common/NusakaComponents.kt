@@ -30,6 +30,7 @@ import androidx.compose.material3.ripple
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.focus.FocusRequester
@@ -221,7 +222,7 @@ fun NusakaTextField(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 if (leadingIcon != null) {
-                    NIcon(leadingIcon, size = 20.dp, tint = if (focused) C.SecondaryText else C.TextPlaceholder)
+                    NIcon(leadingIcon, size = 20.dp)
                     Spacer(Modifier.width(12.dp))
                 }
                 Box(Modifier.weight(1f)) {
@@ -257,7 +258,6 @@ fun NusakaTextField(
                         NIcon(
                             if (showPassword) NusakaIcons.PasswordHide else NusakaIcons.PasswordShow,
                             size = 22.dp,
-                            tint = C.TextSecondary,
                             contentDescription = if (showPassword) "Sembunyikan kata sandi" else "Tampilkan kata sandi",
                         )
                     }
@@ -305,7 +305,7 @@ fun LanguagePill(name: String, onClick: (() -> Unit)? = null, modifier: Modifier
             Spacer(Modifier.width(8.dp))
             Text(name, style = T.Label, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
             Spacer(Modifier.width(6.dp))
-            NIcon(NusakaIcons.ChevronDown, size = 16.dp, tint = C.TextSecondary)
+            NIcon(NusakaIcons.ChevronDown, size = 16.dp)
         }
     }
 }
@@ -488,7 +488,7 @@ fun NusakaProgressBar(
 fun TopBar(title: String, onBack: (() -> Unit)?, modifier: Modifier = Modifier) {
     Row(modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
         if (onBack != null) {
-            NusakaIconButton(NusakaIcons.Back, "Kembali", onBack, tint = C.TextPrimary)
+            NusakaIconButton(NusakaIcons.Back, "Kembali", onBack)
             Spacer(Modifier.width(4.dp))
         }
         if (title.isNotEmpty()) Text(title, style = T.H3, modifier = Modifier.semantics { heading() })
@@ -556,7 +556,6 @@ fun NusakaIconButton(
     onClick: (() -> Unit)?,
     modifier: Modifier = Modifier,
     iconSize: Dp = 24.dp,
-    tint: Color = C.TextSecondary,
 ) {
     Box(
         modifier
@@ -565,7 +564,7 @@ fun NusakaIconButton(
             .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier),
         contentAlignment = Alignment.Center,
     ) {
-        NIcon(icon, size = iconSize, tint = if (onClick != null) tint else C.TextDisabled, contentDescription = contentDescription)
+        NIcon(icon, modifier = if (onClick != null) Modifier else Modifier.alpha(0.45f), size = iconSize, contentDescription = contentDescription)
     }
 }
 
@@ -642,7 +641,7 @@ fun FeedbackBar(
             Box(
                 Modifier.size(32.dp).clip(CircleShape).background(if (correct) C.SuccessStrong else C.DangerText),
                 contentAlignment = Alignment.Center,
-            ) { NIcon(if (correct) NusakaIcons.Check else NusakaIcons.Close, size = 18.dp, tint = C.OnColor) }
+            ) { NIcon(if (correct) NusakaIcons.Check else NusakaIcons.Close, size = 18.dp) }
             Spacer(Modifier.width(12.dp))
             Column {
                 Text(

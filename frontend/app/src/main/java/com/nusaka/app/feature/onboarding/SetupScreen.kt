@@ -114,7 +114,7 @@ private fun SetupHeader(step: Int, onBack: () -> Unit) {
         Modifier.fillMaxWidth().padding(start = 8.dp, end = D.ScreenMargin, top = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        NusakaIconButton(NusakaIcons.Back, "Kembali", onBack, tint = C.TextPrimary)
+        NusakaIconButton(NusakaIcons.Back, "Kembali", onBack)
         Spacer(Modifier.width(4.dp))
         NusakaProgressBar((step + 1) / STEPS.toFloat(), Modifier.weight(1f))
         Spacer(Modifier.width(12.dp))
@@ -168,7 +168,7 @@ private fun OptionCard(title: String, subtitle: String?, selected: Boolean, onCl
                 Text(title, style = T.BodyBold)
                 if (subtitle != null) Text(subtitle, style = T.Caption, color = C.TextSecondary)
             }
-            if (selected) NIcon(NusakaIcons.Check, size = 20.dp, tint = C.SecondaryText, contentDescription = "Dipilih")
+            if (selected) NIcon(NusakaIcons.Check, size = 20.dp, contentDescription = "Dipilih")
         }
     }
 }

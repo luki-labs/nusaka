@@ -244,7 +244,7 @@ private fun BookCover(story: Story, c: CoverStyle) {
                 Modifier.align(Alignment.TopEnd).padding(6.dp).size(26.dp).clip(CircleShape).background(C.Surface),
                 contentAlignment = Alignment.Center,
             ) {
-                NIcon(NusakaIcons.Lock, size = 14.dp, tint = C.TextSecondary)
+                NIcon(NusakaIcons.Lock, size = 14.dp)
             }
         }
     }
@@ -266,7 +266,7 @@ private fun StatePill(story: Story, c: CoverStyle) {
             }
             story.isInProgress -> Text("Halaman ${story.lastReadPage ?: 1}/${story.pageCount}", style = T.CaptionBold, color = c.ink)
             else -> {
-                NIcon(NusakaIcons.Download, size = 14.dp, tint = c.ink)
+                NIcon(NusakaIcons.Download, size = 14.dp)
                 Spacer(Modifier.width(4.dp))
                 Text("Tersimpan", style = T.CaptionBold, color = c.ink)
             }
@@ -282,7 +282,7 @@ private fun DownloadsButton(count: Int, onClick: () -> Unit, modifier: Modifier 
             color = C.Surface, depthColor = C.DepthNeutral, shape = CircleShape, depth = 4.dp,
             border = BorderStroke(2.dp, C.DepthNeutral), onClick = onClick,
         ) {
-            Box(Modifier.size(52.dp), contentAlignment = Alignment.Center) { NIcon(NusakaIcons.Download, size = 24.dp, tint = C.TextPrimary) }
+            Box(Modifier.size(52.dp), contentAlignment = Alignment.Center) { NIcon(NusakaIcons.Download, size = 24.dp) }
         }
         if (count > 0) {
             Box(

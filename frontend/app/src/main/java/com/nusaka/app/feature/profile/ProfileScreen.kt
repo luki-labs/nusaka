@@ -54,7 +54,7 @@ fun ProfileScreen(onOpenShop: () -> Unit, onOpenSettings: () -> Unit, vm: Profil
         ) {
             Row(pagePad, verticalAlignment = Alignment.CenterVertically) {
                 Text("Profil", style = T.H2, modifier = Modifier.weight(1f).semantics { heading() })
-                NusakaIconButton(NusakaIcons.Settings, "Pengaturan", onOpenSettings, tint = C.TextPrimary)
+                NusakaIconButton(NusakaIcons.Settings, "Pengaturan", onOpenSettings)
             }
             Spacer(Modifier.height(12.dp))
 
@@ -163,7 +163,7 @@ private fun StatTile(
                 Text(value, style = T.Stat)
                 Text(label, style = T.Caption, color = C.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            if (onClick != null) NIcon(NusakaIcons.ChevronRight, size = 16.dp, tint = C.TextSecondary)
+            if (onClick != null) NIcon(NusakaIcons.ChevronRight, size = 16.dp)
         }
     }
 }

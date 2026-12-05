@@ -187,7 +187,7 @@ private fun WeeklyQuestCard(q: Quest, claiming: Boolean, onClaim: () -> Unit) {
                     )
                     Spacer(Modifier.height(2.dp))
                     QuestProgressTrack(q, countColor = C.OnColor)
-                    q.resetsAt?.let { ResetTimer(it, tint = C.OnColor.copy(alpha = 0.85f)) }
+                    q.resetsAt?.let { ResetTimer(it, textColor = C.OnColor.copy(alpha = 0.85f)) }
                 }
                 Spacer(Modifier.width(8.dp))
                 GaruWithFlag(Modifier.size(112.dp))
@@ -217,7 +217,7 @@ private fun WeeklyQuestCard(q: Quest, claiming: Boolean, onClaim: () -> Unit) {
 private fun DailySectionHeader(resetsAt: Long?, topPadding: Dp = 8.dp) {
     Row(Modifier.fillMaxWidth().padding(top = topPadding), verticalAlignment = Alignment.CenterVertically) {
         Text("Misi Harian", style = T.H4, modifier = Modifier.weight(1f).semantics { heading() })
-        resetsAt?.let { ResetTimer(it, tint = C.SecondaryText) }
+        resetsAt?.let { ResetTimer(it, textColor = C.SecondaryText) }
     }
 }
 
@@ -291,9 +291,9 @@ private fun QuestProgressTrack(
 }
 
 @Composable
-private fun ResetTimer(resetsAt: Long, tint: Color, textColor: Color = tint) {
+private fun ResetTimer(resetsAt: Long, textColor: Color) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        NIcon(NusakaIcons.Timer, size = 14.dp, tint = tint)
+        NIcon(NusakaIcons.Timer, size = 14.dp)
         Spacer(Modifier.width(4.dp))
         Text(timeLeft(resetsAt), style = T.CaptionBold, color = textColor)
     }

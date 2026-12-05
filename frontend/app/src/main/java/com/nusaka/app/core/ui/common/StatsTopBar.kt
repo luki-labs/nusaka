@@ -52,7 +52,7 @@ fun StatsTopBar(
                         style = if (selected) T.BodyBold else T.Body,
                         modifier = Modifier.weight(1f),
                     )
-                    if (selected) NIcon(NusakaIcons.Check, size = 20.dp, tint = C.SecondaryText)
+                    if (selected) NIcon(NusakaIcons.Check, size = 20.dp)
                 }
             }
         }

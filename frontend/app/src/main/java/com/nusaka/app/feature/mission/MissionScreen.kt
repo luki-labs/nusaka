@@ -130,7 +130,7 @@ private fun DailyRewardFab(
     }
     Box(modifier.size(62.dp), contentAlignment = Alignment.Center) {
         DepthSurface(
-            modifier = Modifier.size(56.dp).semantics { contentDescription = description },
+            modifier = Modifier.semantics { contentDescription = description },
             color = if (active) C.Primary else C.Border,
             depthColor = if (active) C.PrimaryDepth else null,
             shape = CircleShape,
@@ -138,7 +138,7 @@ private fun DailyRewardFab(
             onClick = if (active) onClick else null,
             enabled = available && !claiming,
         ) {
-            Box(Modifier.size(52.dp), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(56.dp), contentAlignment = Alignment.Center) {
                 if (claiming) {
                     CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 3.dp, color = C.TextPrimary)
                 } else {

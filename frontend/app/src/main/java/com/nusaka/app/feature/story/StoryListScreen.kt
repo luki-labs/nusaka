@@ -66,8 +66,13 @@ fun StoryListScreen(
             title = "Hapus unduhan?",
             message = "\"${story.title}\" tidak bisa dibaca tanpa internet lagi. Kamu bisa mengunduhnya kapan saja.",
             icon = NusakaIcons.Delete,
-            confirmText = "Hapus", confirmStyle = ButtonStyle.Danger, onConfirm = { vm.remove(story) },
-            dismissText = "Batal", onDismiss = { vm.askRemove(null) },
+            confirmText = "Hapus",
+            confirmStyle = ButtonStyle.GhostDanger,
+            onConfirm = { vm.remove(story) },
+            dismissText = "Batal",
+            dismissStyle = ButtonStyle.Tertiary,
+            dismissFirst = true,
+            onDismiss = { vm.askRemove(null) },
         )
     }
 

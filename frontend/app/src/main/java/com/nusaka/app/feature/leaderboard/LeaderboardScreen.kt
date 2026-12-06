@@ -159,7 +159,7 @@ private fun PodiumSpot(e: LeaderboardEntry, medal: Medal, avatar: Dp, modifier: 
         modifier.clearAndSetSemantics { contentDescription = rowDescription(e) },
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        if (e.rank == 1) NIcon(NusakaIcons.Trophy, size = 28.dp)
+        if (e.rank == 1) NIcon(NusakaIcons.TopRank, size = 28.dp)
         Spacer(Modifier.height(6.dp))
         Box(contentAlignment = Alignment.BottomCenter) {
             Box(

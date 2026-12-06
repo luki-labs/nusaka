@@ -79,7 +79,7 @@ fun ProfileScreen(onOpenShop: () -> Unit, onOpenSettings: () -> Unit, vm: Profil
             }
             Spacer(Modifier.height(12.dp))
             Row(pagePad.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                StatTile(NusakaIcons.Book, "${data.storiesDone ?: 0}", "Cerita selesai", Modifier.weight(1f))
+                StatTile(NusakaIcons.Story, "${data.storiesDone ?: 0}", "Cerita selesai", Modifier.weight(1f))
                 StatTile(
                     NusakaIcons.Gem, "${user.stats.gems}", "Permata", Modifier.weight(1f),
                     onClick = onOpenShop, clickLabel = "Buka toko",
@@ -163,7 +163,7 @@ private fun StatTile(
                 Text(value, style = T.Stat)
                 Text(label, style = T.Caption, color = C.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            if (onClick != null) NIcon(NusakaIcons.ChevronRight, size = 16.dp, tint = C.TextSecondary)
+            if (onClick != null) NIcon(NusakaIcons.NavigateNext, size = 16.dp, tint = C.TextSecondary)
         }
     }
 }

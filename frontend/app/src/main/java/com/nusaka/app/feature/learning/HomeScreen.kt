@@ -224,7 +224,7 @@ private fun look(item: PathItem): NodeLook = when (item) {
         NodeState.Done -> NodeLook(C.Primary, C.PrimaryDepth, NusakaIcons.Check, NodeSize, "selesai", C.TextPrimary)
         NodeState.Current -> NodeLook(C.Primary, C.PrimaryDepth, NusakaIcons.Play, CurrentSize, "pelajaran berikutnya")
         NodeState.Open -> NodeLook(C.Primary, C.PrimaryDepth, NusakaIcons.Play, NodeSize, "terbuka")
-        NodeState.Locked -> NodeLook(C.Border, C.LockedDepth, NusakaIcons.Lock, NodeSize, "terkunci", C.BorderStrong)
+        NodeState.Locked -> NodeLook(C.Border, C.LockedDepth, NusakaIcons.Locked, NodeSize, "terkunci", C.BorderStrong)
     }.let { it.copy(label = "Pelajaran ${item.number}: ${item.lesson.title}, ${it.label}") }
     is PathItem.Divider -> error("no node")
 }
@@ -354,7 +354,7 @@ private fun UnitDivider(unit: UnitInfo) {
                 .padding(horizontal = 14.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            if (!unit.isOpen) { NIcon(NusakaIcons.Lock, size = 14.dp, tint = C.TextSecondary); Spacer(Modifier.width(6.dp)) }
+            if (!unit.isOpen) { NIcon(NusakaIcons.Locked, size = 14.dp, tint = C.TextSecondary); Spacer(Modifier.width(6.dp)) }
             Text("UNIT ${unit.order}: ${unit.title.uppercase()}", style = T.CaptionBold, color = C.TextSecondary,
                 maxLines = 1, overflow = TextOverflow.Ellipsis)
         }

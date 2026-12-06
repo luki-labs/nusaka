@@ -305,7 +305,7 @@ fun LanguagePill(name: String, onClick: (() -> Unit)? = null, modifier: Modifier
             Spacer(Modifier.width(8.dp))
             Text(name, style = T.Label, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
             Spacer(Modifier.width(6.dp))
-            NIcon(NusakaIcons.ChevronDown, size = 16.dp, tint = C.TextSecondary)
+            NIcon(NusakaIcons.Dropdown, size = 16.dp, tint = C.TextSecondary)
         }
     }
 }
@@ -349,8 +349,8 @@ fun StatsBar(
 data class NavItem(
     val route: String,
     val label: String,
-    val icon: NusakaIcon,
-    val activeIcon: NusakaIcon = icon,
+    val icon: NusakaIcon? = null,
+    val activeIcon: NusakaIcon? = icon,
     val center: Boolean = false,
 )
 
@@ -401,8 +401,11 @@ private fun NavTab(item: NavItem, active: Boolean, modifier: Modifier, onClick: 
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Box(Modifier.graphicsLayer { scaleX = scale; scaleY = scale }) {
-            NIcon(if (active) item.activeIcon else item.icon, size = NavIconSize)
+        val tabIcon = if (active) item.activeIcon ?: item.icon else item.icon
+        if (tabIcon != null) {
+            Box(Modifier.graphicsLayer { scaleX = scale; scaleY = scale }) {
+                NIcon(tabIcon, size = NavIconSize)
+            }
         }
         NavLabel(item.label, active)
         Box(NavIndicator.clip(CircleShape).background(pill))

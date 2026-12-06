@@ -71,7 +71,7 @@ internal fun StoryPreviewSheet(
                     Box(
                         Modifier.align(Alignment.TopEnd).padding(12.dp).size(32.dp).clip(CircleShape).background(C.Surface),
                         contentAlignment = Alignment.Center,
-                    ) { NIcon(NusakaIcons.Lock, size = 16.dp, tint = C.TextSecondary) }
+                    ) { NIcon(NusakaIcons.Locked, size = 16.dp, tint = C.TextSecondary) }
                 }
             }
             Spacer(Modifier.height(16.dp))

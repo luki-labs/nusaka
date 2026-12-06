@@ -207,7 +207,7 @@ private fun StoryPageContent(
                 Modifier.clip(CircleShape).background(C.PrimarySoft).padding(horizontal = 12.dp, vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                NIcon(NusakaIcons.Volume, size = 16.dp, tint = C.SecondaryText)
+                NIcon(NusakaIcons.Audio, size = 16.dp, tint = C.SecondaryText)
                 Spacer(Modifier.width(6.dp))
                 Text("Ketuk kata untuk mendengar cara membacanya", style = T.CaptionBold, color = C.SecondaryText)
             }
@@ -277,7 +277,7 @@ private fun WordCard(word: String, language: String, onPlay: () -> Unit) {
             Modifier.size(52.dp).clip(CircleShape).background(C.Primary)
                 .clickable(role = Role.Button, onClickLabel = "Dengar lagi", onClick = onPlay),
             contentAlignment = Alignment.Center,
-        ) { NIcon(NusakaIcons.Volume, size = 24.dp, tint = C.TextPrimary, contentDescription = "Dengar \"$word\" lagi") }
+        ) { NIcon(NusakaIcons.Audio, size = 24.dp, tint = C.TextPrimary, contentDescription = "Dengar \"$word\" lagi") }
     }
 }
 

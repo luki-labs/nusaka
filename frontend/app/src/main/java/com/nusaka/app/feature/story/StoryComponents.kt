@@ -69,7 +69,7 @@ internal fun StoryCover(
             .clip(CircleShape)
             .background(Color.White.copy(alpha = 0.28f)))
         if (animated) GaruReading(Modifier.size(garuSize), tapToHop = false)
-        else NIcon(NusakaIcons.Book, size = garuSize / 3)
+        else NIcon(NusakaIcons.Story, size = garuSize / 3)
     }
 }
 

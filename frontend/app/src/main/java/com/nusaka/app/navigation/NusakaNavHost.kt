@@ -33,8 +33,8 @@ import com.nusaka.app.feature.story.StoryDownloadsScreen
 import com.nusaka.app.feature.story.StoryListScreen
 import com.nusaka.app.feature.story.StoryReaderScreen
 
-enum class Tab(val route: String, val label: String, val icon: NusakaIcon, val activeIcon: NusakaIcon) {
-    HOME("tab_home", "Beranda", NusakaIcons.NavHome, NusakaIcons.NavHomeActive),
+enum class Tab(val route: String, val label: String, val icon: NusakaIcon? = null, val activeIcon: NusakaIcon? = null) {
+    HOME("tab_home", "Beranda"),
     STORY("tab_story", "Cerita", NusakaIcons.NavStory, NusakaIcons.NavStoryActive),
     QUEST("tab_quest", "Misi", NusakaIcons.NavQuest, NusakaIcons.NavQuestActive),
     LEADERBOARD("tab_leaderboard", "Peringkat", NusakaIcons.NavLeaderboard, NusakaIcons.NavLeaderboardActive),

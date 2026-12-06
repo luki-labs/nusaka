@@ -38,7 +38,7 @@ fun StoryDownloadsScreen(onBack: () -> Unit, onRead: (String) -> Unit, vm: Story
         NusakaDialog(
             title = "Hapus unduhan?",
             message = "\"${story.title}\" tidak bisa dibaca tanpa internet lagi. Kamu bisa mengunduhnya kapan saja.",
-            icon = NusakaIcons.Trash,
+            icon = NusakaIcons.Delete,
             confirmText = "Hapus", confirmStyle = ButtonStyle.Danger, onConfirm = { vm.remove(story) },
             dismissText = "Batal", onDismiss = { vm.askRemove(null) },
         )
@@ -62,7 +62,7 @@ fun StoryDownloadsScreen(onBack: () -> Unit, onRead: (String) -> Unit, vm: Story
                             .semantics { liveRegion = LiveRegionMode.Polite },
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        NIcon(NusakaIcons.WifiOff, size = 20.dp, tint = C.TextPrimary)
+                        NIcon(NusakaIcons.Offline, size = 20.dp, tint = C.TextPrimary)
                         Spacer(Modifier.width(10.dp))
                         Text("Sedang offline. Cerita di bawah tetap bisa dibaca.", style = T.Label)
                     }
@@ -102,7 +102,7 @@ private fun DownloadRow(story: DownloadedStory, onOpen: () -> Unit, onRemove: ()
                         modifier = Modifier.fillMaxSize(),
                     )
                 } else {
-                    NIcon(NusakaIcons.Book, size = 28.dp)
+                    NIcon(NusakaIcons.Story, size = 28.dp)
                 }
             }
             Spacer(Modifier.width(12.dp))
@@ -122,7 +122,7 @@ private fun DownloadRow(story: DownloadedStory, onOpen: () -> Unit, onRemove: ()
                     )
                 }
             }
-            NusakaIconButton(NusakaIcons.Trash, "Hapus unduhan ${story.title}", onRemove, tint = C.TextSecondary)
+            NusakaIconButton(NusakaIcons.Delete, "Hapus unduhan ${story.title}", onRemove, tint = C.TextSecondary)
         }
     }
 }

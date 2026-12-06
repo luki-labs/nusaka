@@ -65,7 +65,7 @@ fun QuestScreen(onGoLearn: () -> Unit = {}, vm: QuestViewModel = hiltViewModel()
         NusakaDialog(
             title = if (vm.messageIsError) "Gagal" else vm.messageTitle,
             message = it,
-            icon = if (vm.messageIsError) NusakaIcons.Close else NusakaIcons.Gift,
+            icon = if (vm.messageIsError) NusakaIcons.Close else NusakaIcons.Reward,
             confirmText = if (vm.messageIsError) "Oke" else "Asyik!",
             onConfirm = vm::dismiss,
             onDismiss = vm::dismiss,
@@ -143,7 +143,7 @@ private fun DailyRewardFab(
                     CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 3.dp, color = C.TextPrimary)
                 } else {
                     NIcon(
-                        NusakaIcons.Gift,
+                        NusakaIcons.Reward,
                         size = 28.dp,
                         modifier = if (active) Modifier else Modifier.alpha(0.45f),
                     )

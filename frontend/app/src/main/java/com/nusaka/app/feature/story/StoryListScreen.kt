@@ -65,7 +65,7 @@ fun StoryListScreen(
         NusakaDialog(
             title = "Hapus unduhan?",
             message = "\"${story.title}\" tidak bisa dibaca tanpa internet lagi. Kamu bisa mengunduhnya kapan saja.",
-            icon = NusakaIcons.Trash,
+            icon = NusakaIcons.Delete,
             confirmText = "Hapus", confirmStyle = ButtonStyle.Danger, onConfirm = { vm.remove(story) },
             dismissText = "Batal", onDismiss = { vm.askRemove(null) },
         )
@@ -244,7 +244,7 @@ private fun BookCover(story: Story, c: CoverStyle) {
                 Modifier.align(Alignment.TopEnd).padding(6.dp).size(26.dp).clip(CircleShape).background(C.Surface),
                 contentAlignment = Alignment.Center,
             ) {
-                NIcon(NusakaIcons.Lock, size = 14.dp, tint = C.TextSecondary)
+                NIcon(NusakaIcons.Locked, size = 14.dp, tint = C.TextSecondary)
             }
         }
     }

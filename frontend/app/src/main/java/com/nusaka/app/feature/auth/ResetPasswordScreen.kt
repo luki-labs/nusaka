@@ -49,13 +49,13 @@ fun ResetPasswordScreen(onDone: () -> Unit, onRequestNewCode: () -> Unit, vm: Re
                 FormErrorBanner(s.formError)
                 NusakaTextField(
                     "Kata sandi baru", s.password, vm::onPassword, placeholder = "Minimal 8 karakter", error = s.passwordError,
-                    leadingIcon = NusakaIcons.Lock, isPassword = true,
+                    leadingIcon = NusakaIcons.Password, isPassword = true,
                     imeAction = ImeAction.Next, onImeAction = { confirm.requestFocus() },
                     focusRequester = password, onFocusLost = vm::blurPassword,
                 )
                 NusakaTextField(
                     "Ulangi kata sandi", s.confirm, vm::onConfirm, placeholder = "Ketik sekali lagi", error = s.confirmError,
-                    leadingIcon = NusakaIcons.Lock, isPassword = true,
+                    leadingIcon = NusakaIcons.Password, isPassword = true,
                     imeAction = ImeAction.Done, onImeAction = submit, focusRequester = confirm,
                 )
                 NusakaButton("Simpan kata sandi", onClick = submit, loading = s.loading)

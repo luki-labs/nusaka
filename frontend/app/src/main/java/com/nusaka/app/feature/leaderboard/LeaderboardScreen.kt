@@ -262,18 +262,18 @@ private fun MyRankCard(me: LeaderboardEntry, above: LeaderboardEntry?, onShow: (
         modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {
             contentDescription = "Peringkatmu ${me.rank}, ${formatNumber(me.xp)} XP. $line"
         },
-        color = C.Surface, depthColor = C.PrimaryDepth, shape = RoundedCornerShape(18.dp),
+        color = C.Surface, depthColor = C.PrimaryDepth, shape = RoundedCornerShape(D.RadiusLg),
         border = BorderStroke(2.dp, C.Primary), onClick = onShow,
     ) {
         Row(
-            Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = 14.dp, vertical = 10.dp),
+            Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = D.CardPadding, vertical = D.CardPaddingCompact),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text("${me.rank}", style = T.H4, color = C.TextPrimary, textAlign = TextAlign.Center, modifier = Modifier.widthIn(min = 32.dp))
             Spacer(Modifier.width(8.dp))
             InitialAvatar(me.displayName, 40.dp, bg = C.PrimarySoft)
             Spacer(Modifier.width(12.dp))
-            Column(Modifier.weight(1f)) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text("Peringkatmu", style = T.BodyBold)
                 Text(line, style = T.Caption, color = C.TextSecondary, maxLines = 2)
             }

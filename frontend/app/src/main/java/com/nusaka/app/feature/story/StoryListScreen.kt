@@ -2,7 +2,6 @@ package com.nusaka.app.feature.story
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -87,7 +86,7 @@ fun StoryListScreen(
     } else {
         Column(Modifier.fillMaxWidth().background(C.Surface)) {
             Row(
-                Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 18.dp),
+                Modifier.fillMaxWidth().padding(start = D.ScreenMargin, end = D.ScreenMargin, top = 12.dp, bottom = 18.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text("Cerita", style = T.H2, modifier = Modifier.semantics { heading() })
@@ -179,18 +178,17 @@ private fun Story.describe(): String = buildString {
 @Composable
 private fun StoryCard(story: Story, modifier: Modifier, onClick: () -> Unit) {
     val c = coverStyle(story)
-    DepthSurface(
+    NusakaCard(
         modifier = modifier.fillMaxWidth().semantics(mergeDescendants = true) { contentDescription = story.describe() },
-        color = C.Surface, depthColor = C.DepthNeutral, shape = RoundedCornerShape(D.RadiusLg), onClick = onClick,
-        border = BorderStroke(2.dp, C.Border),
+        onClick = onClick,
     ) {
-        Row(Modifier.fillMaxWidth().padding(12.dp)) {
+        Row(Modifier.fillMaxWidth().padding(D.CardPaddingCompact)) {
             BookCover(story, c)
-            Spacer(Modifier.width(14.dp))
+            Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f).heightIn(min = 112.dp)) {
                 Text(story.title, style = T.H4, color = C.TextPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 story.description?.takeIf { it.isNotBlank() }?.let {
-                    Spacer(Modifier.height(2.dp))
+                    Spacer(Modifier.height(4.dp))
                     Text(it, style = T.Label, color = C.TextSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
                 if (story.isInProgress) {
@@ -209,7 +207,7 @@ private fun StoryCard(story: Story, modifier: Modifier, onClick: () -> Unit) {
                     }
                 }
                 Spacer(Modifier.weight(1f))
-                Spacer(Modifier.height(8.dp))
+                Spacer(Modifier.height(12.dp))
                 val lang = languageLabel(story.languageName, story.languageCode)
                 val meta = if (lang.isNotEmpty()) "$lang · ${story.pageCount} halaman" else "${story.pageCount} halaman"
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -226,7 +224,7 @@ private fun BookCover(story: Story, c: CoverStyle) {
     val url = story.coverImageUrl
     var failed by remember(url) { mutableStateOf(false) }
     val showImage = !url.isNullOrBlank() && !failed
-    Box(Modifier.size(width = 84.dp, height = 112.dp).clip(RoundedCornerShape(12.dp)).background(if (showImage) C.Subtle else c.face)) {
+    Box(Modifier.size(width = 84.dp, height = 112.dp).clip(RoundedCornerShape(D.RadiusSm)).background(if (showImage) C.Subtle else c.face)) {
         if (showImage) {
             AsyncImage(
                 model = ImageRequest.Builder(LocalContext.current).data(url).crossfade(true).build(),
@@ -301,16 +299,13 @@ private fun StoryListSkeleton() {
     Column(
         Modifier.fillMaxSize().shimmer().padding(horizontal = D.ScreenMargin).semantics { contentDescription = "Memuat cerita" },
     ) {
-        Spacer(Modifier.height(20.dp))
+        Spacer(Modifier.height(D.ScreenMargin))
         SkeletonBlock(Modifier.width(190.dp).height(26.dp))
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(16.dp))
         repeat(4) {
-            Row(
-                Modifier.fillMaxWidth().padding(bottom = 12.dp).clip(RoundedCornerShape(D.RadiusLg))
-                    .border(2.dp, C.Border, RoundedCornerShape(D.RadiusLg)).padding(12.dp),
-            ) {
-                SkeletonBlock(Modifier.size(width = 84.dp, height = 112.dp), RoundedCornerShape(12.dp))
-                Spacer(Modifier.width(14.dp))
+            Row(Modifier.fillMaxWidth().padding(bottom = 20.dp)) {
+                SkeletonBlock(Modifier.size(width = 84.dp, height = 112.dp), RoundedCornerShape(D.RadiusSm))
+                Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     SkeletonBlock(Modifier.fillMaxWidth(0.75f).height(18.dp))
                     SkeletonBlock(Modifier.fillMaxWidth().height(12.dp))

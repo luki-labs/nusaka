@@ -142,14 +142,14 @@ private fun UnitBanner(unit: UnitInfo, language: String) {
         contentKey = { it.order }) { u ->
         DepthSurface(
             modifier = Modifier.fillMaxWidth().padding(start = D.ScreenMargin, end = D.ScreenMargin, top = 12.dp),
-            color = C.Primary, depthColor = C.PrimaryDepth, shape = RoundedCornerShape(20.dp),
+            color = C.Primary, depthColor = C.PrimaryDepth, shape = RoundedCornerShape(D.RadiusLg),
         ) {
             Row(
-                Modifier.fillMaxWidth().padding(start = 16.dp, top = 12.dp, bottom = 12.dp, end = 8.dp)
+                Modifier.fillMaxWidth().padding(start = D.CardPadding, top = D.CardPadding, bottom = D.CardPadding, end = D.CardPaddingCompact)
                     .semantics(mergeDescendants = true) { heading() },
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text("UNIT ${u.order} BAHASA ${language.uppercase()}", style = T.CaptionBold, color = BannerInk)
                     Text(u.title, style = T.H3, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     Spacer(Modifier.height(4.dp))
@@ -301,8 +301,8 @@ private fun Popover(
             val w = 11.dp.toPx()
             drawPath(Path().apply { moveTo(cx - w, size.height); lineTo(cx + w, size.height); lineTo(cx, 0f); close() }, face)
         }
-        DepthSurface(Modifier.fillMaxWidth(), color = face, depthColor = depth, shape = RoundedCornerShape(20.dp)) {
-            Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        DepthSurface(Modifier.fillMaxWidth(), color = face, depthColor = depth, shape = RoundedCornerShape(D.RadiusLg)) {
+            Column(Modifier.fillMaxWidth().padding(D.CardPadding), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 when (item) {
                     is PathItem.Lesson -> {
                         Text(item.lesson.title, style = T.H4)
@@ -314,7 +314,7 @@ private fun Popover(
                             )
                             NodeState.Done -> {
                                 Text("Selesai · 1 energi (tanpa XP tambahan)", style = T.Label, color = ink)
-                                Spacer(Modifier.height(4.dp))
+                                Spacer(Modifier.height(8.dp))
                                 if (energy < 1) {
                                     Text("Energi habis. Isi di Toko atau ambil hadiah harian.", style = T.Label, color = C.DangerText)
                                     NusakaButton("Isi energi di Toko", onClick = onOpenShop, style = ButtonStyle.Outline)
@@ -324,7 +324,7 @@ private fun Popover(
                             }
                             else -> {
                                 Text("${item.lesson.exerciseCount} latihan · 1 energi", style = T.Label, color = ink)
-                                Spacer(Modifier.height(4.dp))
+                                Spacer(Modifier.height(8.dp))
                                 if (energy < 1) {
                                     Text("Energi habis. Isi di Toko atau ambil hadiah harian.", style = T.Label, color = C.DangerText)
                                     NusakaButton("Isi energi di Toko", onClick = onOpenShop, style = ButtonStyle.Outline)
@@ -369,7 +369,7 @@ private fun HomeSkeleton() {
             .semantics { contentDescription = "Memuat Beranda" },
     ) {
         Row(
-            Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 18.dp),
+            Modifier.fillMaxWidth().padding(start = D.ScreenMargin, end = D.ScreenMargin, top = 12.dp, bottom = 18.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             SkeletonBlock(Modifier.size(104.dp, 44.dp), CircleShape)
@@ -378,7 +378,7 @@ private fun HomeSkeleton() {
         }
         SkeletonBlock(
             Modifier.padding(horizontal = D.ScreenMargin).fillMaxWidth().height(116.dp),
-            RoundedCornerShape(20.dp),
+            RoundedCornerShape(D.RadiusLg),
         )
         Spacer(Modifier.height(28.dp))
         listOf(0, 60, 80, 60, 0).forEach { x ->

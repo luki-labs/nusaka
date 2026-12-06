@@ -62,6 +62,8 @@ object NusakaDimens {
     val ScreenMargin = 20.dp
     val ControlGap = 16.dp
     val SectionGap = 24.dp
+    val CardPadding = 16.dp
+    val CardPaddingCompact = 12.dp
     val RadiusSm = 8.dp
     val RadiusMd = 12.dp
     val RadiusLg = 16.dp

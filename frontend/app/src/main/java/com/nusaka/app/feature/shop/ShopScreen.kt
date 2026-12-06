@@ -53,7 +53,7 @@ private data class InventoryItem(val icon: NusakaIcon, val name: String, val amo
 private val sections = listOf(
     ShopItemType.ENERGY to "Energi",
     ShopItemType.GEMS to "Permata",
-    ShopItemType.STREAK_FREEZE to "Beruntun",
+    ShopItemType.STREAK_FREEZE to "Pembeku Beruntun",
 )
 
 @Composable
@@ -138,7 +138,7 @@ private fun InventoryCard(item: InventoryItem, modifier: Modifier = Modifier) {
         },
     ) {
         Column(
-            Modifier.size(144.dp).padding(12.dp),
+            Modifier.size(144.dp).padding(D.CardPaddingCompact),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
@@ -178,10 +178,10 @@ private fun ShopRow(
         ShopItemType.STREAK_FREEZE -> NusakaIcons.StreakFreeze
     }
     NusakaCard(modifier.fillMaxWidth()) {
-        Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().padding(D.CardPadding), verticalAlignment = Alignment.CenterVertically) {
             NIcon(icon, size = 40.dp)
             Spacer(Modifier.width(12.dp))
-            Column(Modifier.weight(1f)) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(item.name, style = T.BodyBold)
                 item.description?.let { Text(it, style = T.Caption, color = C.TextSecondary) }
             }
@@ -218,12 +218,12 @@ private fun ShopSkeleton() {
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     SkeletonBlock(Modifier.size(40.dp), RoundedCornerShape(D.RadiusMd))
-                    Spacer(Modifier.width(14.dp))
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                    Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         SkeletonBlock(Modifier.fillMaxWidth(0.55f).height(16.dp))
                         SkeletonBlock(Modifier.fillMaxWidth(0.8f).height(12.dp))
                     }
-                    Spacer(Modifier.width(10.dp))
+                    Spacer(Modifier.width(12.dp))
                     SkeletonBlock(Modifier.size(72.dp, 40.dp), RoundedCornerShape(D.RadiusMd))
                 }
             }

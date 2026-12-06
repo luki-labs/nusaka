@@ -120,7 +120,7 @@ private fun SectionTitle(text: String, modifier: Modifier = Modifier) {
 private fun AchievementCard(achievement: Achievement, modifier: Modifier = Modifier) {
     NusakaCard(modifier.semantics(mergeDescendants = true) {}) {
         Column(
-            Modifier.size(136.dp).padding(14.dp),
+            Modifier.size(144.dp).padding(D.CardPaddingCompact),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
@@ -133,7 +133,7 @@ private fun AchievementCard(achievement: Achievement, modifier: Modifier = Modif
                 overflow = TextOverflow.Ellipsis,
             )
             achievement.description?.takeIf { it.isNotBlank() }?.let {
-                Spacer(Modifier.height(6.dp))
+                Spacer(Modifier.height(4.dp))
                 Text(
                     it,
                     style = T.Caption,
@@ -156,10 +156,10 @@ private fun StatTile(
         modifier.semantics(mergeDescendants = true) { clickLabel?.let { contentDescription = "$value $label. $it" } },
         onClick = onClick,
     ) {
-        Row(Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().padding(D.CardPaddingCompact), verticalAlignment = Alignment.CenterVertically) {
             NIcon(icon, size = 32.dp)
             Spacer(Modifier.width(12.dp))
-            Column(Modifier.weight(1f)) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(value, style = T.Stat)
                 Text(label, style = T.Caption, color = C.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
@@ -171,9 +171,8 @@ private fun StatTile(
 @Composable
 private fun LanguageCard(data: ProfileData, modifier: Modifier = Modifier) {
     val label = languageLabel(data.languageName, data.languageCode).ifBlank { "Belum dipilih" }
-    val avatar = data.languageName.ifBlank { data.languageCode }.ifBlank { "?" }
     NusakaCard(modifier.fillMaxWidth()) {
-        Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().padding(D.CardPadding), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text(
@@ -192,7 +191,7 @@ private fun LanguageCard(data: ProfileData, modifier: Modifier = Modifier) {
                     val fraction = u.fraction.coerceIn(0f, 1f)
                     val completed = u.total > 0 && u.done >= u.total
                     val animated by animateFloatAsState(fraction, tween(500), label = "language-progress")
-                    Spacer(Modifier.height(6.dp))
+                    Spacer(Modifier.height(8.dp))
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                         NusakaProgressBar(
                             progress = animated,

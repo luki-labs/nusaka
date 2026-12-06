@@ -92,10 +92,10 @@ fun StoryDownloadsScreen(onBack: () -> Unit, onRead: (String) -> Unit, vm: Story
 private fun DownloadRow(story: DownloadedStory, onOpen: () -> Unit, onRemove: () -> Unit) {
     NusakaCard(Modifier.fillMaxWidth(), onClick = onOpen) {
         Row(
-            Modifier.fillMaxWidth().padding(start = 12.dp, top = 12.dp, bottom = 12.dp, end = 4.dp),
+            Modifier.fillMaxWidth().padding(start = D.CardPaddingCompact, top = D.CardPaddingCompact, bottom = D.CardPaddingCompact, end = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Box(Modifier.size(52.dp).clip(RoundedCornerShape(D.RadiusMd)).background(C.Primary), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(52.dp).clip(RoundedCornerShape(D.RadiusSm)).background(C.Primary), contentAlignment = Alignment.Center) {
                 val url = story.coverImageUrl
                 var failed by remember(url) { mutableStateOf(false) }
                 if (!url.isNullOrBlank() && !failed) {
@@ -113,14 +113,15 @@ private fun DownloadRow(story: DownloadedStory, onOpen: () -> Unit, onRemove: ()
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(story.title, style = T.BodyBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Spacer(Modifier.height(4.dp))
                 Text(
                     languageLabel(story.languageName, story.languageCode),
                     style = T.Caption, color = C.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 )
-                Spacer(Modifier.height(4.dp))
+                Spacer(Modifier.height(8.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     OfflineBadge()
-                    Spacer(Modifier.width(6.dp))
+                    Spacer(Modifier.width(8.dp))
                     Text(
                         formatBytes(story.sizeBytes) + ", " + (story.lastReadPage?.let { "halaman $it/${story.pageCount}" } ?: "belum dibaca"),
                         style = T.Caption, color = C.TextSecondary,

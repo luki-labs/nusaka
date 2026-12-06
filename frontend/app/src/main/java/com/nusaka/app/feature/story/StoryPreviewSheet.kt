@@ -100,9 +100,19 @@ internal fun StoryPreviewSheet(
                 )
             }
             if (story.isInProgress) {
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(12.dp))
                 val read = (story.lastReadPage ?: 1).coerceIn(1, maxOf(story.pageCount, 1))
-                NusakaProgressBar(read / maxOf(story.pageCount, 1).toFloat(), Modifier.fillMaxWidth(), height = 8.dp, fill = C.Danger)
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    NusakaProgressBar(
+                        read / maxOf(story.pageCount, 1).toFloat(),
+                        Modifier.weight(1f),
+                        height = 10.dp,
+                        track = C.Border,
+                        fill = C.Primary,
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    Text("$read/${story.pageCount}", style = T.CaptionBold, color = C.TextSecondary)
+                }
             }
             StatusLine(story, downloading)
             error?.let {
@@ -131,7 +141,6 @@ private fun StatusLine(story: Story, downloading: Boolean) {
     val (text, color) = when {
         downloading -> "Mengunduh cerita…" to C.SecondaryText
         story.download != null -> "Tersimpan offline (${formatBytes(story.download.sizeBytes)})" to C.SuccessStrong
-        story.isInProgress -> "Halaman ${story.lastReadPage}/${story.pageCount}" to C.SecondaryText
         else -> return
     }
     Spacer(Modifier.height(8.dp))
@@ -195,7 +204,7 @@ private fun CoverPreview(story: Story) {
                 .padding(vertical = 16.dp)
                 .fillMaxHeight()
                 .aspectRatio(0.75f, matchHeightConstraintsFirst = true)
-                .clip(RoundedCornerShape(16.dp)),
+                .clip(RoundedCornerShape(D.RadiusLg)),
         )
     }
 }

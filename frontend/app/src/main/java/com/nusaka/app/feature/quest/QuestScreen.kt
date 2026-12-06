@@ -174,10 +174,11 @@ private fun WeeklyQuestCard(q: Quest, claiming: Boolean, onClaim: () -> Unit) {
         depthColor = C.XpDepth,
         shape = RoundedCornerShape(D.RadiusLg),
     ) {
-        Column(Modifier.fillMaxWidth().padding(start = 14.dp, end = 12.dp, top = 12.dp, bottom = 10.dp)) {
+        Column(Modifier.fillMaxWidth().padding(D.CardPadding)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Column(Modifier.weight(1f)) {
                     Text("Misi Mingguan", style = T.CaptionBold, color = C.OnColor.copy(alpha = 0.85f))
+                    Spacer(Modifier.height(4.dp))
                     Text(
                         q.name,
                         style = T.H4,
@@ -185,15 +186,19 @@ private fun WeeklyQuestCard(q: Quest, claiming: Boolean, onClaim: () -> Unit) {
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
-                    Spacer(Modifier.height(2.dp))
+                    Spacer(Modifier.height(8.dp))
                     QuestProgressTrack(q, countColor = C.OnColor)
-                    q.resetsAt?.let { ResetTimer(it, tint = C.OnColor.copy(alpha = 0.85f)) }
+                    q.resetsAt?.let {
+                        Spacer(Modifier.height(4.dp))
+                        ResetTimer(it, tint = C.OnColor.copy(alpha = 0.85f))
+                    }
                 }
-                Spacer(Modifier.width(8.dp))
-                GaruWithFlag(Modifier.size(112.dp))
+                Spacer(Modifier.width(12.dp))
+                GaruWithFlag(Modifier.size(96.dp))
             }
+            Spacer(Modifier.height(12.dp))
             Row(
-                Modifier.fillMaxWidth().padding(top = 4.dp, end = 2.dp),
+                Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Box(
@@ -241,10 +246,10 @@ private fun DailyQuestCard(q: Quest, claiming: Boolean, onClaim: () -> Unit) {
     val ready = q.isCompleted && !q.isClaimed
     NusakaCard(Modifier.fillMaxWidth()) {
         Row(
-            Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp),
+            Modifier.fillMaxWidth().padding(D.CardPadding),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Column(Modifier.weight(1f)) {
                 Text(
                     q.name,
                     style = T.BodyBold,
@@ -252,7 +257,9 @@ private fun DailyQuestCard(q: Quest, claiming: Boolean, onClaim: () -> Unit) {
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
+                Spacer(Modifier.height(8.dp))
                 QuestProgressTrack(q)
+                Spacer(Modifier.height(12.dp))
                 QuestRewards(q)
             }
             when {
@@ -364,7 +371,7 @@ private fun QuestSkeleton() {
         }
         repeat(3) {
             Column(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(D.RadiusLg)).background(C.Subtle.copy(alpha = 0.45f)).padding(14.dp),
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(D.RadiusLg)).background(C.Subtle.copy(alpha = 0.45f)).padding(D.CardPadding),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 SkeletonBlock(Modifier.fillMaxWidth(0.65f).height(16.dp))

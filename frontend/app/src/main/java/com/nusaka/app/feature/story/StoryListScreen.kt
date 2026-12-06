@@ -278,11 +278,11 @@ private fun StatePill(story: Story, c: CoverStyle) {
 private fun DownloadsButton(count: Int, onClick: () -> Unit, modifier: Modifier = Modifier) {
     Box(modifier.size(62.dp), contentAlignment = Alignment.Center) {
         DepthSurface(
-            modifier = Modifier.size(56.dp).semantics { contentDescription = "Unduhan, $count cerita" },
+            modifier = Modifier.semantics { contentDescription = "Unduhan, $count cerita" },
             color = C.Surface, depthColor = C.DepthNeutral, shape = CircleShape, depth = 4.dp,
             border = BorderStroke(2.dp, C.DepthNeutral), onClick = onClick,
         ) {
-            Box(Modifier.size(52.dp), contentAlignment = Alignment.Center) { NIcon(NusakaIcons.Download, size = 24.dp, tint = C.TextPrimary) }
+            Box(Modifier.size(56.dp), contentAlignment = Alignment.Center) { NIcon(NusakaIcons.Download, size = 24.dp, tint = C.TextPrimary) }
         }
         if (count > 0) {
             Box(

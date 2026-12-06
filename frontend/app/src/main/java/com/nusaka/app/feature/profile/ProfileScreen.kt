@@ -206,12 +206,7 @@ private fun LanguageCard(data: ProfileData, modifier: Modifier = Modifier) {
                             fill = if (completed) C.SuccessStrong else C.Primary,
                         )
                         Spacer(Modifier.width(8.dp))
-                        Text(
-                            "${u.done}/${u.total} pelajaran",
-                            style = T.CaptionBold,
-                            color = C.TextSecondary,
-                            maxLines = 1,
-                        )
+                        Text("${u.done}/${u.total}", style = T.CaptionBold, color = C.TextSecondary, maxLines = 1)
                     }
                 }
             }

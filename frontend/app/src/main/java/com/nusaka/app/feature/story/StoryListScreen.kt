@@ -188,12 +188,6 @@ private fun StoryCard(story: Story, modifier: Modifier, onClick: () -> Unit) {
             BookCover(story, c)
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f).heightIn(min = 112.dp)) {
-                Text(
-                    languageLabel(story.languageName, story.languageCode),
-                    style = T.CaptionBold,
-                    color = C.TextSecondary,
-                    maxLines = 1,
-                )
                 Text(story.title, style = T.H4, color = C.TextPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 story.description?.takeIf { it.isNotBlank() }?.let {
                     Spacer(Modifier.height(2.dp))
@@ -202,19 +196,25 @@ private fun StoryCard(story: Story, modifier: Modifier, onClick: () -> Unit) {
                 if (story.isInProgress) {
                     Spacer(Modifier.height(8.dp))
                     val page = (story.lastReadPage ?: 1).coerceIn(1, maxOf(story.pageCount, 1))
-                    NusakaProgressBar(
-                        page / maxOf(story.pageCount, 1).toFloat(),
-                        Modifier.fillMaxWidth(),
-                        height = 8.dp,
-                        track = C.Border,
-                        fill = C.Danger,
-                    )
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        NusakaProgressBar(
+                            page / maxOf(story.pageCount, 1).toFloat(),
+                            Modifier.weight(1f),
+                            height = 10.dp,
+                            track = C.Border,
+                            fill = C.Primary,
+                        )
+                        Spacer(Modifier.width(8.dp))
+                        Text("$page/${story.pageCount}", style = T.CaptionBold, color = C.TextSecondary)
+                    }
                 }
                 Spacer(Modifier.weight(1f))
                 Spacer(Modifier.height(8.dp))
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("${story.pageCount} halaman", style = T.CaptionBold, color = C.TextSecondary, modifier = Modifier.weight(1f))
-                    StatePill(story, c)
+                val lang = languageLabel(story.languageName, story.languageCode)
+                val meta = if (lang.isNotEmpty()) "$lang · ${story.pageCount} halaman" else "${story.pageCount} halaman"
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(meta, style = T.CaptionBold, color = C.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                    StatePill(story)
                 }
             }
         }
@@ -256,25 +256,23 @@ private fun BookCover(story: Story, c: CoverStyle) {
 }
 
 @Composable
-private fun StatePill(story: Story, c: CoverStyle) {
-    val show = !story.isUnlocked || story.isInProgress || (story.download != null && !story.isCompleted)
-    if (!show) return
+private fun StatePill(story: Story) {
+    val locked = !story.isUnlocked
+    val saved = story.download != null && !story.isCompleted
+    if (!locked && !saved) return
     Row(
-        Modifier.clip(CircleShape).background(c.face).padding(horizontal = 10.dp, vertical = 4.dp),
+        Modifier.clip(CircleShape).background(if (locked) C.Border else C.SuccessStrong)
+            .padding(horizontal = 10.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        when {
-            !story.isUnlocked -> {
-                NIcon(NusakaIcons.Gem, size = 16.dp)
-                Spacer(Modifier.width(3.dp))
-                Text("${story.unlockPrice}", style = T.CaptionBold, color = C.DangerText)
-            }
-            story.isInProgress -> Text("Halaman ${story.lastReadPage ?: 1}/${story.pageCount}", style = T.CaptionBold, color = c.ink)
-            else -> {
-                NIcon(NusakaIcons.Download, size = 14.dp, tint = c.ink)
-                Spacer(Modifier.width(4.dp))
-                Text("Tersimpan", style = T.CaptionBold, color = c.ink)
-            }
+        if (locked) {
+            NIcon(NusakaIcons.Gem, size = 16.dp)
+            Spacer(Modifier.width(3.dp))
+            Text("${story.unlockPrice}", style = T.CaptionBold, color = C.DangerText)
+        } else {
+            NIcon(NusakaIcons.Download, size = 14.dp, tint = C.OnColor)
+            Spacer(Modifier.width(4.dp))
+            Text("Tersimpan", style = T.CaptionBold, color = C.OnColor)
         }
     }
 }
@@ -314,7 +312,6 @@ private fun StoryListSkeleton() {
                 SkeletonBlock(Modifier.size(width = 84.dp, height = 112.dp), RoundedCornerShape(12.dp))
                 Spacer(Modifier.width(14.dp))
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    SkeletonBlock(Modifier.fillMaxWidth(0.4f).height(12.dp))
                     SkeletonBlock(Modifier.fillMaxWidth(0.75f).height(18.dp))
                     SkeletonBlock(Modifier.fillMaxWidth().height(12.dp))
                     SkeletonBlock(Modifier.fillMaxWidth(0.85f).height(12.dp))

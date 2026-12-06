@@ -217,14 +217,14 @@ private fun PathRow(
     }
 }
 
-private data class NodeLook(val face: Color, val depth: Color, val icon: NusakaIcon, val tint: Color, val size: Dp, val label: String)
+private data class NodeLook(val face: Color, val depth: Color, val icon: NusakaIcon, val size: Dp, val label: String, val tint: Color = Color.Unspecified)
 
 private fun look(item: PathItem): NodeLook = when (item) {
     is PathItem.Lesson -> when (item.state) {
-        NodeState.Done -> NodeLook(C.Primary, C.PrimaryDepth, NusakaIcons.Check, C.TextPrimary, NodeSize, "selesai")
-        NodeState.Current -> NodeLook(C.Primary, C.PrimaryDepth, NusakaIcons.Play, C.TextPrimary, CurrentSize, "pelajaran berikutnya")
-        NodeState.Open -> NodeLook(C.Primary, C.PrimaryDepth, NusakaIcons.Play, C.TextPrimary, NodeSize, "terbuka")
-        NodeState.Locked -> NodeLook(C.Border, C.LockedDepth, NusakaIcons.Lock, C.BorderStrong, NodeSize, "terkunci")
+        NodeState.Done -> NodeLook(C.Primary, C.PrimaryDepth, NusakaIcons.Check, NodeSize, "selesai", C.TextPrimary)
+        NodeState.Current -> NodeLook(C.Primary, C.PrimaryDepth, NusakaIcons.Play, CurrentSize, "pelajaran berikutnya")
+        NodeState.Open -> NodeLook(C.Primary, C.PrimaryDepth, NusakaIcons.Play, NodeSize, "terbuka")
+        NodeState.Locked -> NodeLook(C.Border, C.LockedDepth, NusakaIcons.Lock, NodeSize, "terkunci", C.BorderStrong)
     }.let { it.copy(label = "Pelajaran ${item.number}: ${item.lesson.title}, ${it.label}") }
     is PathItem.Divider -> error("no node")
 }
@@ -235,7 +235,6 @@ private fun Node(item: PathItem, onClick: () -> Unit, pop: Boolean) {
     val current = item is PathItem.Lesson && item.state == NodeState.Current
     val face by animateColorAsState(l.face, tween(450), label = "node-face")
     val depth by animateColorAsState(l.depth, tween(450), label = "node-depth")
-    val tint by animateColorAsState(l.tint, tween(450), label = "node-tint")
     val reduced = rememberReducedMotion()
 
     val popScale = remember { Animatable(1f) }
@@ -274,7 +273,7 @@ private fun Node(item: PathItem, onClick: () -> Unit, pop: Boolean) {
             color = face, depthColor = depth, shape = CircleShape, depth = 6.dp, onClick = onClick,
         ) {
             Box(Modifier.size(l.size), contentAlignment = Alignment.Center) {
-                NIcon(l.icon, size = l.size * 0.4f, tint = tint)
+                NIcon(l.icon, size = l.size * 0.4f, tint = l.tint)
             }
         }
     }

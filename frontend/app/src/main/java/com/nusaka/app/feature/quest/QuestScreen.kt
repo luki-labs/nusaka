@@ -1,4 +1,4 @@
-package com.nusaka.app.feature.mission
+package com.nusaka.app.feature.quest
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -59,7 +59,7 @@ import com.nusaka.app.core.ui.theme.NusakaDimens as D
 import com.nusaka.app.core.ui.theme.NusakaType as T
 
 @Composable
-fun MissionScreen(onGoLearn: () -> Unit = {}, vm: MissionViewModel = hiltViewModel()) {
+fun QuestScreen(onGoLearn: () -> Unit = {}, vm: QuestViewModel = hiltViewModel()) {
     LifecycleResumeEffect(Unit) { vm.load(); onPauseOrDispose { } }
     vm.message?.let {
         NusakaDialog(
@@ -72,7 +72,7 @@ fun MissionScreen(onGoLearn: () -> Unit = {}, vm: MissionViewModel = hiltViewMod
         )
     }
 
-    StateContent(vm.state, onRetry = { vm.load() }, loading = { MissionSkeleton() }) { quests ->
+    StateContent(vm.state, onRetry = { vm.load() }, loading = { QuestSkeleton() }) { quests ->
         val daily = quests.filter { it.period == QuestPeriod.DAILY }
         val weekly = quests.firstOrNull { it.period == QuestPeriod.WEEKLY }
         Box(Modifier.fillMaxSize()) {
@@ -350,7 +350,7 @@ private fun timeLeft(resetsAt: Long): String {
 }
 
 @Composable
-private fun MissionSkeleton() {
+private fun QuestSkeleton() {
     Column(
         Modifier.fillMaxSize().background(C.Page).shimmer().padding(D.ScreenMargin).semantics { contentDescription = "Memuat misi" },
         verticalArrangement = Arrangement.spacedBy(12.dp),

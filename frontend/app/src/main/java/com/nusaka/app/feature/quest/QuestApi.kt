@@ -1,4 +1,4 @@
-package com.nusaka.app.feature.mission
+package com.nusaka.app.feature.quest
 
 import com.nusaka.app.core.network.ApiResponse
 import kotlinx.serialization.Serializable
@@ -8,7 +8,7 @@ import retrofit2.http.POST
 import retrofit2.http.Path
 import java.time.Instant
 
-interface MissionApi {
+interface QuestApi {
     @GET("quests") suspend fun getQuests(): ApiResponse<List<QuestDto>>
     @POST("quests/{id}/claim") suspend fun claimQuest(@Path("id") id: String): ApiResponse<JsonElement>
     @GET("rewards/daily") suspend fun getDailyStatus(): ApiResponse<DailyStatusDto>

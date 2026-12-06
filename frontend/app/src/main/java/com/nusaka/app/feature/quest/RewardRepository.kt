@@ -1,4 +1,4 @@
-package com.nusaka.app.feature.mission
+package com.nusaka.app.feature.quest
 
 import com.nusaka.app.core.network.inIndonesian
 import com.nusaka.app.core.network.safeApiCall
@@ -16,7 +16,7 @@ interface RewardRepository {
 }
 
 @Singleton
-class RewardRepositoryImpl @Inject constructor(private val api: MissionApi) : RewardRepository {
+class RewardRepositoryImpl @Inject constructor(private val api: QuestApi) : RewardRepository {
     override suspend fun getDailyStatus() = safeApiCall({ api.getDailyStatus() }) {
         DailyRewardStatus(it!!.isAvailable, it.nextAvailableAt?.let { t -> runCatching { Instant.parse(t) }.getOrNull() })
     }

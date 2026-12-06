@@ -1,4 +1,4 @@
-package com.nusaka.app.feature.mission
+package com.nusaka.app.feature.quest
 
 import com.nusaka.app.core.network.inIndonesian
 import com.nusaka.app.core.network.safeApiCall
@@ -29,7 +29,7 @@ interface QuestRepository {
 }
 
 @Singleton
-class QuestRepositoryImpl @Inject constructor(private val api: MissionApi) : QuestRepository {
+class QuestRepositoryImpl @Inject constructor(private val api: QuestApi) : QuestRepository {
     override suspend fun getQuests() =
         safeApiCall({ api.getQuests() }) { list -> list.orEmpty().map { it.toDomain() } }
 

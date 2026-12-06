@@ -1,4 +1,4 @@
-package com.nusaka.app.feature.mission
+package com.nusaka.app.feature.quest
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -15,7 +15,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class MissionViewModel @Inject constructor(
+class QuestViewModel @Inject constructor(
     private val quests: QuestRepository,
     private val rewards: RewardRepository,
     private val users: UserRepository,

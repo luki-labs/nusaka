@@ -292,6 +292,28 @@ fun StatPill(
 }
 
 @Composable
+private fun StatItem(
+    icon: NusakaIcon,
+    value: String,
+    valueColor: Color,
+    onClick: (() -> Unit)? = null,
+    description: String? = null,
+) {
+    Row(
+        modifier = Modifier
+            .clip(CircleShape)
+            .then(if (onClick != null) Modifier.minimumInteractiveComponentSize().clickable(role = Role.Button, onClick = onClick) else Modifier)
+            .then(if (description != null) Modifier.clearAndSetSemantics { contentDescription = description } else Modifier)
+            .padding(horizontal = 4.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        NIcon(icon, size = 24.dp)
+        Spacer(Modifier.width(4.dp))
+        Text(value, style = T.Stat, color = valueColor, maxLines = 1, softWrap = false)
+    }
+}
+
+@Composable
 fun LanguagePill(name: String, onClick: (() -> Unit)? = null, modifier: Modifier = Modifier) {
     DepthSurface(
         modifier = modifier.then(if (onClick != null) Modifier.minimumInteractiveComponentSize() else Modifier),
@@ -333,12 +355,12 @@ fun StatsBar(
                 else -> Spacer(Modifier)
             }
             Spacer(Modifier.width(8.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                StatPill(NusakaIcons.Streak, "${stats.currentStreak}", C.StreakSoft, C.StreakDepth, C.SecondaryText,
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                StatItem(NusakaIcons.Streak, "${stats.currentStreak}", C.SecondaryText,
                     onClick = onStreakClick, description = "${stats.currentStreak} hari beruntun")
-                StatPill(NusakaIcons.Energy, "${stats.energy}", C.EnergySoft, C.EnergyDepth, C.TextPrimary,
+                StatItem(NusakaIcons.Energy, "${stats.energy}", C.TextPrimary,
                     onClick = onEnergyClick, description = "${stats.energy} energi")
-                StatPill(NusakaIcons.Gem, "${stats.gems}", C.GemSoft, C.GemDepth, C.DangerText, onClick = onGemsClick,
+                StatItem(NusakaIcons.Gem, "${stats.gems}", C.DangerText, onClick = onGemsClick,
                     description = "${stats.gems} permata" + if (onGemsClick != null) ", buka toko" else "")
             }
         }

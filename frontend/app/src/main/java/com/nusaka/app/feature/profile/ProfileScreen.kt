@@ -174,8 +174,6 @@ private fun LanguageCard(data: ProfileData, modifier: Modifier = Modifier) {
     val avatar = data.languageName.ifBlank { data.languageCode }.ifBlank { "?" }
     NusakaCard(modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-            InitialAvatar(avatar, 44.dp, bg = C.Primary)
-            Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text(

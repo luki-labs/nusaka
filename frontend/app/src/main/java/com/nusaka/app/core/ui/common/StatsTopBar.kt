@@ -1,15 +1,21 @@
 package com.nusaka.app.core.ui.common
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.nusaka.app.core.model.Language
 import com.nusaka.app.core.model.UserStats
@@ -45,8 +51,6 @@ fun StatsTopBar(
                         .background(if (selected) C.PrimarySoft else C.Surface).padding(horizontal = 12.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    InitialAvatar(lang.name.ifBlank { lang.code }, 32.dp, bg = C.Primary)
-                    Spacer(Modifier.width(10.dp))
                     Text(
                         languageLabel(lang.name, lang.code),
                         style = if (selected) T.BodyBold else T.Body,
@@ -77,4 +81,55 @@ fun StatsTopBar(
         onStreakClick = { dialog = TopBarDialog.Streak },
         onEnergyClick = { dialog = TopBarDialog.Energy },
     )
+}
+
+@Composable
+private fun StatsBar(
+    stats: UserStats,
+    modifier: Modifier = Modifier,
+    languageName: String? = null,
+    title: String? = null,
+    onGemsClick: (() -> Unit)? = null,
+    onLanguageClick: (() -> Unit)? = null,
+    onStreakClick: (() -> Unit)? = null,
+    onEnergyClick: (() -> Unit)? = null,
+) {
+    Column(modifier.fillMaxWidth().background(C.Surface)) {
+        Row(
+            Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 18.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            when {
+                languageName != null -> LanguagePill(languageName, onLanguageClick, Modifier.weight(1f, fill = false))
+                title != null -> Text(title, style = T.H2, modifier = Modifier.semantics { heading() })
+                else -> Spacer(Modifier)
+            }
+            Spacer(Modifier.width(8.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                StatItem(NusakaIcons.Streak, "${stats.currentStreak}",
+                    onClick = onStreakClick, description = "${stats.currentStreak} hari beruntun")
+                StatItem(NusakaIcons.Energy, "${stats.energy}",
+                    onClick = onEnergyClick, description = "${stats.energy} energi")
+                StatItem(NusakaIcons.Gem, "${stats.gems}", onClick = onGemsClick,
+                    description = "${stats.gems} permata" + if (onGemsClick != null) ", buka toko" else "")
+            }
+        }
+        Box(Modifier.fillMaxWidth().height(2.dp).background(C.Border))
+    }
+}
+
+@Composable
+private fun LanguagePill(name: String, onClick: (() -> Unit)? = null, modifier: Modifier = Modifier) {
+    DepthSurface(
+        modifier = modifier.then(if (onClick != null) Modifier.minimumInteractiveComponentSize() else Modifier),
+        color = C.Surface, depthColor = C.DepthNeutral, shape = CircleShape, depth = 3.dp,
+        border = BorderStroke(2.dp, C.DepthNeutral), onClick = onClick,
+    ) {
+        Row(Modifier.padding(start = 14.dp, end = 10.dp, top = 10.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(name, style = T.Label, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+            Spacer(Modifier.width(6.dp))
+            NIcon(NusakaIcons.Dropdown, size = 16.dp, tint = C.TextSecondary)
+        }
+    }
 }

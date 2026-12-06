@@ -40,7 +40,7 @@ import com.nusaka.app.core.ui.common.NusakaIcon
 import com.nusaka.app.core.ui.common.NusakaIconButton
 import com.nusaka.app.core.ui.common.NusakaIcons
 import com.nusaka.app.core.ui.common.SkeletonBlock
-import com.nusaka.app.core.ui.common.StatPill
+import com.nusaka.app.core.ui.common.StatItem
 import com.nusaka.app.core.ui.common.StateContent
 import com.nusaka.app.core.ui.common.UiState
 import com.nusaka.app.core.ui.common.shimmer
@@ -71,7 +71,7 @@ fun ShopScreen(onBack: () -> Unit, vm: ShopViewModel = hiltViewModel()) {
             Spacer(Modifier.width(4.dp))
             Text("Toko", style = T.H3, modifier = Modifier.weight(1f))
             (vm.state as? UiState.Success)?.data?.user?.stats?.gems?.let { gems ->
-                StatPill(NusakaIcons.Gem, "$gems", C.GemSoft, C.GemDepth, C.DangerText)
+                StatItem(NusakaIcons.Gem, "$gems", description = "$gems permata")
             }
         }
 

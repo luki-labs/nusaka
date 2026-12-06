@@ -45,25 +45,19 @@ internal fun NoEnergyView(vm: LessonViewModel, onClose: () -> Unit, onOpenShop: 
                 style = T.Body, color = C.TextSecondary, textAlign = TextAlign.Center,
             )
             Spacer(Modifier.height(16.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                StatPill(
-                    NusakaIcons.Energy, "${vm.energy}", C.EnergySoft, C.EnergyDepth, C.TextPrimary,
-                    description = "${vm.energy} energi",
-                )
-                StatPill(
-                    NusakaIcons.Gem, "${vm.gems}", C.GemSoft, C.GemDepth, C.DangerText,
-                    description = "${vm.gems} permata",
-                )
+            Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                StatItem(NusakaIcons.Energy, "${vm.energy}", description = "${vm.energy} energi")
+                StatItem(NusakaIcons.Gem, "${vm.gems}", description = "${vm.gems} permata")
             }
             vm.error?.let { Spacer(Modifier.height(8.dp)); Text(it, style = T.Label, color = C.DangerText, textAlign = TextAlign.Center) }
         }
         Column(Modifier.padding(D.ScreenMargin), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             val item = vm.refill
             if (item != null && vm.gems >= item.price) {
-                NusakaButton("${item.name} (${item.price})", onClick = vm::buyRefill, loading = vm.buying, style = ButtonStyle.Secondary,
+                NusakaButton("${item.name} (${item.price})", onClick = vm::buyRefill, loading = vm.buying, style = ButtonStyle.Primary,
                     leading = { NIcon(NusakaIcons.Gem, size = 20.dp) })
             } else {
-                NusakaButton("Lihat Toko", onClick = onOpenShop, style = ButtonStyle.Secondary)
+                NusakaButton("Lihat Toko", onClick = onOpenShop, style = ButtonStyle.Primary)
             }
             NusakaButton("Nanti saja", onClick = onClose, style = ButtonStyle.Tertiary)
         }

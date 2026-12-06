@@ -59,7 +59,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
-import com.nusaka.app.core.model.UserStats
 import com.nusaka.app.core.ui.theme.NusakaColors as C
 import com.nusaka.app.core.ui.theme.NusakaDimens as D
 import com.nusaka.app.core.ui.theme.NusakaType as T
@@ -273,29 +272,9 @@ fun NusakaTextField(
 }
 
 @Composable
-fun StatPill(
-    icon: NusakaIcon, value: String, bg: Color, depth: Color, valueColor: Color,
-    onClick: (() -> Unit)? = null, description: String? = null,
-) {
-    DepthSurface(
-        modifier = Modifier
-            .then(if (onClick != null) Modifier.minimumInteractiveComponentSize() else Modifier)
-            .then(if (description != null) Modifier.clearAndSetSemantics { contentDescription = description } else Modifier),
-        color = bg, depthColor = depth, shape = CircleShape, depth = 3.dp, onClick = onClick,
-    ) {
-        Row(Modifier.padding(start = 8.dp, end = 10.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            NIcon(icon, size = 22.dp)
-            Spacer(Modifier.width(4.dp))
-            Text(value, style = T.Stat, color = valueColor, maxLines = 1, softWrap = false)
-        }
-    }
-}
-
-@Composable
-private fun StatItem(
+fun StatItem(
     icon: NusakaIcon,
     value: String,
-    valueColor: Color,
     onClick: (() -> Unit)? = null,
     description: String? = null,
 ) {
@@ -307,64 +286,9 @@ private fun StatItem(
             .padding(horizontal = 4.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        NIcon(icon, size = 24.dp)
+        NIcon(icon, size = 28.dp)
         Spacer(Modifier.width(4.dp))
-        Text(value, style = T.Stat, color = valueColor, maxLines = 1, softWrap = false)
-    }
-}
-
-@Composable
-fun LanguagePill(name: String, onClick: (() -> Unit)? = null, modifier: Modifier = Modifier) {
-    DepthSurface(
-        modifier = modifier.then(if (onClick != null) Modifier.minimumInteractiveComponentSize() else Modifier),
-        color = C.Surface, depthColor = C.DepthNeutral, shape = CircleShape, depth = 3.dp,
-        border = BorderStroke(2.dp, C.DepthNeutral), onClick = onClick,
-    ) {
-        Row(Modifier.padding(start = 6.dp, end = 12.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(32.dp).clip(CircleShape).background(C.Primary), contentAlignment = Alignment.Center) {
-                Text(name.take(1), style = T.Label)
-            }
-            Spacer(Modifier.width(8.dp))
-            Text(name, style = T.Label, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
-            Spacer(Modifier.width(6.dp))
-            NIcon(NusakaIcons.Dropdown, size = 16.dp, tint = C.TextSecondary)
-        }
-    }
-}
-
-@Composable
-fun StatsBar(
-    stats: UserStats,
-    modifier: Modifier = Modifier,
-    languageName: String? = null,
-    title: String? = null,
-    onGemsClick: (() -> Unit)? = null,
-    onLanguageClick: (() -> Unit)? = null,
-    onStreakClick: (() -> Unit)? = null,
-    onEnergyClick: (() -> Unit)? = null,
-) {
-    Column(modifier.fillMaxWidth().background(C.Surface)) {
-        Row(
-            Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 18.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            when {
-                languageName != null -> LanguagePill(languageName, onLanguageClick, Modifier.weight(1f, fill = false))
-                title != null -> Text(title, style = T.H2, modifier = Modifier.semantics { heading() })
-                else -> Spacer(Modifier)
-            }
-            Spacer(Modifier.width(8.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                StatItem(NusakaIcons.Streak, "${stats.currentStreak}", C.SecondaryText,
-                    onClick = onStreakClick, description = "${stats.currentStreak} hari beruntun")
-                StatItem(NusakaIcons.Energy, "${stats.energy}", C.TextPrimary,
-                    onClick = onEnergyClick, description = "${stats.energy} energi")
-                StatItem(NusakaIcons.Gem, "${stats.gems}", C.DangerText, onClick = onGemsClick,
-                    description = "${stats.gems} permata" + if (onGemsClick != null) ", buka toko" else "")
-            }
-        }
-        Box(Modifier.fillMaxWidth().height(2.dp).background(C.Border))
+        Text(value, style = T.Stat, color = C.TextPrimary, maxLines = 1, softWrap = false)
     }
 }
 

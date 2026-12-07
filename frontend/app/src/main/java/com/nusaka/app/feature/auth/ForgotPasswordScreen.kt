@@ -39,7 +39,7 @@ fun ForgotPasswordScreen(
         FormErrorBanner(s.errors.form)
         NusakaTextField(
             "Email", s.email, vm::onEmail, placeholder = "Masukkan email", error = s.errors[AuthField.EMAIL],
-            leadingIcon = NusakaIcons.Mail, keyboardType = KeyboardType.Email,
+            leadingIcon = NusakaIcons.Email, keyboardType = KeyboardType.Email,
             imeAction = ImeAction.Send, onImeAction = submit,
             focusRequester = email, onFocusLost = vm::blurEmail,
         )

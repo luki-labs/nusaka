@@ -27,6 +27,7 @@ data class StoryDto(
 @Serializable
 data class StoryPagesDto(
     val id: String, val title: String, val pages: List<StoryPageDto>,
+    val description: String? = null,
     val coverImageUrl: String? = null,
     val language: StoryLanguageDto? = null,
 )
@@ -38,7 +39,7 @@ internal fun StoryDto.toDomain() = Story(
 )
 
 internal fun StoryPagesDto.toDomain() = StoryContent(
-    id = id, title = title, coverImageUrl = coverImageUrl,
+    id = id, title = title, description = description, coverImageUrl = coverImageUrl,
     languageCode = language?.code.orEmpty(), languageName = language?.name.orEmpty(),
     pages = pages.sortedBy { it.order }.map { p -> StoryPage(p.id, p.order, p.content, p.imageUrl) },
 )

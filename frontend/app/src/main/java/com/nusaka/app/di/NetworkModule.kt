@@ -6,7 +6,7 @@ import com.nusaka.app.core.network.TokenAuthenticator
 import com.nusaka.app.feature.auth.AuthApi
 import com.nusaka.app.feature.leaderboard.LeaderboardApi
 import com.nusaka.app.feature.learning.LearningApi
-import com.nusaka.app.feature.mission.MissionApi
+import com.nusaka.app.feature.quest.QuestApi
 import com.nusaka.app.feature.profile.UserApi
 import com.nusaka.app.feature.shop.ShopApi
 import com.nusaka.app.feature.story.StoryApi
@@ -47,7 +47,7 @@ object NetworkModule {
     @Provides @Singleton fun provideAuthApi(r: Retrofit): AuthApi = r.create(AuthApi::class.java)
     @Provides @Singleton fun provideLearningApi(r: Retrofit): LearningApi = r.create(LearningApi::class.java)
     @Provides @Singleton fun provideStoryApi(r: Retrofit): StoryApi = r.create(StoryApi::class.java)
-    @Provides @Singleton fun provideMissionApi(r: Retrofit): MissionApi = r.create(MissionApi::class.java)
+    @Provides @Singleton fun provideQuestApi(r: Retrofit): QuestApi = r.create(QuestApi::class.java)
     @Provides @Singleton fun provideShopApi(r: Retrofit): ShopApi = r.create(ShopApi::class.java)
     @Provides @Singleton fun provideLeaderboardApi(r: Retrofit): LeaderboardApi = r.create(LeaderboardApi::class.java)
     @Provides @Singleton fun provideUserApi(r: Retrofit): UserApi = r.create(UserApi::class.java)

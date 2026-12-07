@@ -42,8 +42,13 @@ fun LessonScreen(onClose: () -> Unit, onOpenShop: () -> Unit, vm: LessonViewMode
             title = "Keluar dari pelajaran?",
             message = "Progres belum tersimpan dan energi tidak kembali.",
             icon = NusakaIcons.Close,
-            confirmText = "Keluar", confirmStyle = ButtonStyle.Danger, onConfirm = { confirmQuit = false; onClose() },
-            dismissText = "Lanjut belajar", onDismiss = { confirmQuit = false },
+            confirmText = "Keluar",
+            confirmStyle = ButtonStyle.GhostDanger,
+            onConfirm = { confirmQuit = false; onClose() },
+            dismissText = "Lanjut belajar",
+            dismissStyle = ButtonStyle.Tertiary,
+            dismissFirst = true,
+            onDismiss = { confirmQuit = false },
         )
     }
 
@@ -115,7 +120,7 @@ private fun PlayingView(s: PlayingState, vm: LessonViewModel, onQuit: () -> Unit
             ) {
                 if (state.retry) {
                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(bottom = 10.dp)) {
-                        NIcon(NusakaIcons.Replay10, size = 16.dp, tint = C.DangerText)
+                        NIcon(NusakaIcons.Retry, size = 20.dp, tint = C.DangerText)
                         Spacer(Modifier.width(6.dp))
                         Text("KESALAHAN SEBELUMNYA", style = T.CaptionBold, color = C.DangerText)
                     }
@@ -123,7 +128,7 @@ private fun PlayingView(s: PlayingState, vm: LessonViewModel, onQuit: () -> Unit
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(state.current.prompt, style = T.H3, modifier = Modifier.weight(1f).semantics { heading() })
                     spokenWord(state.current.prompt)?.let { w ->
-                        NusakaIconButton(NusakaIcons.Volume, "Dengarkan \"$w\"", { vm.speak(w) }, tint = C.SecondaryText)
+                        NusakaIconButton(NusakaIcons.Audio, "Dengarkan \"$w\"", { vm.speak(w) }, tint = C.SecondaryText)
                     }
                 }
                 Spacer(Modifier.height(20.dp))
@@ -133,7 +138,7 @@ private fun PlayingView(s: PlayingState, vm: LessonViewModel, onQuit: () -> Unit
                         GaruAnimated(Modifier.size(88.dp), controller = garu, tapAction = GaruAction.Jump)
                         Spacer(Modifier.width(8.dp))
                         SpeechBubble(source, Modifier.weight(1f))
-                        NusakaIconButton(NusakaIcons.Volume, "Dengarkan kalimat", { vm.speak(source) }, tint = C.SecondaryText)
+                        NusakaIconButton(NusakaIcons.Audio, "Dengarkan kalimat", { vm.speak(source) }, tint = C.SecondaryText)
                     }
                     Spacer(Modifier.height(20.dp))
                 }

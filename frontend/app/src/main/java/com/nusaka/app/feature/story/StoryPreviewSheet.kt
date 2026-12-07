@@ -71,7 +71,7 @@ internal fun StoryPreviewSheet(
                     Box(
                         Modifier.align(Alignment.TopEnd).padding(12.dp).size(32.dp).clip(CircleShape).background(C.Surface),
                         contentAlignment = Alignment.Center,
-                    ) { NIcon(NusakaIcons.Lock, size = 16.dp, tint = C.TextSecondary) }
+                    ) { NIcon(NusakaIcons.Locked, size = 24.dp, tint = C.TextSecondary) }
                 }
             }
             Spacer(Modifier.height(16.dp))
@@ -100,9 +100,19 @@ internal fun StoryPreviewSheet(
                 )
             }
             if (story.isInProgress) {
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(12.dp))
                 val read = (story.lastReadPage ?: 1).coerceIn(1, maxOf(story.pageCount, 1))
-                NusakaProgressBar(read / maxOf(story.pageCount, 1).toFloat(), Modifier.fillMaxWidth(), height = 8.dp, fill = C.Danger)
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    NusakaProgressBar(
+                        read / maxOf(story.pageCount, 1).toFloat(),
+                        Modifier.weight(1f),
+                        height = 10.dp,
+                        track = C.Border,
+                        fill = C.Primary,
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    Text("$read/${story.pageCount}", style = T.CaptionBold, color = C.TextSecondary)
+                }
             }
             StatusLine(story, downloading)
             error?.let {
@@ -114,7 +124,7 @@ internal fun StoryPreviewSheet(
             if (!story.isUnlocked) {
                 NusakaButton(
                     "Buka cerita (${story.unlockPrice})", onClick = onUnlock, loading = unlocking,
-                    leading = { NIcon(NusakaIcons.Gem, size = 20.dp, tint = C.Gem) },
+                    leading = { NIcon(NusakaIcons.Gem, size = 24.dp) },
                 )
             } else {
                 Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -131,12 +141,11 @@ private fun StatusLine(story: Story, downloading: Boolean) {
     val (text, color) = when {
         downloading -> "Mengunduh cerita…" to C.SecondaryText
         story.download != null -> "Tersimpan offline (${formatBytes(story.download.sizeBytes)})" to C.SuccessStrong
-        story.isInProgress -> "Halaman ${story.lastReadPage}/${story.pageCount}" to C.SecondaryText
         else -> return
     }
     Spacer(Modifier.height(8.dp))
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) {
-        if (story.download != null && !downloading) { NIcon(NusakaIcons.Check, size = 14.dp, tint = C.SuccessStrong); Spacer(Modifier.width(4.dp)) }
+        if (story.download != null && !downloading) { NIcon(NusakaIcons.Check, size = 20.dp, tint = C.SuccessStrong); Spacer(Modifier.width(4.dp)) }
         Text(text, style = T.Label, color = color)
     }
 }
@@ -156,11 +165,11 @@ private fun DownloadButton(story: Story, downloading: Boolean, onDownload: () ->
                 downloading -> CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 3.dp, color = C.Secondary)
                 saved -> NIcon(
                     NusakaIcons.Check,
-                    size = 24.dp,
+                    size = 28.dp,
                     tint = C.OnColor,
                     contentDescription = "Tersimpan offline. Ketuk untuk menghapus",
                 )
-                else -> NIcon(NusakaIcons.Download, size = 24.dp, tint = C.TextPrimary, contentDescription = "Unduh untuk dibaca offline")
+                else -> NIcon(NusakaIcons.Download, size = 28.dp, tint = C.TextPrimary, contentDescription = "Unduh untuk dibaca offline")
             }
         }
     }
@@ -195,7 +204,7 @@ private fun CoverPreview(story: Story) {
                 .padding(vertical = 16.dp)
                 .fillMaxHeight()
                 .aspectRatio(0.75f, matchHeightConstraintsFirst = true)
-                .clip(RoundedCornerShape(16.dp)),
+                .clip(RoundedCornerShape(D.RadiusLg)),
         )
     }
 }

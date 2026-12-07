@@ -163,7 +163,7 @@ private fun ReaderContent(story: StoryContent, vm: StoryReaderViewModel, onBack:
                 Box(Modifier.width(60.dp).height(54.dp), contentAlignment = Alignment.Center) {
                     NIcon(
                         NusakaIcons.Back,
-                        size = 22.dp,
+                        size = 28.dp,
                         tint = if (page > 0) C.TextPrimary else C.TextDisabled,
                         contentDescription = "Halaman sebelumnya",
                     )
@@ -207,7 +207,7 @@ private fun StoryPageContent(
                 Modifier.clip(CircleShape).background(C.PrimarySoft).padding(horizontal = 12.dp, vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                NIcon(NusakaIcons.Volume, size = 16.dp, tint = C.SecondaryText)
+                NIcon(NusakaIcons.Audio, size = 20.dp, tint = C.SecondaryText)
                 Spacer(Modifier.width(6.dp))
                 Text("Ketuk kata untuk mendengar cara membacanya", style = T.CaptionBold, color = C.SecondaryText)
             }
@@ -277,7 +277,7 @@ private fun WordCard(word: String, language: String, onPlay: () -> Unit) {
             Modifier.size(52.dp).clip(CircleShape).background(C.Primary)
                 .clickable(role = Role.Button, onClickLabel = "Dengar lagi", onClick = onPlay),
             contentAlignment = Alignment.Center,
-        ) { NIcon(NusakaIcons.Volume, size = 24.dp, tint = C.TextPrimary, contentDescription = "Dengar \"$word\" lagi") }
+        ) { NIcon(NusakaIcons.Audio, size = 28.dp, tint = C.TextPrimary, contentDescription = "Dengar \"$word\" lagi") }
     }
 }
 
@@ -298,7 +298,7 @@ private fun StoryCompletionContent(
                     Modifier.offset(x = 12.dp, y = 12.dp).size(48.dp).clip(CircleShape).background(C.SuccessStrong)
                         .border(4.dp, C.Page, CircleShape),
                     contentAlignment = Alignment.Center,
-                ) { NIcon(NusakaIcons.Check, size = 24.dp, tint = C.OnColor) }
+                ) { NIcon(NusakaIcons.Check, size = 28.dp, tint = C.OnColor) }
             }
         },
         tiles = {

@@ -140,16 +140,16 @@ fun HomeScreen(
 private fun UnitBanner(unit: UnitInfo, language: String) {
     AnimatedContent(unit, transitionSpec = { fadeIn(tween(180)) togetherWith fadeOut(tween(120)) }, label = "unit-banner",
         contentKey = { it.order }) { u ->
-        DepthSurface(
-            modifier = Modifier.fillMaxWidth().padding(start = D.ScreenMargin, end = D.ScreenMargin, top = 12.dp),
-            color = C.Primary, depthColor = C.PrimaryDepth, shape = RoundedCornerShape(20.dp),
+        NusakaCard(
+            Modifier.fillMaxWidth().padding(start = D.ScreenMargin, end = D.ScreenMargin, top = 12.dp),
+            color = C.Primary, depthColor = C.PrimaryDepth, border = null,
         ) {
             Row(
-                Modifier.fillMaxWidth().padding(start = 16.dp, top = 12.dp, bottom = 12.dp, end = 8.dp)
+                Modifier.fillMaxWidth().padding(start = D.CardPadding, top = D.CardPadding, bottom = D.CardPadding, end = D.CardPaddingCompact)
                     .semantics(mergeDescendants = true) { heading() },
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text("UNIT ${u.order} BAHASA ${language.uppercase()}", style = T.CaptionBold, color = BannerInk)
                     Text(u.title, style = T.H3, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     Spacer(Modifier.height(4.dp))
@@ -217,14 +217,14 @@ private fun PathRow(
     }
 }
 
-private data class NodeLook(val face: Color, val depth: Color, val icon: NusakaIcon, val tint: Color, val size: Dp, val label: String)
+private data class NodeLook(val face: Color, val depth: Color, val icon: NusakaIcon, val size: Dp, val label: String, val tint: Color = Color.Unspecified)
 
 private fun look(item: PathItem): NodeLook = when (item) {
     is PathItem.Lesson -> when (item.state) {
-        NodeState.Done -> NodeLook(C.Primary, C.PrimaryDepth, NusakaIcons.Check, C.TextPrimary, NodeSize, "selesai")
-        NodeState.Current -> NodeLook(C.Primary, C.PrimaryDepth, NusakaIcons.Play, C.TextPrimary, CurrentSize, "pelajaran berikutnya")
-        NodeState.Open -> NodeLook(C.Primary, C.PrimaryDepth, NusakaIcons.Play, C.TextPrimary, NodeSize, "terbuka")
-        NodeState.Locked -> NodeLook(C.Border, C.LockedDepth, NusakaIcons.Lock, C.BorderStrong, NodeSize, "terkunci")
+        NodeState.Done -> NodeLook(C.Primary, C.PrimaryDepth, NusakaIcons.Check, NodeSize, "selesai", C.TextPrimary)
+        NodeState.Current -> NodeLook(C.Primary, C.PrimaryDepth, NusakaIcons.Play, CurrentSize, "pelajaran berikutnya", C.TextPrimary)
+        NodeState.Open -> NodeLook(C.Primary, C.PrimaryDepth, NusakaIcons.Play, NodeSize, "terbuka", C.TextPrimary)
+        NodeState.Locked -> NodeLook(C.Border, C.LockedDepth, NusakaIcons.Locked, NodeSize, "terkunci", C.BorderStrong)
     }.let { it.copy(label = "Pelajaran ${item.number}: ${item.lesson.title}, ${it.label}") }
     is PathItem.Divider -> error("no node")
 }
@@ -235,7 +235,6 @@ private fun Node(item: PathItem, onClick: () -> Unit, pop: Boolean) {
     val current = item is PathItem.Lesson && item.state == NodeState.Current
     val face by animateColorAsState(l.face, tween(450), label = "node-face")
     val depth by animateColorAsState(l.depth, tween(450), label = "node-depth")
-    val tint by animateColorAsState(l.tint, tween(450), label = "node-tint")
     val reduced = rememberReducedMotion()
 
     val popScale = remember { Animatable(1f) }
@@ -274,7 +273,7 @@ private fun Node(item: PathItem, onClick: () -> Unit, pop: Boolean) {
             color = face, depthColor = depth, shape = CircleShape, depth = 6.dp, onClick = onClick,
         ) {
             Box(Modifier.size(l.size), contentAlignment = Alignment.Center) {
-                NIcon(l.icon, size = l.size * 0.4f, tint = tint)
+                NIcon(l.icon, size = l.size * 0.48f, tint = l.tint)
             }
         }
     }
@@ -302,8 +301,8 @@ private fun Popover(
             val w = 11.dp.toPx()
             drawPath(Path().apply { moveTo(cx - w, size.height); lineTo(cx + w, size.height); lineTo(cx, 0f); close() }, face)
         }
-        DepthSurface(Modifier.fillMaxWidth(), color = face, depthColor = depth, shape = RoundedCornerShape(20.dp)) {
-            Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        NusakaCard(Modifier.fillMaxWidth(), color = face, depthColor = depth, border = null) {
+            Column(Modifier.fillMaxWidth().padding(D.CardPadding), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 when (item) {
                     is PathItem.Lesson -> {
                         Text(item.lesson.title, style = T.H4)
@@ -315,7 +314,7 @@ private fun Popover(
                             )
                             NodeState.Done -> {
                                 Text("Selesai · 1 energi (tanpa XP tambahan)", style = T.Label, color = ink)
-                                Spacer(Modifier.height(4.dp))
+                                Spacer(Modifier.height(8.dp))
                                 if (energy < 1) {
                                     Text("Energi habis. Isi di Toko atau ambil hadiah harian.", style = T.Label, color = C.DangerText)
                                     NusakaButton("Isi energi di Toko", onClick = onOpenShop, style = ButtonStyle.Outline)
@@ -325,7 +324,7 @@ private fun Popover(
                             }
                             else -> {
                                 Text("${item.lesson.exerciseCount} latihan · 1 energi", style = T.Label, color = ink)
-                                Spacer(Modifier.height(4.dp))
+                                Spacer(Modifier.height(8.dp))
                                 if (energy < 1) {
                                     Text("Energi habis. Isi di Toko atau ambil hadiah harian.", style = T.Label, color = C.DangerText)
                                     NusakaButton("Isi energi di Toko", onClick = onOpenShop, style = ButtonStyle.Outline)
@@ -355,7 +354,7 @@ private fun UnitDivider(unit: UnitInfo) {
                 .padding(horizontal = 14.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            if (!unit.isOpen) { NIcon(NusakaIcons.Lock, size = 14.dp, tint = C.TextSecondary); Spacer(Modifier.width(6.dp)) }
+            if (!unit.isOpen) { NIcon(NusakaIcons.Locked, size = 20.dp, tint = C.TextSecondary); Spacer(Modifier.width(6.dp)) }
             Text("UNIT ${unit.order}: ${unit.title.uppercase()}", style = T.CaptionBold, color = C.TextSecondary,
                 maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
@@ -370,7 +369,7 @@ private fun HomeSkeleton() {
             .semantics { contentDescription = "Memuat Beranda" },
     ) {
         Row(
-            Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 18.dp),
+            Modifier.fillMaxWidth().padding(start = D.ScreenMargin, end = D.ScreenMargin, top = 12.dp, bottom = 18.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             SkeletonBlock(Modifier.size(104.dp, 44.dp), CircleShape)
@@ -379,7 +378,7 @@ private fun HomeSkeleton() {
         }
         SkeletonBlock(
             Modifier.padding(horizontal = D.ScreenMargin).fillMaxWidth().height(116.dp),
-            RoundedCornerShape(20.dp),
+            RoundedCornerShape(D.RadiusLg),
         )
         Spacer(Modifier.height(28.dp))
         listOf(0, 60, 80, 60, 0).forEach { x ->

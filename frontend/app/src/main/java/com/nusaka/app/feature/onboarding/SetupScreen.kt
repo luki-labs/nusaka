@@ -12,7 +12,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -54,13 +53,13 @@ import com.nusaka.app.R
 import com.nusaka.app.core.storage.DailyGoal
 import com.nusaka.app.core.storage.LearningPreferences
 import com.nusaka.app.core.ui.common.ButtonStyle
-import com.nusaka.app.core.ui.common.DepthSurface
 import com.nusaka.app.core.ui.common.ErrorBox
 import com.nusaka.app.core.ui.common.GaruReading
 import com.nusaka.app.core.ui.common.GaruWithBell
 import com.nusaka.app.core.ui.common.LoadingBox
 import com.nusaka.app.core.ui.common.NIcon
 import com.nusaka.app.core.ui.common.NusakaButton
+import com.nusaka.app.core.ui.common.NusakaCard
 import com.nusaka.app.core.ui.common.NusakaIconButton
 import com.nusaka.app.core.ui.common.NusakaIcons
 import com.nusaka.app.core.ui.common.NusakaProgressBar
@@ -152,12 +151,11 @@ private fun QuestionStep(
 
 @Composable
 private fun OptionCard(title: String, subtitle: String?, selected: Boolean, onClick: () -> Unit) {
-    DepthSurface(
+    NusakaCard(
         modifier = Modifier.fillMaxWidth().semantics { this.selected = selected },
         color = if (selected) C.PrimarySoft else C.Surface,
         depthColor = if (selected) C.PrimaryDepth else C.DepthNeutral,
-        shape = RoundedCornerShape(D.RadiusMd),
-        border = BorderStroke(2.dp, if (selected) C.PrimaryDepth else C.DepthNeutral),
+        radius = D.RadiusMd,
         onClick = onClick,
     ) {
         Row(
@@ -168,7 +166,7 @@ private fun OptionCard(title: String, subtitle: String?, selected: Boolean, onCl
                 Text(title, style = T.BodyBold)
                 if (subtitle != null) Text(subtitle, style = T.Caption, color = C.TextSecondary)
             }
-            if (selected) NIcon(NusakaIcons.Check, size = 20.dp, tint = C.SecondaryText, contentDescription = "Dipilih")
+            if (selected) NIcon(NusakaIcons.Check, size = 24.dp, tint = C.SecondaryText, contentDescription = "Dipilih")
         }
     }
 }

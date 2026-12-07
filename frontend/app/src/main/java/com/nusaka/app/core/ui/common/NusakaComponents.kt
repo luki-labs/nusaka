@@ -30,6 +30,7 @@ import androidx.compose.material3.ripple
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.focus.FocusRequester
@@ -59,7 +60,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
-import com.nusaka.app.core.model.UserStats
 import com.nusaka.app.core.ui.theme.NusakaColors as C
 import com.nusaka.app.core.ui.theme.NusakaDimens as D
 import com.nusaka.app.core.ui.theme.NusakaType as T
@@ -221,7 +221,7 @@ fun NusakaTextField(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 if (leadingIcon != null) {
-                    NIcon(leadingIcon, size = 20.dp, tint = if (focused) C.SecondaryText else C.TextPlaceholder)
+                    NIcon(leadingIcon, size = 24.dp, tint = if (focused) C.SecondaryText else C.TextPlaceholder)
                     Spacer(Modifier.width(12.dp))
                 }
                 Box(Modifier.weight(1f)) {
@@ -256,7 +256,7 @@ fun NusakaTextField(
                     ) {
                         NIcon(
                             if (showPassword) NusakaIcons.PasswordHide else NusakaIcons.PasswordShow,
-                            size = 22.dp,
+                            size = 24.dp,
                             tint = C.TextSecondary,
                             contentDescription = if (showPassword) "Sembunyikan kata sandi" else "Tampilkan kata sandi",
                         )
@@ -273,84 +273,31 @@ fun NusakaTextField(
 }
 
 @Composable
-fun StatPill(
-    icon: NusakaIcon, value: String, bg: Color, depth: Color, valueColor: Color,
-    iconColor: Color = Color.Unspecified, onClick: (() -> Unit)? = null, description: String? = null,
+fun StatItem(
+    icon: NusakaIcon,
+    value: String,
+    onClick: (() -> Unit)? = null,
+    description: String? = null,
 ) {
-    DepthSurface(
+    Row(
         modifier = Modifier
-            .then(if (onClick != null) Modifier.minimumInteractiveComponentSize() else Modifier)
-            .then(if (description != null) Modifier.clearAndSetSemantics { contentDescription = description } else Modifier),
-        color = bg, depthColor = depth, shape = CircleShape, depth = 3.dp, onClick = onClick,
+            .clip(CircleShape)
+            .then(if (onClick != null) Modifier.minimumInteractiveComponentSize().clickable(role = Role.Button, onClick = onClick) else Modifier)
+            .then(if (description != null) Modifier.clearAndSetSemantics { contentDescription = description } else Modifier)
+            .padding(horizontal = 4.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Row(Modifier.padding(start = 8.dp, end = 10.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            NIcon(icon, size = 20.dp, tint = iconColor)
-            Spacer(Modifier.width(4.dp))
-            Text(value, style = T.Stat, color = valueColor, maxLines = 1, softWrap = false)
-        }
-    }
-}
-
-@Composable
-fun LanguagePill(name: String, onClick: (() -> Unit)? = null, modifier: Modifier = Modifier) {
-    DepthSurface(
-        modifier = modifier.then(if (onClick != null) Modifier.minimumInteractiveComponentSize() else Modifier),
-        color = C.Surface, depthColor = C.DepthNeutral, shape = CircleShape, depth = 3.dp,
-        border = BorderStroke(2.dp, C.DepthNeutral), onClick = onClick,
-    ) {
-        Row(Modifier.padding(start = 6.dp, end = 12.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(32.dp).clip(CircleShape).background(C.Primary), contentAlignment = Alignment.Center) {
-                Text(name.take(1), style = T.Label)
-            }
-            Spacer(Modifier.width(8.dp))
-            Text(name, style = T.Label, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
-            Spacer(Modifier.width(6.dp))
-            NIcon(NusakaIcons.ChevronDown, size = 16.dp, tint = C.TextSecondary)
-        }
-    }
-}
-
-@Composable
-fun StatsBar(
-    stats: UserStats,
-    modifier: Modifier = Modifier,
-    languageName: String? = null,
-    title: String? = null,
-    onGemsClick: (() -> Unit)? = null,
-    onLanguageClick: (() -> Unit)? = null,
-    onStreakClick: (() -> Unit)? = null,
-    onEnergyClick: (() -> Unit)? = null,
-) {
-    Column(modifier.fillMaxWidth().background(C.Surface)) {
-        Row(
-            Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 18.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            when {
-                languageName != null -> LanguagePill(languageName, onLanguageClick, Modifier.weight(1f, fill = false))
-                title != null -> Text(title, style = T.H2, modifier = Modifier.semantics { heading() })
-                else -> Spacer(Modifier)
-            }
-            Spacer(Modifier.width(8.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                StatPill(NusakaIcons.Streak, "${stats.currentStreak}", C.StreakSoft, C.StreakDepth, C.SecondaryText,
-                    onClick = onStreakClick, description = "${stats.currentStreak} hari beruntun")
-                StatPill(NusakaIcons.Energy, "${stats.energy}", C.EnergySoft, C.EnergyDepth, C.TextPrimary,
-                    onClick = onEnergyClick, description = "${stats.energy} energi")
-                StatPill(NusakaIcons.Gem, "${stats.gems}", C.GemSoft, C.GemDepth, C.DangerText, iconColor = C.Gem, onClick = onGemsClick,
-                    description = "${stats.gems} permata" + if (onGemsClick != null) ", buka toko" else "")
-            }
-        }
-        Box(Modifier.fillMaxWidth().height(2.dp).background(C.Border))
+        NIcon(icon, size = 28.dp)
+        Spacer(Modifier.width(4.dp))
+        Text(value, style = T.Stat, color = C.TextPrimary, maxLines = 1, softWrap = false)
     }
 }
 
 data class NavItem(
     val route: String,
     val label: String,
-    val icon: NusakaIcon,
-    val activeIcon: NusakaIcon = icon,
+    val icon: NusakaIcon? = null,
+    val activeIcon: NusakaIcon? = icon,
     val center: Boolean = false,
 )
 
@@ -401,8 +348,11 @@ private fun NavTab(item: NavItem, active: Boolean, modifier: Modifier, onClick: 
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Box(Modifier.graphicsLayer { scaleX = scale; scaleY = scale }) {
-            NIcon(if (active) item.activeIcon else item.icon, size = NavIconSize)
+        val tabIcon = if (active) item.activeIcon ?: item.icon else item.icon
+        if (tabIcon != null) {
+            Box(Modifier.graphicsLayer { scaleX = scale; scaleY = scale }) {
+                NIcon(tabIcon, size = NavIconSize)
+            }
         }
         NavLabel(item.label, active)
         Box(NavIndicator.clip(CircleShape).background(pill))
@@ -485,13 +435,22 @@ fun NusakaProgressBar(
 }
 
 @Composable
-fun TopBar(title: String, onBack: (() -> Unit)?, modifier: Modifier = Modifier) {
+fun TopBar(
+    title: String,
+    onBack: (() -> Unit)?,
+    modifier: Modifier = Modifier,
+    trailing: (@Composable RowScope.() -> Unit)? = null,
+) {
     Row(modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
         if (onBack != null) {
             NusakaIconButton(NusakaIcons.Back, "Kembali", onBack, tint = C.TextPrimary)
             Spacer(Modifier.width(4.dp))
         }
         if (title.isNotEmpty()) Text(title, style = T.H3, modifier = Modifier.semantics { heading() })
+        if (trailing != null) {
+            Spacer(Modifier.weight(1f))
+            trailing()
+        }
     }
 }
 
@@ -555,7 +514,7 @@ fun NusakaIconButton(
     contentDescription: String,
     onClick: (() -> Unit)?,
     modifier: Modifier = Modifier,
-    iconSize: Dp = 24.dp,
+    iconSize: Dp = 28.dp,
     tint: Color = C.TextSecondary,
 ) {
     Box(
@@ -566,6 +525,41 @@ fun NusakaIconButton(
         contentAlignment = Alignment.Center,
     ) {
         NIcon(icon, size = iconSize, tint = if (onClick != null) tint else C.TextDisabled, contentDescription = contentDescription)
+    }
+}
+
+@Composable
+fun NusakaCircleButton(
+    icon: NusakaIcon,
+    description: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    tint: Color = Color.Unspecified,
+    enabled: Boolean = true,
+    loading: Boolean = false,
+    badge: (@Composable BoxScope.() -> Unit)? = null,
+) {
+    val active = enabled || loading
+    Box(modifier.size(62.dp), contentAlignment = Alignment.Center) {
+        DepthSurface(
+            modifier = Modifier.semantics { contentDescription = description },
+            color = if (active) C.Surface else C.Border,
+            depthColor = if (active) C.DepthNeutral else null,
+            shape = CircleShape,
+            depth = D.Depth,
+            border = BorderStroke(2.dp, if (active) C.DepthNeutral else C.Border),
+            onClick = if (active) onClick else null,
+            enabled = enabled && !loading,
+        ) {
+            Box(Modifier.size(56.dp), contentAlignment = Alignment.Center) {
+                if (loading) {
+                    CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 3.dp, color = C.TextPrimary)
+                } else {
+                    NIcon(icon, size = 28.dp, tint = tint, modifier = if (active) Modifier else Modifier.alpha(0.45f))
+                }
+            }
+        }
+        badge?.invoke(this)
     }
 }
 
@@ -642,7 +636,7 @@ fun FeedbackBar(
             Box(
                 Modifier.size(32.dp).clip(CircleShape).background(if (correct) C.SuccessStrong else C.DangerText),
                 contentAlignment = Alignment.Center,
-            ) { NIcon(if (correct) NusakaIcons.Check else NusakaIcons.Close, size = 18.dp, tint = C.OnColor) }
+            ) { NIcon(if (correct) NusakaIcons.Check else NusakaIcons.Close, size = 24.dp, tint = C.OnColor) }
             Spacer(Modifier.width(12.dp))
             Column {
                 Text(

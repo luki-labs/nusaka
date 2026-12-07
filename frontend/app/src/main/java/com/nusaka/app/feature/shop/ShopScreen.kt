@@ -18,14 +18,12 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -39,23 +37,23 @@ import com.nusaka.app.core.ui.common.NusakaButton
 import com.nusaka.app.core.ui.common.NusakaCard
 import com.nusaka.app.core.ui.common.NusakaDialog
 import com.nusaka.app.core.ui.common.NusakaIcon
-import com.nusaka.app.core.ui.common.NusakaIconButton
 import com.nusaka.app.core.ui.common.NusakaIcons
 import com.nusaka.app.core.ui.common.SkeletonBlock
-import com.nusaka.app.core.ui.common.StatPill
+import com.nusaka.app.core.ui.common.StatItem
 import com.nusaka.app.core.ui.common.StateContent
+import com.nusaka.app.core.ui.common.TopBar
 import com.nusaka.app.core.ui.common.UiState
 import com.nusaka.app.core.ui.common.shimmer
 import com.nusaka.app.core.ui.theme.NusakaColors as C
 import com.nusaka.app.core.ui.theme.NusakaDimens as D
 import com.nusaka.app.core.ui.theme.NusakaType as T
 
-private data class InventoryItem(val icon: NusakaIcon, val name: String, val amount: Int, val soft: Color)
+private data class InventoryItem(val icon: NusakaIcon, val name: String, val amount: Int)
 
 private val sections = listOf(
     ShopItemType.ENERGY to "Energi",
     ShopItemType.GEMS to "Permata",
-    ShopItemType.STREAK_FREEZE to "Beruntun",
+    ShopItemType.STREAK_FREEZE to "Pembeku Beruntun",
 )
 
 @Composable
@@ -65,23 +63,22 @@ fun ShopScreen(onBack: () -> Unit, vm: ShopViewModel = hiltViewModel()) {
     }
 
     Column(Modifier.fillMaxSize().background(C.Page).statusBarsPadding().navigationBarsPadding()) {
-        Row(
-            Modifier.fillMaxWidth().padding(start = 8.dp, end = D.ScreenMargin, top = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            NusakaIconButton(NusakaIcons.Back, "Kembali", onBack, tint = C.TextPrimary)
-            Spacer(Modifier.width(4.dp))
-            Text("Toko", style = T.H3, modifier = Modifier.weight(1f))
-            (vm.state as? UiState.Success)?.data?.user?.stats?.gems?.let { gems ->
-                StatPill(NusakaIcons.Gem, "$gems", C.GemSoft, C.GemDepth, C.DangerText, iconColor = C.Gem)
-            }
-        }
+        TopBar(
+            title = "Toko",
+            onBack = onBack,
+            modifier = Modifier.padding(start = 8.dp, end = D.ScreenMargin, top = 8.dp),
+            trailing = {
+                (vm.state as? UiState.Success)?.data?.user?.stats?.gems?.let { gems ->
+                    StatItem(NusakaIcons.Gem, "$gems", description = "$gems permata")
+                }
+            },
+        )
 
         Box(Modifier.weight(1f)) {
             StateContent(vm.state, onRetry = { vm.load() }, loading = { ShopSkeleton() }) { data ->
                 val gems = data.user.stats.gems
                 val inventory = listOf(
-                    InventoryItem(NusakaIcons.StreakFreeze, "Pembeku Beruntun", data.user.streakFreeze, C.Subtle),
+                    InventoryItem(NusakaIcons.StreakFreeze, "Pembeku Beruntun", data.user.streakFreeze),
                 )
                 LazyColumn(
                     contentPadding = PaddingValues(top = 8.dp, bottom = 24.dp),
@@ -140,13 +137,11 @@ private fun InventoryCard(item: InventoryItem, modifier: Modifier = Modifier) {
         },
     ) {
         Column(
-            Modifier.size(144.dp).padding(12.dp),
+            Modifier.size(144.dp).padding(D.CardPaddingCompact),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Box(Modifier.size(40.dp).clip(CircleShape).background(item.soft), contentAlignment = Alignment.Center) {
-                NIcon(item.icon, size = 22.dp)
-            }
+            NIcon(item.icon, size = 40.dp)
             Spacer(Modifier.height(8.dp))
             Text(
                 item.name,
@@ -176,18 +171,16 @@ private fun ShopRow(
     onBuy: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val (icon, soft) = when (item.type) {
-        ShopItemType.ENERGY -> NusakaIcons.Energy to C.EnergySoft
-        ShopItemType.GEMS -> NusakaIcons.Gem to C.GemSoft
-        ShopItemType.STREAK_FREEZE -> NusakaIcons.StreakFreeze to C.Subtle
+    val icon = when (item.type) {
+        ShopItemType.ENERGY -> NusakaIcons.Energy
+        ShopItemType.GEMS -> NusakaIcons.Gem
+        ShopItemType.STREAK_FREEZE -> NusakaIcons.StreakFreeze
     }
     NusakaCard(modifier.fillMaxWidth()) {
-        Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(48.dp).clip(CircleShape).background(soft), contentAlignment = Alignment.Center) {
-                NIcon(icon, size = 26.dp, tint = if (item.type == ShopItemType.GEMS) C.Gem else Color.Unspecified)
-            }
+        Row(Modifier.fillMaxWidth().padding(D.CardPadding), verticalAlignment = Alignment.CenterVertically) {
+            NIcon(icon, size = 40.dp)
             Spacer(Modifier.width(12.dp))
-            Column(Modifier.weight(1f)) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(item.name, style = T.BodyBold)
                 item.description?.let { Text(it, style = T.Caption, color = C.TextSecondary) }
             }
@@ -203,7 +196,7 @@ private fun ShopRow(
 private fun PriceButton(price: Int, enabled: Boolean, loading: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) =
     NusakaButton(
         "$price", onClick = onClick, modifier = modifier, enabled = enabled, loading = loading, size = ButtonSize.Small,
-        leading = { NIcon(NusakaIcons.Gem, size = 16.dp, tint = if (enabled) C.TextPrimary else C.TextSecondary) },
+        leading = { NIcon(NusakaIcons.Gem, size = 24.dp, modifier = if (enabled) Modifier else Modifier.alpha(0.45f)) },
     )
 
 @Composable
@@ -223,13 +216,13 @@ private fun ShopSkeleton() {
                     Modifier.fillMaxWidth().height(80.dp).padding(horizontal = 4.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    SkeletonBlock(Modifier.size(52.dp), RoundedCornerShape(D.RadiusMd))
-                    Spacer(Modifier.width(14.dp))
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                    SkeletonBlock(Modifier.size(40.dp), RoundedCornerShape(D.RadiusMd))
+                    Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         SkeletonBlock(Modifier.fillMaxWidth(0.55f).height(16.dp))
                         SkeletonBlock(Modifier.fillMaxWidth(0.8f).height(12.dp))
                     }
-                    Spacer(Modifier.width(10.dp))
+                    Spacer(Modifier.width(12.dp))
                     SkeletonBlock(Modifier.size(72.dp, 40.dp), RoundedCornerShape(D.RadiusMd))
                 }
             }

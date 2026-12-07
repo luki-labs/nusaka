@@ -29,6 +29,7 @@ data class StoryPage(
 data class StoryContent(
     val id: String,
     val title: String,
+    val description: String? = null,
     val coverImageUrl: String? = null,
     val languageCode: String,
     val languageName: String,
@@ -40,6 +41,7 @@ data class StoryCompletion(val xpReward: Int, val firstCompletion: Boolean, val 
 data class DownloadedStory(
     val id: String,
     val title: String,
+    val description: String? = null,
     val coverImageUrl: String? = null,
     val languageCode: String,
     val languageName: String,

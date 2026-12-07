@@ -40,13 +40,13 @@ fun LoginScreen(
         FormErrorBanner(s.errors.form)
         NusakaTextField(
             "Email", s.email, vm::onEmail, placeholder = "Masukkan email", error = s.errors[AuthField.EMAIL],
-            leadingIcon = NusakaIcons.Mail, keyboardType = KeyboardType.Email,
+            leadingIcon = NusakaIcons.Email, keyboardType = KeyboardType.Email,
             imeAction = ImeAction.Next, onImeAction = { password.requestFocus() },
             focusRequester = email, onFocusLost = vm::blurEmail,
         )
         NusakaTextField(
             "Kata sandi", s.password, vm::onPassword, placeholder = "Masukkan kata sandi", error = s.errors[AuthField.PASSWORD],
-            leadingIcon = NusakaIcons.Lock, isPassword = true,
+            leadingIcon = NusakaIcons.Password, isPassword = true,
             imeAction = ImeAction.Done, onImeAction = submit, focusRequester = password,
         )
         TextLink("Lupa kata sandi?", onForgotPassword, Modifier.align(Alignment.End))

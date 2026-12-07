@@ -23,7 +23,7 @@ import com.nusaka.app.feature.auth.VerifyResetOtpScreen
 import com.nusaka.app.feature.leaderboard.LeaderboardScreen
 import com.nusaka.app.feature.learning.HomeScreen
 import com.nusaka.app.feature.learning.LessonScreen
-import com.nusaka.app.feature.mission.MissionScreen
+import com.nusaka.app.feature.quest.QuestScreen
 import com.nusaka.app.feature.onboarding.OnboardingScreen
 import com.nusaka.app.feature.onboarding.SetupScreen
 import com.nusaka.app.feature.profile.ProfileScreen
@@ -33,10 +33,10 @@ import com.nusaka.app.feature.story.StoryDownloadsScreen
 import com.nusaka.app.feature.story.StoryListScreen
 import com.nusaka.app.feature.story.StoryReaderScreen
 
-enum class Tab(val route: String, val label: String, val icon: NusakaIcon, val activeIcon: NusakaIcon) {
-    HOME("tab_home", "Beranda", NusakaIcons.NavHome, NusakaIcons.NavHomeActive),
+enum class Tab(val route: String, val label: String, val icon: NusakaIcon? = null, val activeIcon: NusakaIcon? = null) {
+    HOME("tab_home", "Beranda"),
     STORY("tab_story", "Cerita", NusakaIcons.NavStory, NusakaIcons.NavStoryActive),
-    MISSION("tab_mission", "Misi", NusakaIcons.NavMission, NusakaIcons.NavMissionActive),
+    QUEST("tab_quest", "Misi", NusakaIcons.NavQuest, NusakaIcons.NavQuestActive),
     LEADERBOARD("tab_leaderboard", "Peringkat", NusakaIcons.NavLeaderboard, NusakaIcons.NavLeaderboardActive),
     PROFILE("tab_profile", "Profil", NusakaIcons.NavProfile, NusakaIcons.NavProfileActive),
 }
@@ -182,7 +182,7 @@ fun MainScreen(
     val backStack by tabNav.currentBackStackEntryAsState()
     val currentRoute = backStack?.destination?.route ?: Tab.HOME.route
     val items = remember {
-        listOf(Tab.STORY, Tab.MISSION, Tab.HOME, Tab.LEADERBOARD, Tab.PROFILE)
+        listOf(Tab.STORY, Tab.QUEST, Tab.HOME, Tab.LEADERBOARD, Tab.PROFILE)
             .map { NavItem(it.route, it.label, it.icon, it.activeIcon, center = it == Tab.HOME) }
     }
 
@@ -219,7 +219,7 @@ fun MainScreen(
                 )
             }
             composable(Tab.STORY.route) { Box(Modifier.statusBarsPadding()) { StoryListScreen(onOpenStory, onOpenStoryDownloads, onOpenShop) } }
-            composable(Tab.MISSION.route) { Box(Modifier.statusBarsPadding()) { MissionScreen(onGoLearn = { goToTab(Tab.HOME) }) } }
+            composable(Tab.QUEST.route) { Box(Modifier.statusBarsPadding()) { QuestScreen(onGoLearn = { goToTab(Tab.HOME) }) } }
             composable(Tab.LEADERBOARD.route) { Box(Modifier.statusBarsPadding()) { LeaderboardScreen() } }
             composable(Tab.PROFILE.route) { Box(Modifier.statusBarsPadding()) { ProfileScreen(onOpenShop, onOpenSettings) } }
         }

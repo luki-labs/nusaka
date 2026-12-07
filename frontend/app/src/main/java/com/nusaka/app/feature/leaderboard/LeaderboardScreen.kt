@@ -6,7 +6,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -57,6 +56,7 @@ import com.nusaka.app.core.ui.common.GaruReading
 import com.nusaka.app.core.ui.common.InitialAvatar
 import com.nusaka.app.core.ui.common.NIcon
 import com.nusaka.app.core.ui.common.NusakaButton
+import com.nusaka.app.core.ui.common.NusakaCard
 import com.nusaka.app.core.ui.common.NusakaIcons
 import com.nusaka.app.core.ui.common.SkeletonBlock
 import com.nusaka.app.core.ui.common.StateContent
@@ -159,7 +159,7 @@ private fun PodiumSpot(e: LeaderboardEntry, medal: Medal, avatar: Dp, modifier: 
         modifier.clearAndSetSemantics { contentDescription = rowDescription(e) },
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        if (e.rank == 1) NIcon(NusakaIcons.Trophy, size = 28.dp, tint = C.PrimaryDepth)
+        if (e.rank == 1) NIcon(NusakaIcons.TopRank, size = 28.dp)
         Spacer(Modifier.height(6.dp))
         Box(contentAlignment = Alignment.BottomCenter) {
             Box(
@@ -231,7 +231,7 @@ private fun StreakChip(days: Int, onColor: Boolean = false) {
         Modifier.clip(CircleShape).background(if (onColor) C.Surface else C.StreakSoft).padding(horizontal = 8.dp, vertical = 3.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        NIcon(NusakaIcons.Streak, size = 14.dp, tint = C.Streak)
+        NIcon(NusakaIcons.Streak, size = 20.dp)
         Spacer(Modifier.width(3.dp))
         Text("$days", style = T.CaptionBold, color = C.TextPrimary)
     }
@@ -258,22 +258,23 @@ private fun MyRankCard(me: LeaderboardEntry, above: LeaderboardEntry?, onShow: (
         gap != null -> "${formatNumber(gap)} XP lagi ke peringkat #${me.rank - 1}"
         else -> "Kumpulkan XP untuk naik peringkat."
     }
-    DepthSurface(
+    NusakaCard(
         modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {
             contentDescription = "Peringkatmu ${me.rank}, ${formatNumber(me.xp)} XP. $line"
         },
-        color = C.Surface, depthColor = C.PrimaryDepth, shape = RoundedCornerShape(18.dp),
-        border = BorderStroke(2.dp, C.Primary), onClick = onShow,
+        depthColor = C.PrimaryDepth,
+        border = C.Primary,
+        onClick = onShow,
     ) {
         Row(
-            Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = 14.dp, vertical = 10.dp),
+            Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = D.CardPadding, vertical = D.CardPaddingCompact),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text("${me.rank}", style = T.H4, color = C.TextPrimary, textAlign = TextAlign.Center, modifier = Modifier.widthIn(min = 32.dp))
             Spacer(Modifier.width(8.dp))
             InitialAvatar(me.displayName, 40.dp, bg = C.PrimarySoft)
             Spacer(Modifier.width(12.dp))
-            Column(Modifier.weight(1f)) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text("Peringkatmu", style = T.BodyBold)
                 Text(line, style = T.Caption, color = C.TextSecondary, maxLines = 2)
             }

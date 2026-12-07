@@ -13,10 +13,10 @@ import com.nusaka.app.feature.leaderboard.LeaderboardRepository
 import com.nusaka.app.feature.leaderboard.LeaderboardRepositoryImpl
 import com.nusaka.app.feature.learning.LearningRepository
 import com.nusaka.app.feature.learning.LearningRepositoryImpl
-import com.nusaka.app.feature.mission.QuestRepository
-import com.nusaka.app.feature.mission.QuestRepositoryImpl
-import com.nusaka.app.feature.mission.RewardRepository
-import com.nusaka.app.feature.mission.RewardRepositoryImpl
+import com.nusaka.app.feature.quest.QuestRepository
+import com.nusaka.app.feature.quest.QuestRepositoryImpl
+import com.nusaka.app.feature.quest.RewardRepository
+import com.nusaka.app.feature.quest.RewardRepositoryImpl
 import com.nusaka.app.feature.profile.UserRepository
 import com.nusaka.app.feature.profile.UserRepositoryImpl
 import com.nusaka.app.feature.shop.ShopRepository

@@ -10,6 +10,7 @@ import com.nusaka.app.core.system.ConnectivityMonitor
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -66,6 +67,7 @@ class StoryRepositoryImpl @Inject constructor(
     private fun StoryContent.withListInfo(): StoryContent {
         val s = known[id] ?: return this
         return copy(
+            description = description ?: s.description,
             coverImageUrl = coverImageUrl ?: s.coverImageUrl,
             languageCode = languageCode.ifBlank { s.languageCode },
             languageName = languageName.ifBlank { s.languageName },
@@ -90,7 +92,12 @@ class StoryRepositoryImpl @Inject constructor(
 
     override suspend fun getLastReadPage(storyId: String): Int? = local.lastReadPages.first()[storyId]
 
-    override val downloads: Flow<List<DownloadedStory>> = local.downloads
+    override val downloads: Flow<List<DownloadedStory>> = local.downloads.map { list ->
+        list.map { d ->
+            if (d.description != null) d
+            else known[d.id]?.description?.let { desc -> d.copy(description = desc) } ?: d
+        }
+    }
 
     override suspend fun download(storyId: String): Result<Unit> {
         if (!network.isOnlineNow()) return offline()

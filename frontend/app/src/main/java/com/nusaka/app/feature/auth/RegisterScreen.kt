@@ -52,19 +52,19 @@ fun RegisterScreen(
         FormErrorBanner(s.errors.form)
         NusakaTextField(
             "Nama pengguna", s.username, vm::onUsername, placeholder = "Masukkan nama pengguna", error = s.errors[AuthField.USERNAME],
-            helper = "3–30 karakter: huruf, angka, atau _", leadingIcon = NusakaIcons.User, keyboardType = KeyboardType.Ascii,
+            helper = "3–30 karakter: huruf, angka, atau _", leadingIcon = NusakaIcons.Username, keyboardType = KeyboardType.Ascii,
             imeAction = ImeAction.Next, onImeAction = { email.requestFocus() },
             focusRequester = username, onFocusLost = vm::blurUsername,
         )
         NusakaTextField(
             "Email", s.email, vm::onEmail, placeholder = "Masukkan email", error = s.errors[AuthField.EMAIL],
-            leadingIcon = NusakaIcons.Mail, keyboardType = KeyboardType.Email,
+            leadingIcon = NusakaIcons.Email, keyboardType = KeyboardType.Email,
             imeAction = ImeAction.Next, onImeAction = { password.requestFocus() },
             focusRequester = email, onFocusLost = vm::blurEmail,
         )
         NusakaTextField(
             "Kata sandi", s.password, vm::onPassword, placeholder = "Buat kata sandi", error = s.errors[AuthField.PASSWORD],
-            helper = "Minimal 8 karakter", leadingIcon = NusakaIcons.Lock, isPassword = true,
+            helper = "Minimal 8 karakter", leadingIcon = NusakaIcons.Password, isPassword = true,
             imeAction = ImeAction.Done, onImeAction = submit,
             focusRequester = password, onFocusLost = vm::blurPassword,
         )

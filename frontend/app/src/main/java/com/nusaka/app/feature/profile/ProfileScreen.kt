@@ -26,7 +26,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -35,7 +34,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
-import com.nusaka.app.core.model.WeekDay
 import com.nusaka.app.core.ui.common.*
 import com.nusaka.app.core.ui.theme.NusakaColors as C
 import com.nusaka.app.core.ui.theme.NusakaDimens as D
@@ -69,21 +67,23 @@ fun ProfileScreen(onOpenShop: () -> Unit, onOpenSettings: () -> Unit, vm: Profil
                     Text(user.displayName, style = T.H3, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text(
                         listOfNotNull("@${user.username}", user.joinedAt?.let { "Bergabung " + it.format(JoinedFormat) }).joinToString("\n"),
-                        style = T.Caption, color = C.TextSecondary, maxLines = 2,
+                        style = T.Body, color = C.TextSecondary, maxLines = 2,
                     )
                 }
             }
 
             SectionTitle("Statistik", pagePad)
             Row(pagePad.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                StatTile(NusakaIcons.Streak, "${user.stats.currentStreak}", "Hari beruntun", C.StreakSoft, Modifier.weight(1f))
-                StatTile(NusakaIcons.Xp, "${user.stats.xp}", "Total XP", C.PrimarySoft, Modifier.weight(1f))
+                StatTile(NusakaIcons.Streak, "${user.stats.currentStreak}", "Hari beruntun", Modifier.weight(1f))
+                StatTile(NusakaIcons.Xp, "${user.stats.xp}", "Total XP", Modifier.weight(1f))
             }
             Spacer(Modifier.height(12.dp))
             Row(pagePad.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                StatTile(NusakaIcons.Book, "${data.storiesDone ?: 0}", "Cerita selesai", C.Subtle, Modifier.weight(1f), tint = C.TextPrimary)
-                StatTile(NusakaIcons.Gem, "${user.stats.gems}", "Permata", C.GemSoft, Modifier.weight(1f), tint = C.Gem,
-                    onClick = onOpenShop, clickLabel = "Buka toko")
+                StatTile(NusakaIcons.Story, "${data.storiesDone ?: 0}", "Cerita selesai", Modifier.weight(1f))
+                StatTile(
+                    NusakaIcons.Gem, "${user.stats.gems}", "Permata", Modifier.weight(1f),
+                    onClick = onOpenShop, clickLabel = "Buka toko",
+                )
             }
 
             if (data.week.isNotEmpty()) {
@@ -117,57 +117,10 @@ private fun SectionTitle(text: String, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun WeeklyStreakCard(days: List<WeekDay>, modifier: Modifier = Modifier) {
-    NusakaCard(modifier.fillMaxWidth()) {
-        Row(
-            Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 16.dp),
-            horizontalArrangement = Arrangement.SpaceEvenly,
-        ) {
-            days.forEach { day ->
-                Column(
-                    Modifier.weight(1f).semantics(mergeDescendants = true) {
-                        contentDescription = dayDescription(day)
-                    },
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Text(day.label, style = T.Caption, color = C.TextSecondary, maxLines = 1)
-                    Spacer(Modifier.height(8.dp))
-                    WeekDayCircle(day.state)
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun WeekDayCircle(state: WeekDay.State) {
-    when (state) {
-        WeekDay.State.DONE -> Box(
-            Modifier.size(34.dp).clip(CircleShape).background(C.Streak),
-            contentAlignment = Alignment.Center,
-        ) { NIcon(NusakaIcons.Streak, size = 18.dp, tint = C.OnColor) }
-        WeekDay.State.TODAY -> Box(
-            Modifier.size(34.dp).clip(CircleShape).background(C.PrimarySoft),
-            contentAlignment = Alignment.Center,
-        ) { Box(Modifier.size(6.dp).clip(CircleShape).background(C.SecondaryText)) }
-        WeekDay.State.MISSED, WeekDay.State.FUTURE -> Box(
-            Modifier.size(34.dp).clip(CircleShape).background(C.Subtle),
-        )
-    }
-}
-
-private fun dayDescription(day: WeekDay): String = when (day.state) {
-    WeekDay.State.DONE -> "${day.label}: selesai"
-    WeekDay.State.TODAY -> "${day.label}: hari ini"
-    WeekDay.State.MISSED -> "${day.label}: belum"
-    WeekDay.State.FUTURE -> "${day.label}: mendatang"
-}
-
-@Composable
 private fun AchievementCard(achievement: Achievement, modifier: Modifier = Modifier) {
     NusakaCard(modifier.semantics(mergeDescendants = true) {}) {
         Column(
-            Modifier.size(136.dp).padding(14.dp),
+            Modifier.size(144.dp).padding(D.CardPaddingCompact),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
@@ -180,7 +133,7 @@ private fun AchievementCard(achievement: Achievement, modifier: Modifier = Modif
                 overflow = TextOverflow.Ellipsis,
             )
             achievement.description?.takeIf { it.isNotBlank() }?.let {
-                Spacer(Modifier.height(6.dp))
+                Spacer(Modifier.height(4.dp))
                 Text(
                     it,
                     style = T.Caption,
@@ -196,23 +149,21 @@ private fun AchievementCard(achievement: Achievement, modifier: Modifier = Modif
 
 @Composable
 private fun StatTile(
-    icon: NusakaIcon, value: String, label: String, soft: Color, modifier: Modifier,
-    tint: Color = Color.Unspecified, onClick: (() -> Unit)? = null, clickLabel: String? = null,
+    icon: NusakaIcon, value: String, label: String, modifier: Modifier,
+    onClick: (() -> Unit)? = null, clickLabel: String? = null,
 ) {
     NusakaCard(
         modifier.semantics(mergeDescendants = true) { clickLabel?.let { contentDescription = "$value $label. $it" } },
         onClick = onClick,
     ) {
-        Row(Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(40.dp).clip(CircleShape).background(soft), contentAlignment = Alignment.Center) {
-                NIcon(icon, size = 22.dp, tint = tint)
-            }
-            Spacer(Modifier.width(10.dp))
-            Column(Modifier.weight(1f)) {
+        Row(Modifier.fillMaxWidth().padding(D.CardPaddingCompact), verticalAlignment = Alignment.CenterVertically) {
+            NIcon(icon, size = 32.dp)
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(value, style = T.Stat)
                 Text(label, style = T.Caption, color = C.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            if (onClick != null) NIcon(NusakaIcons.ChevronRight, size = 16.dp, tint = C.TextSecondary)
+            if (onClick != null) NIcon(NusakaIcons.NavigateNext, size = 20.dp, tint = C.TextSecondary)
         }
     }
 }
@@ -220,11 +171,8 @@ private fun StatTile(
 @Composable
 private fun LanguageCard(data: ProfileData, modifier: Modifier = Modifier) {
     val label = languageLabel(data.languageName, data.languageCode).ifBlank { "Belum dipilih" }
-    val avatar = data.languageName.ifBlank { data.languageCode }.ifBlank { "?" }
     NusakaCard(modifier.fillMaxWidth()) {
-        Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-            InitialAvatar(avatar, 44.dp, bg = C.Primary)
-            Spacer(Modifier.width(12.dp))
+        Row(Modifier.fillMaxWidth().padding(D.CardPadding), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text(
@@ -243,7 +191,7 @@ private fun LanguageCard(data: ProfileData, modifier: Modifier = Modifier) {
                     val fraction = u.fraction.coerceIn(0f, 1f)
                     val completed = u.total > 0 && u.done >= u.total
                     val animated by animateFloatAsState(fraction, tween(500), label = "language-progress")
-                    Spacer(Modifier.height(6.dp))
+                    Spacer(Modifier.height(8.dp))
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                         NusakaProgressBar(
                             progress = animated,
@@ -255,12 +203,7 @@ private fun LanguageCard(data: ProfileData, modifier: Modifier = Modifier) {
                             fill = if (completed) C.SuccessStrong else C.Primary,
                         )
                         Spacer(Modifier.width(8.dp))
-                        Text(
-                            "${u.done}/${u.total} pelajaran",
-                            style = T.CaptionBold,
-                            color = C.TextSecondary,
-                            maxLines = 1,
-                        )
+                        Text("${u.done}/${u.total}", style = T.CaptionBold, color = C.TextSecondary, maxLines = 1)
                     }
                 }
             }

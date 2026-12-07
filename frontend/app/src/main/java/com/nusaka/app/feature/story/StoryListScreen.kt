@@ -1,6 +1,5 @@
 package com.nusaka.app.feature.story
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -11,28 +10,18 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.ColorMatrix
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import coil.compose.AsyncImage
-import coil.request.ImageRequest
 import com.nusaka.app.core.ui.common.*
-import com.nusaka.app.core.ui.common.NusakaProgressBar
 import com.nusaka.app.core.ui.theme.NusakaColors as C
 import com.nusaka.app.core.ui.theme.NusakaDimens as D
 import com.nusaka.app.core.ui.theme.NusakaType as T
@@ -178,79 +167,24 @@ private fun Story.describe(): String = buildString {
 @Composable
 private fun StoryCard(story: Story, modifier: Modifier, onClick: () -> Unit) {
     val c = coverStyle(story)
-    NusakaCard(
-        modifier = modifier.fillMaxWidth().semantics(mergeDescendants = true) { contentDescription = story.describe() },
+    val lang = languageLabel(story.languageName, story.languageCode)
+    val meta = if (lang.isNotEmpty()) "$lang · ${story.pageCount} halaman" else "${story.pageCount} halaman"
+    StoryCard(
+        title = story.title,
+        coverImageUrl = story.coverImageUrl,
+        coverBg = c.face,
+        coverInk = c.ink,
+        meta = meta,
         onClick = onClick,
-    ) {
-        Row(Modifier.fillMaxWidth().padding(D.CardPaddingCompact)) {
-            BookCover(story, c)
-            Spacer(Modifier.width(12.dp))
-            Column(Modifier.weight(1f).heightIn(min = 112.dp)) {
-                Text(story.title, style = T.H4, color = C.TextPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                story.description?.takeIf { it.isNotBlank() }?.let {
-                    Spacer(Modifier.height(4.dp))
-                    Text(it, style = T.Label, color = C.TextSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                }
-                if (story.isInProgress) {
-                    Spacer(Modifier.height(8.dp))
-                    val page = (story.lastReadPage ?: 1).coerceIn(1, maxOf(story.pageCount, 1))
-                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        NusakaProgressBar(
-                            page / maxOf(story.pageCount, 1).toFloat(),
-                            Modifier.weight(1f),
-                            height = 10.dp,
-                            track = C.Border,
-                            fill = C.Primary,
-                        )
-                        Spacer(Modifier.width(8.dp))
-                        Text("$page/${story.pageCount}", style = T.CaptionBold, color = C.TextSecondary)
-                    }
-                }
-                Spacer(Modifier.weight(1f))
-                Spacer(Modifier.height(12.dp))
-                val lang = languageLabel(story.languageName, story.languageCode)
-                val meta = if (lang.isNotEmpty()) "$lang · ${story.pageCount} halaman" else "${story.pageCount} halaman"
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text(meta, style = T.CaptionBold, color = C.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
-                    StatePill(story)
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun BookCover(story: Story, c: CoverStyle) {
-    val url = story.coverImageUrl
-    var failed by remember(url) { mutableStateOf(false) }
-    val showImage = !url.isNullOrBlank() && !failed
-    Box(Modifier.size(width = 84.dp, height = 112.dp).clip(RoundedCornerShape(D.RadiusSm)).background(if (showImage) C.Subtle else c.face)) {
-        if (showImage) {
-            AsyncImage(
-                model = ImageRequest.Builder(LocalContext.current).data(url).crossfade(true).build(),
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                colorFilter = if (story.isUnlocked) null
-                    else ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0f) }),
-                onError = { failed = true },
-                modifier = Modifier.fillMaxSize().alpha(if (story.isUnlocked) 1f else 0.7f),
-            )
-        } else {
-            Text(
-                story.title.trim().take(1).uppercase(), color = c.ink,
-                style = T.H2.copy(fontSize = 44.sp, lineHeight = 48.sp),
-                modifier = Modifier.align(Alignment.Center),
-            )
-        }
-        if (!story.isUnlocked) {
-            Box(
-                Modifier.align(Alignment.TopEnd).padding(6.dp).size(26.dp).clip(CircleShape).background(C.Surface),
-                contentAlignment = Alignment.Center,
-            ) {
-                NIcon(NusakaIcons.Locked, size = 14.dp, tint = C.TextSecondary)
-            }
-        }
-    }
+        modifier = modifier,
+        description = story.description,
+        contentDescription = story.describe(),
+        unlocked = story.isUnlocked,
+        progressPage = if (story.isInProgress) (story.lastReadPage ?: 1) else null,
+        pageCount = story.pageCount,
+        completed = story.isCompleted,
+        bottomTrailing = { StatePill(story) },
+    )
 }
 
 @Composable
@@ -277,21 +211,21 @@ private fun StatePill(story: Story) {
 
 @Composable
 private fun DownloadsButton(count: Int, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    Box(modifier.size(62.dp), contentAlignment = Alignment.Center) {
-        DepthSurface(
-            modifier = Modifier.semantics { contentDescription = "Unduhan, $count cerita" },
-            color = C.Surface, depthColor = C.DepthNeutral, shape = CircleShape, depth = 4.dp,
-            border = BorderStroke(2.dp, C.DepthNeutral), onClick = onClick,
-        ) {
-            Box(Modifier.size(56.dp), contentAlignment = Alignment.Center) { NIcon(NusakaIcons.Download, size = 24.dp, tint = C.TextPrimary) }
-        }
-        if (count > 0) {
-            Box(
-                Modifier.align(Alignment.TopEnd).size(20.dp).clip(CircleShape).background(C.Secondary).clearAndSetSemantics { },
-                contentAlignment = Alignment.Center,
-            ) { Text("$count", style = T.CaptionBold, color = C.TextPrimary) }
-        }
-    }
+    NusakaCircleButton(
+        icon = NusakaIcons.Download,
+        description = "Unduhan, $count cerita",
+        onClick = onClick,
+        modifier = modifier,
+        tint = C.TextPrimary,
+        badge = if (count > 0) {
+            {
+                Box(
+                    Modifier.align(Alignment.TopEnd).size(20.dp).clip(CircleShape).background(C.Secondary).clearAndSetSemantics { },
+                    contentAlignment = Alignment.Center,
+                ) { Text("$count", style = T.CaptionBold, color = C.TextPrimary) }
+            }
+        } else null,
+    )
 }
 
 @Composable

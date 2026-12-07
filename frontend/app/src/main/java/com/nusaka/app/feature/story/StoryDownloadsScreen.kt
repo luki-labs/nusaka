@@ -11,19 +11,14 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import coil.compose.AsyncImage
-import coil.request.ImageRequest
 import com.nusaka.app.core.ui.common.*
 import com.nusaka.app.core.ui.theme.NusakaColors as C
 import com.nusaka.app.core.ui.theme.NusakaDimens as D
@@ -90,47 +85,30 @@ fun StoryDownloadsScreen(onBack: () -> Unit, onRead: (String) -> Unit, vm: Story
 
 @Composable
 private fun DownloadRow(story: DownloadedStory, onOpen: () -> Unit, onRemove: () -> Unit) {
-    NusakaCard(Modifier.fillMaxWidth(), onClick = onOpen) {
-        Row(
-            Modifier.fillMaxWidth().padding(start = D.CardPaddingCompact, top = D.CardPaddingCompact, bottom = D.CardPaddingCompact, end = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Box(Modifier.size(52.dp).clip(RoundedCornerShape(D.RadiusSm)).background(C.Primary), contentAlignment = Alignment.Center) {
-                val url = story.coverImageUrl
-                var failed by remember(url) { mutableStateOf(false) }
-                if (!url.isNullOrBlank() && !failed) {
-                    AsyncImage(
-                        model = ImageRequest.Builder(LocalContext.current).data(url).crossfade(true).build(),
-                        contentDescription = null,
-                        contentScale = ContentScale.Crop,
-                        onError = { failed = true },
-                        modifier = Modifier.fillMaxSize(),
-                    )
-                } else {
-                    NIcon(NusakaIcons.Story, size = 28.dp)
-                }
+    val completed = story.lastReadPage != null && story.pageCount > 0 && story.lastReadPage >= story.pageCount
+    val lang = languageLabel(story.languageName, story.languageCode)
+    val meta = if (lang.isNotEmpty()) "$lang · ${story.pageCount} halaman" else "${story.pageCount} halaman"
+    StoryCard(
+        title = story.title,
+        coverImageUrl = story.coverImageUrl,
+        coverBg = if (completed) C.SuccessStrong else C.Primary,
+        coverInk = if (completed) C.OnColor else C.TextPrimary,
+        meta = meta,
+        onClick = onOpen,
+        description = story.description,
+        progressPage = story.lastReadPage,
+        pageCount = story.pageCount,
+        completed = completed,
+        topTrailing = { NusakaIconButton(NusakaIcons.Delete, "Hapus unduhan ${story.title}", onRemove, tint = C.TextSecondary) },
+        bottomTrailing = {
+            Box(
+                Modifier.clip(CircleShape).background(C.Subtle)
+                    .padding(horizontal = 8.dp, vertical = 3.dp),
+            ) {
+                Text(formatBytes(story.sizeBytes), style = T.CaptionBold, color = C.TextSecondary)
             }
-            Spacer(Modifier.width(12.dp))
-            Column(Modifier.weight(1f)) {
-                Text(story.title, style = T.BodyBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    languageLabel(story.languageName, story.languageCode),
-                    style = T.Caption, color = C.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                )
-                Spacer(Modifier.height(8.dp))
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    OfflineBadge()
-                    Spacer(Modifier.width(8.dp))
-                    Text(
-                        formatBytes(story.sizeBytes) + ", " + (story.lastReadPage?.let { "halaman $it/${story.pageCount}" } ?: "belum dibaca"),
-                        style = T.Caption, color = C.TextSecondary,
-                    )
-                }
-            }
-            NusakaIconButton(NusakaIcons.Delete, "Hapus unduhan ${story.title}", onRemove, tint = C.TextSecondary)
-        }
-    }
+        },
+    )
 }
 
 @Composable
@@ -153,15 +131,16 @@ private fun DownloadsSkeleton() {
     ) {
         SkeletonBlock(Modifier.width(170.dp).height(18.dp))
         repeat(3) {
-            Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                SkeletonBlock(Modifier.size(52.dp), RoundedCornerShape(D.RadiusMd))
+            Row(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
+                SkeletonBlock(Modifier.size(width = 84.dp, height = 112.dp), RoundedCornerShape(D.RadiusSm))
                 Spacer(Modifier.width(12.dp))
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(7.dp)) {
-                    SkeletonBlock(Modifier.fillMaxWidth(0.6f).height(16.dp))
-                    SkeletonBlock(Modifier.fillMaxWidth(0.45f).height(12.dp))
-                    SkeletonBlock(Modifier.fillMaxWidth(0.35f).height(12.dp))
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    SkeletonBlock(Modifier.fillMaxWidth(0.75f).height(18.dp))
+                    SkeletonBlock(Modifier.fillMaxWidth(0.9f).height(12.dp))
+                    SkeletonBlock(Modifier.fillMaxWidth().height(10.dp), RoundedCornerShape(D.RadiusSm))
+                    Spacer(Modifier.height(4.dp))
+                    SkeletonBlock(Modifier.width(110.dp).height(14.dp))
                 }
-                SkeletonBlock(Modifier.size(40.dp), CircleShape)
             }
         }
     }

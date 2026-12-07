@@ -67,7 +67,7 @@ fun ProfileScreen(onOpenShop: () -> Unit, onOpenSettings: () -> Unit, vm: Profil
                     Text(user.displayName, style = T.H3, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text(
                         listOfNotNull("@${user.username}", user.joinedAt?.let { "Bergabung " + it.format(JoinedFormat) }).joinToString("\n"),
-                        style = T.Caption, color = C.TextSecondary, maxLines = 2,
+                        style = T.Body, color = C.TextSecondary, maxLines = 2,
                     )
                 }
             }

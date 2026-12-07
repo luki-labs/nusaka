@@ -101,7 +101,7 @@ fun ResultTile(
     labelColor: Color,
     modifier: Modifier = Modifier,
 ) {
-    DepthSurface(modifier = modifier, color = accent, depthColor = depth, shape = RoundedCornerShape(D.RadiusMd)) {
+    NusakaCard(modifier = modifier, color = accent, depthColor = depth, border = null, radius = D.RadiusMd) {
         Column(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}, horizontalAlignment = Alignment.CenterHorizontally) {
             Text(label.uppercase(), style = T.CaptionBold, color = labelColor, modifier = Modifier.padding(vertical = 4.dp))
             Box(

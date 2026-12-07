@@ -30,6 +30,7 @@ import androidx.compose.material3.ripple
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.focus.FocusRequester
@@ -434,13 +435,22 @@ fun NusakaProgressBar(
 }
 
 @Composable
-fun TopBar(title: String, onBack: (() -> Unit)?, modifier: Modifier = Modifier) {
+fun TopBar(
+    title: String,
+    onBack: (() -> Unit)?,
+    modifier: Modifier = Modifier,
+    trailing: (@Composable RowScope.() -> Unit)? = null,
+) {
     Row(modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
         if (onBack != null) {
             NusakaIconButton(NusakaIcons.Back, "Kembali", onBack, tint = C.TextPrimary)
             Spacer(Modifier.width(4.dp))
         }
         if (title.isNotEmpty()) Text(title, style = T.H3, modifier = Modifier.semantics { heading() })
+        if (trailing != null) {
+            Spacer(Modifier.weight(1f))
+            trailing()
+        }
     }
 }
 
@@ -515,6 +525,41 @@ fun NusakaIconButton(
         contentAlignment = Alignment.Center,
     ) {
         NIcon(icon, size = iconSize, tint = if (onClick != null) tint else C.TextDisabled, contentDescription = contentDescription)
+    }
+}
+
+@Composable
+fun NusakaCircleButton(
+    icon: NusakaIcon,
+    description: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    tint: Color = Color.Unspecified,
+    enabled: Boolean = true,
+    loading: Boolean = false,
+    badge: (@Composable BoxScope.() -> Unit)? = null,
+) {
+    val active = enabled || loading
+    Box(modifier.size(62.dp), contentAlignment = Alignment.Center) {
+        DepthSurface(
+            modifier = Modifier.semantics { contentDescription = description },
+            color = if (active) C.Surface else C.Border,
+            depthColor = if (active) C.DepthNeutral else null,
+            shape = CircleShape,
+            depth = D.Depth,
+            border = BorderStroke(2.dp, if (active) C.DepthNeutral else C.Border),
+            onClick = if (active) onClick else null,
+            enabled = enabled && !loading,
+        ) {
+            Box(Modifier.size(56.dp), contentAlignment = Alignment.Center) {
+                if (loading) {
+                    CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 3.dp, color = C.TextPrimary)
+                } else {
+                    NIcon(icon, size = 24.dp, tint = tint, modifier = if (active) Modifier else Modifier.alpha(0.45f))
+                }
+            }
+        }
+        badge?.invoke(this)
     }
 }
 

@@ -77,7 +77,7 @@ class StoryLocalStore @Inject constructor(@ApplicationContext private val contex
                 .sortedByDescending { it.lastModified() }
                 .mapNotNull { f ->
                     runCatching { json.decodeFromString(CachedStory.serializer(), f.readText()) }.getOrNull()?.let { c ->
-                        DownloadedStory(c.id, c.title, c.coverImageUrl, c.languageCode, c.languageName, c.pages.size, f.length(), pages[c.id])
+                        DownloadedStory(c.id, c.title, c.description, c.coverImageUrl, c.languageCode, c.languageName, c.pages.size, f.length(), pages[c.id])
                     }
                 }
         }
@@ -88,17 +88,17 @@ class StoryLocalStore @Inject constructor(@ApplicationContext private val contex
 
 @Serializable
 private data class CachedStory(
-    val id: String, val title: String, val coverImageUrl: String? = null, val languageCode: String, val languageName: String,
+    val id: String, val title: String, val description: String? = null, val coverImageUrl: String? = null, val languageCode: String, val languageName: String,
     val pages: List<CachedPage>,
 ) {
     fun toDomain() = StoryContent(
-        id, title, coverImageUrl, languageCode, languageName,
+        id, title, description, coverImageUrl, languageCode, languageName,
         pages.map { StoryPage(it.id, it.order, it.content, it.imageUrl) },
     )
 
     companion object {
         fun from(s: StoryContent) = CachedStory(
-            s.id, s.title, s.coverImageUrl, s.languageCode, s.languageName,
+            s.id, s.title, s.description, s.coverImageUrl, s.languageCode, s.languageName,
             s.pages.map { p -> CachedPage(p.id, p.order, p.content, p.imageUrl) },
         )
     }

@@ -140,9 +140,9 @@ fun HomeScreen(
 private fun UnitBanner(unit: UnitInfo, language: String) {
     AnimatedContent(unit, transitionSpec = { fadeIn(tween(180)) togetherWith fadeOut(tween(120)) }, label = "unit-banner",
         contentKey = { it.order }) { u ->
-        DepthSurface(
-            modifier = Modifier.fillMaxWidth().padding(start = D.ScreenMargin, end = D.ScreenMargin, top = 12.dp),
-            color = C.Primary, depthColor = C.PrimaryDepth, shape = RoundedCornerShape(D.RadiusLg),
+        NusakaCard(
+            Modifier.fillMaxWidth().padding(start = D.ScreenMargin, end = D.ScreenMargin, top = 12.dp),
+            color = C.Primary, depthColor = C.PrimaryDepth, border = null,
         ) {
             Row(
                 Modifier.fillMaxWidth().padding(start = D.CardPadding, top = D.CardPadding, bottom = D.CardPadding, end = D.CardPaddingCompact)
@@ -222,8 +222,8 @@ private data class NodeLook(val face: Color, val depth: Color, val icon: NusakaI
 private fun look(item: PathItem): NodeLook = when (item) {
     is PathItem.Lesson -> when (item.state) {
         NodeState.Done -> NodeLook(C.Primary, C.PrimaryDepth, NusakaIcons.Check, NodeSize, "selesai", C.TextPrimary)
-        NodeState.Current -> NodeLook(C.Primary, C.PrimaryDepth, NusakaIcons.Play, CurrentSize, "pelajaran berikutnya")
-        NodeState.Open -> NodeLook(C.Primary, C.PrimaryDepth, NusakaIcons.Play, NodeSize, "terbuka")
+        NodeState.Current -> NodeLook(C.Primary, C.PrimaryDepth, NusakaIcons.Play, CurrentSize, "pelajaran berikutnya", C.TextPrimary)
+        NodeState.Open -> NodeLook(C.Primary, C.PrimaryDepth, NusakaIcons.Play, NodeSize, "terbuka", C.TextPrimary)
         NodeState.Locked -> NodeLook(C.Border, C.LockedDepth, NusakaIcons.Locked, NodeSize, "terkunci", C.BorderStrong)
     }.let { it.copy(label = "Pelajaran ${item.number}: ${item.lesson.title}, ${it.label}") }
     is PathItem.Divider -> error("no node")
@@ -301,7 +301,7 @@ private fun Popover(
             val w = 11.dp.toPx()
             drawPath(Path().apply { moveTo(cx - w, size.height); lineTo(cx + w, size.height); lineTo(cx, 0f); close() }, face)
         }
-        DepthSurface(Modifier.fillMaxWidth(), color = face, depthColor = depth, shape = RoundedCornerShape(D.RadiusLg)) {
+        NusakaCard(Modifier.fillMaxWidth(), color = face, depthColor = depth, border = null) {
             Column(Modifier.fillMaxWidth().padding(D.CardPadding), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 when (item) {
                     is PathItem.Lesson -> {

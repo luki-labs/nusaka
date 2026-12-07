@@ -37,11 +37,11 @@ import com.nusaka.app.core.ui.common.NusakaButton
 import com.nusaka.app.core.ui.common.NusakaCard
 import com.nusaka.app.core.ui.common.NusakaDialog
 import com.nusaka.app.core.ui.common.NusakaIcon
-import com.nusaka.app.core.ui.common.NusakaIconButton
 import com.nusaka.app.core.ui.common.NusakaIcons
 import com.nusaka.app.core.ui.common.SkeletonBlock
 import com.nusaka.app.core.ui.common.StatItem
 import com.nusaka.app.core.ui.common.StateContent
+import com.nusaka.app.core.ui.common.TopBar
 import com.nusaka.app.core.ui.common.UiState
 import com.nusaka.app.core.ui.common.shimmer
 import com.nusaka.app.core.ui.theme.NusakaColors as C
@@ -63,17 +63,16 @@ fun ShopScreen(onBack: () -> Unit, vm: ShopViewModel = hiltViewModel()) {
     }
 
     Column(Modifier.fillMaxSize().background(C.Page).statusBarsPadding().navigationBarsPadding()) {
-        Row(
-            Modifier.fillMaxWidth().padding(start = 8.dp, end = D.ScreenMargin, top = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            NusakaIconButton(NusakaIcons.Back, "Kembali", onBack, tint = C.TextPrimary)
-            Spacer(Modifier.width(4.dp))
-            Text("Toko", style = T.H3, modifier = Modifier.weight(1f))
-            (vm.state as? UiState.Success)?.data?.user?.stats?.gems?.let { gems ->
-                StatItem(NusakaIcons.Gem, "$gems", description = "$gems permata")
-            }
-        }
+        TopBar(
+            title = "Toko",
+            onBack = onBack,
+            modifier = Modifier.padding(start = 8.dp, end = D.ScreenMargin, top = 8.dp),
+            trailing = {
+                (vm.state as? UiState.Success)?.data?.user?.stats?.gems?.let { gems ->
+                    StatItem(NusakaIcons.Gem, "$gems", description = "$gems permata")
+                }
+            },
+        )
 
         Box(Modifier.weight(1f)) {
             StateContent(vm.state, onRetry = { vm.load() }, loading = { ShopSkeleton() }) { data ->
@@ -142,7 +141,7 @@ private fun InventoryCard(item: InventoryItem, modifier: Modifier = Modifier) {
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            NIcon(item.icon, size = 36.dp)
+            NIcon(item.icon, size = 40.dp)
             Spacer(Modifier.height(8.dp))
             Text(
                 item.name,

@@ -6,7 +6,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -57,6 +56,7 @@ import com.nusaka.app.core.ui.common.GaruReading
 import com.nusaka.app.core.ui.common.InitialAvatar
 import com.nusaka.app.core.ui.common.NIcon
 import com.nusaka.app.core.ui.common.NusakaButton
+import com.nusaka.app.core.ui.common.NusakaCard
 import com.nusaka.app.core.ui.common.NusakaIcons
 import com.nusaka.app.core.ui.common.SkeletonBlock
 import com.nusaka.app.core.ui.common.StateContent
@@ -258,12 +258,13 @@ private fun MyRankCard(me: LeaderboardEntry, above: LeaderboardEntry?, onShow: (
         gap != null -> "${formatNumber(gap)} XP lagi ke peringkat #${me.rank - 1}"
         else -> "Kumpulkan XP untuk naik peringkat."
     }
-    DepthSurface(
+    NusakaCard(
         modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {
             contentDescription = "Peringkatmu ${me.rank}, ${formatNumber(me.xp)} XP. $line"
         },
-        color = C.Surface, depthColor = C.PrimaryDepth, shape = RoundedCornerShape(D.RadiusLg),
-        border = BorderStroke(2.dp, C.Primary), onClick = onShow,
+        depthColor = C.PrimaryDepth,
+        border = C.Primary,
+        onClick = onShow,
     ) {
         Row(
             Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = D.CardPadding, vertical = D.CardPaddingCompact),

@@ -21,13 +21,11 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -42,11 +40,11 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.nusaka.app.core.ui.common.ButtonSize
 import com.nusaka.app.core.ui.common.ButtonStyle
-import com.nusaka.app.core.ui.common.DepthSurface
 import com.nusaka.app.core.ui.common.GaruWithFlag
 import com.nusaka.app.core.ui.common.NIcon
 import com.nusaka.app.core.ui.common.NusakaButton
 import com.nusaka.app.core.ui.common.NusakaCard
+import com.nusaka.app.core.ui.common.NusakaCircleButton
 import com.nusaka.app.core.ui.common.NusakaDialog
 import com.nusaka.app.core.ui.common.NusakaIcon
 import com.nusaka.app.core.ui.common.NusakaIcons
@@ -105,7 +103,7 @@ fun QuestScreen(onGoLearn: () -> Unit = {}, vm: QuestViewModel = hiltViewModel()
                     items(daily, key = { it.id }) { q -> DailyQuestCard(q, vm.claiming == q.id) { vm.claim(q) } }
                 }
             }
-            DailyRewardFab(
+            DailyRewardButton(
                 available = vm.dailyAvailable,
                 claiming = vm.claimingDaily,
                 onClick = vm::claimDaily,
@@ -116,64 +114,45 @@ fun QuestScreen(onGoLearn: () -> Unit = {}, vm: QuestViewModel = hiltViewModel()
 }
 
 @Composable
-private fun DailyRewardFab(
+private fun DailyRewardButton(
     available: Boolean,
     claiming: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val active = available || claiming
     val description = when {
         claiming -> "Mengklaim hadiah harian"
         available -> "Klaim hadiah harian"
         else -> "Hadiah harian sudah diklaim"
     }
-    Box(modifier.size(62.dp), contentAlignment = Alignment.Center) {
-        DepthSurface(
-            modifier = Modifier.semantics { contentDescription = description },
-            color = if (active) C.Primary else C.Border,
-            depthColor = if (active) C.PrimaryDepth else null,
-            shape = CircleShape,
-            depth = 4.dp,
-            onClick = if (active) onClick else null,
-            enabled = available && !claiming,
-        ) {
-            Box(Modifier.size(56.dp), contentAlignment = Alignment.Center) {
-                if (claiming) {
-                    CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 3.dp, color = C.TextPrimary)
-                } else {
-                    NIcon(
-                        NusakaIcons.Reward,
-                        size = 28.dp,
-                        modifier = if (active) Modifier else Modifier.alpha(0.45f),
-                    )
-                }
+    NusakaCircleButton(
+        icon = NusakaIcons.Reward,
+        description = description,
+        onClick = onClick,
+        modifier = modifier,
+        enabled = available,
+        loading = claiming,
+        badge = if (available && !claiming) {
+            {
+                Box(
+                    Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(top = 2.dp, end = 2.dp)
+                        .size(14.dp)
+                        .clip(CircleShape)
+                        .background(C.Danger)
+                        .border(2.dp, C.Page, CircleShape)
+                        .clearAndSetSemantics { },
+                )
             }
-        }
-        if (available && !claiming) {
-            Box(
-                Modifier
-                    .align(Alignment.TopEnd)
-                    .padding(top = 2.dp, end = 2.dp)
-                    .size(14.dp)
-                    .clip(CircleShape)
-                    .background(C.Danger)
-                    .border(2.dp, C.Page, CircleShape)
-                    .clearAndSetSemantics { },
-            )
-        }
-    }
+        } else null,
+    )
 }
 
 @Composable
 private fun WeeklyQuestCard(q: Quest, claiming: Boolean, onClaim: () -> Unit) {
     val ready = q.isCompleted && !q.isClaimed
-    DepthSurface(
-        modifier = Modifier.fillMaxWidth(),
-        color = C.Xp,
-        depthColor = C.XpDepth,
-        shape = RoundedCornerShape(D.RadiusLg),
-    ) {
+    NusakaCard(Modifier.fillMaxWidth(), color = C.Xp, depthColor = C.XpDepth, border = null) {
         Column(Modifier.fillMaxWidth().padding(D.CardPadding)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {

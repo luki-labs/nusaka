@@ -56,6 +56,7 @@ import com.nusaka.app.core.ui.common.*
 import com.nusaka.app.core.ui.theme.NusakaColors as C
 import com.nusaka.app.core.ui.theme.NusakaDimens as D
 import com.nusaka.app.core.ui.theme.NusakaType as T
+import com.nusaka.app.feature.learning.StreakView
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 
@@ -76,7 +77,12 @@ fun StoryReaderScreen(
                 when (phase) {
                     StoryCompletionPhase.Reading -> ReaderContent(s.data, vm, onBack)
                     StoryCompletionPhase.Submitting -> MascotLoading("Menyimpan hasilmu…")
-                    is StoryCompletionPhase.Done -> StoryCompletionContent(s.data, phase.completion, vm.durationMs, onDone = onBack)
+                    is StoryCompletionPhase.Done ->
+                        if (vm.showingStreak) StreakView(vm.streakDays, vm.week, onContinue = onBack)
+                        else StoryCompletionContent(
+                            s.data, phase.completion, vm.durationMs,
+                            onDone = { if (vm.streakDays > 0) vm.openStreak() else onBack() },
+                        )
                     is StoryCompletionPhase.Error -> Column(Modifier.fillMaxSize().background(C.Page).statusBarsPadding()) {
                         NusakaIconButton(NusakaIcons.Close, "Tutup cerita", onBack, Modifier.padding(start = 8.dp, top = 8.dp))
                         ErrorBox(phase.message, onRetry = vm::finish)

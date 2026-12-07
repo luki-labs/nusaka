@@ -275,7 +275,7 @@ private fun MyRankCard(me: LeaderboardEntry, above: LeaderboardEntry?, onShow: (
             InitialAvatar(me.displayName, 40.dp, bg = C.PrimarySoft)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text("Peringkatmu", style = T.BodyBold)
+                Text("Kamu", style = T.BodyBold)
                 Text(line, style = T.Caption, color = C.TextSecondary, maxLines = 2)
             }
             Spacer(Modifier.width(8.dp))

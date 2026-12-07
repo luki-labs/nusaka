@@ -316,7 +316,6 @@ fun NusakaBottomNav(items: List<NavItem>, currentRoute: String?, onSelect: (NavI
 }
 
 private val NavIconSize = 26.dp
-private val NavIndicator = Modifier.size(width = 18.dp, height = 4.dp)
 
 @Composable
 private fun NavLabel(label: String, active: Boolean) {
@@ -333,7 +332,6 @@ private fun NavTab(item: NavItem, active: Boolean, modifier: Modifier, onClick: 
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val scale by animateFloatAsState(if (pressed) 0.96f else 1f, tween(120), label = "nav-press")
-    val pill by animateColorAsState(if (active) C.Primary else Color.Transparent, tween(180), label = "nav-pill")
     Column(
         modifier
             .heightIn(min = 64.dp)
@@ -355,7 +353,6 @@ private fun NavTab(item: NavItem, active: Boolean, modifier: Modifier, onClick: 
             }
         }
         NavLabel(item.label, active)
-        Box(NavIndicator.clip(CircleShape).background(pill))
     }
 }
 
@@ -414,7 +411,6 @@ private fun NavGaruTab(item: NavItem, active: Boolean, modifier: Modifier, onCli
             }
         }
         NavLabel(item.label, active)
-        Box(NavIndicator)
     }
 }
 

@@ -2,6 +2,14 @@ package com.nusaka.app.feature.learning
 
 import android.content.Context
 import android.content.Intent
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -20,10 +28,12 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.nusaka.app.core.model.WeekDay
 import com.nusaka.app.core.ui.common.*
 import com.nusaka.app.core.ui.theme.NusakaColors as C
 import com.nusaka.app.core.ui.theme.NusakaDimens as D
 import com.nusaka.app.core.ui.theme.NusakaType as T
+import kotlinx.coroutines.delay
 
 @Composable
 internal fun LessonLoading(text: String) = MascotLoading(text)
@@ -87,23 +97,42 @@ internal fun ResultView(vm: LessonViewModel, onContinue: () -> Unit) {
 }
 
 @Composable
-internal fun StreakView(vm: LessonViewModel, onContinue: () -> Unit) {
-    val days = vm.result?.stats?.currentStreak ?: 0
+internal fun StreakView(days: Int, week: List<WeekDay>, onContinue: () -> Unit) {
     Column(
         Modifier.fillMaxSize().background(C.Page).statusBarsPadding().navigationBarsPadding().padding(D.ScreenMargin),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Spacer(Modifier.weight(1f))
         NIcon(NusakaIcons.Streak, size = 108.dp)
-        Text("$days", style = T.H1.copy(fontSize = 96.sp, lineHeight = 100.sp), color = C.TextPrimary,
-            modifier = Modifier.semantics { contentDescription = "$days hari beruntun" })
+        StreakCount(days)
         Text("hari beruntun", style = T.H3, color = C.TextPrimary)
         Spacer(Modifier.height(24.dp))
-        if (vm.week.isNotEmpty()) WeeklyStreakCard(vm.week)
+        if (week.isNotEmpty()) WeeklyStreakCard(week)
         Spacer(Modifier.height(20.dp))
         Text("Garu bangga! Lanjut lagi besok, ya.", style = T.Body, color = C.TextSecondary, textAlign = TextAlign.Center)
         Spacer(Modifier.weight(1f))
         NusakaButton("Lanjut", onClick = onContinue)
+    }
+}
+
+@Composable
+private fun StreakCount(days: Int) {
+    val reduced = rememberReducedMotion()
+    var shown by remember { mutableIntStateOf(if (reduced) days else (days - 1).coerceAtLeast(0)) }
+    LaunchedEffect(days) {
+        if (!reduced) delay(450)
+        shown = days
+    }
+    AnimatedContent(
+        targetState = shown,
+        transitionSpec = {
+            (slideInVertically(spring(dampingRatio = 0.6f, stiffness = 300f)) { it } + fadeIn(tween(200))) togetherWith
+                (slideOutVertically(tween(200)) { -it } + fadeOut(tween(150)))
+        },
+        label = "streak-count",
+        modifier = Modifier.semantics { contentDescription = "$days hari beruntun" },
+    ) { n ->
+        Text("$n", style = T.H1.copy(fontSize = 96.sp, lineHeight = 100.sp), color = C.TextPrimary)
     }
 }
 

@@ -221,7 +221,7 @@ fun NusakaTextField(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 if (leadingIcon != null) {
-                    NIcon(leadingIcon, size = 20.dp, tint = if (focused) C.SecondaryText else C.TextPlaceholder)
+                    NIcon(leadingIcon, size = 24.dp, tint = if (focused) C.SecondaryText else C.TextPlaceholder)
                     Spacer(Modifier.width(12.dp))
                 }
                 Box(Modifier.weight(1f)) {
@@ -256,7 +256,7 @@ fun NusakaTextField(
                     ) {
                         NIcon(
                             if (showPassword) NusakaIcons.PasswordHide else NusakaIcons.PasswordShow,
-                            size = 22.dp,
+                            size = 24.dp,
                             tint = C.TextSecondary,
                             contentDescription = if (showPassword) "Sembunyikan kata sandi" else "Tampilkan kata sandi",
                         )
@@ -514,7 +514,7 @@ fun NusakaIconButton(
     contentDescription: String,
     onClick: (() -> Unit)?,
     modifier: Modifier = Modifier,
-    iconSize: Dp = 24.dp,
+    iconSize: Dp = 28.dp,
     tint: Color = C.TextSecondary,
 ) {
     Box(
@@ -555,7 +555,7 @@ fun NusakaCircleButton(
                 if (loading) {
                     CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 3.dp, color = C.TextPrimary)
                 } else {
-                    NIcon(icon, size = 24.dp, tint = tint, modifier = if (active) Modifier else Modifier.alpha(0.45f))
+                    NIcon(icon, size = 28.dp, tint = tint, modifier = if (active) Modifier else Modifier.alpha(0.45f))
                 }
             }
         }
@@ -636,7 +636,7 @@ fun FeedbackBar(
             Box(
                 Modifier.size(32.dp).clip(CircleShape).background(if (correct) C.SuccessStrong else C.DangerText),
                 contentAlignment = Alignment.Center,
-            ) { NIcon(if (correct) NusakaIcons.Check else NusakaIcons.Close, size = 18.dp, tint = C.OnColor) }
+            ) { NIcon(if (correct) NusakaIcons.Check else NusakaIcons.Close, size = 24.dp, tint = C.OnColor) }
             Spacer(Modifier.width(12.dp))
             Column {
                 Text(

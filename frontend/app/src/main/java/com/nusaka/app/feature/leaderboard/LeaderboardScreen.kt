@@ -231,7 +231,7 @@ private fun StreakChip(days: Int, onColor: Boolean = false) {
         Modifier.clip(CircleShape).background(if (onColor) C.Surface else C.StreakSoft).padding(horizontal = 8.dp, vertical = 3.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        NIcon(NusakaIcons.Streak, size = 16.dp)
+        NIcon(NusakaIcons.Streak, size = 20.dp)
         Spacer(Modifier.width(3.dp))
         Text("$days", style = T.CaptionBold, color = C.TextPrimary)
     }

@@ -55,7 +55,7 @@ internal fun NoEnergyView(vm: LessonViewModel, onClose: () -> Unit, onOpenShop: 
             val item = vm.refill
             if (item != null && vm.gems >= item.price) {
                 NusakaButton("${item.name} (${item.price})", onClick = vm::buyRefill, loading = vm.buying, style = ButtonStyle.Primary,
-                    leading = { NIcon(NusakaIcons.Gem, size = 20.dp) })
+                    leading = { NIcon(NusakaIcons.Gem, size = 24.dp) })
             } else {
                 NusakaButton("Lihat Toko", onClick = onOpenShop, style = ButtonStyle.Primary)
             }

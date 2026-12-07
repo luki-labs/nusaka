@@ -279,7 +279,7 @@ private fun QuestProgressTrack(
 @Composable
 private fun ResetTimer(resetsAt: Long, tint: Color, textColor: Color = tint) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        NIcon(NusakaIcons.Timer, size = 14.dp, tint = tint)
+        NIcon(NusakaIcons.Timer, size = 20.dp, tint = tint)
         Spacer(Modifier.width(4.dp))
         Text(timeLeft(resetsAt), style = T.CaptionBold, color = textColor)
     }
@@ -319,7 +319,7 @@ private fun QuestRewards(q: Quest) {
 @Composable
 private fun RewardItem(icon: NusakaIcon, text: String, color: Color) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        NIcon(icon, size = 18.dp)
+        NIcon(icon, size = 24.dp)
         Spacer(Modifier.width(4.dp))
         Text(text, style = T.CaptionBold, color = color)
     }

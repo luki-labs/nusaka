@@ -56,7 +56,7 @@ fun StatsTopBar(
                         style = if (selected) T.BodyBold else T.Body,
                         modifier = Modifier.weight(1f),
                     )
-                    if (selected) NIcon(NusakaIcons.Check, size = 20.dp, tint = C.SecondaryText)
+                    if (selected) NIcon(NusakaIcons.Check, size = 24.dp, tint = C.SecondaryText)
                 }
             }
         }
@@ -129,7 +129,7 @@ private fun LanguagePill(name: String, onClick: (() -> Unit)? = null, modifier: 
         Row(Modifier.padding(start = 14.dp, end = 10.dp, top = 10.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(name, style = T.Label, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
             Spacer(Modifier.width(6.dp))
-            NIcon(NusakaIcons.Dropdown, size = 16.dp, tint = C.TextSecondary)
+            NIcon(NusakaIcons.Dropdown, size = 20.dp, tint = C.TextSecondary)
         }
     }
 }

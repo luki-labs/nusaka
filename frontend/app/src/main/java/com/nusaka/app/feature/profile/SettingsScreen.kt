@@ -201,7 +201,7 @@ private fun NavRow(label: String, value: String?, onClick: () -> Unit) {
                 modifier = Modifier.widthIn(max = 170.dp))
         }
         Spacer(Modifier.width(6.dp))
-        NIcon(NusakaIcons.NavigateNext, size = 16.dp, tint = C.TextSecondary)
+        NIcon(NusakaIcons.NavigateNext, size = 20.dp, tint = C.TextSecondary)
     }
 }
 
@@ -312,7 +312,7 @@ private fun ChoiceDialog(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(label, style = if (isSelected) T.BodyBold else T.Body, modifier = Modifier.weight(1f))
-                if (isSelected) NIcon(NusakaIcons.Check, size = 20.dp, tint = C.SecondaryText)
+                if (isSelected) NIcon(NusakaIcons.Check, size = 24.dp, tint = C.SecondaryText)
             }
         }
     }

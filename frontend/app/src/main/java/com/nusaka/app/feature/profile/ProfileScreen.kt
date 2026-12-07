@@ -163,7 +163,7 @@ private fun StatTile(
                 Text(value, style = T.Stat)
                 Text(label, style = T.Caption, color = C.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            if (onClick != null) NIcon(NusakaIcons.NavigateNext, size = 16.dp, tint = C.TextSecondary)
+            if (onClick != null) NIcon(NusakaIcons.NavigateNext, size = 20.dp, tint = C.TextSecondary)
         }
     }
 }

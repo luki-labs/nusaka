@@ -53,7 +53,7 @@ private fun WeekDayCircle(state: WeekDay.State) {
         WeekDay.State.DONE -> Box(
             Modifier.size(34.dp),
             contentAlignment = Alignment.Center,
-        ) { NIcon(NusakaIcons.Streak, size = 30.dp) }
+        ) { NIcon(NusakaIcons.Streak, size = 32.dp) }
         WeekDay.State.TODAY -> Box(
             Modifier.size(34.dp).clip(CircleShape).background(C.PrimarySoft),
             contentAlignment = Alignment.Center,

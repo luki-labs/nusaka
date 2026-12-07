@@ -196,7 +196,7 @@ private fun ShopRow(
 private fun PriceButton(price: Int, enabled: Boolean, loading: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) =
     NusakaButton(
         "$price", onClick = onClick, modifier = modifier, enabled = enabled, loading = loading, size = ButtonSize.Small,
-        leading = { NIcon(NusakaIcons.Gem, size = 18.dp, modifier = if (enabled) Modifier else Modifier.alpha(0.45f)) },
+        leading = { NIcon(NusakaIcons.Gem, size = 24.dp, modifier = if (enabled) Modifier else Modifier.alpha(0.45f)) },
     )
 
 @Composable

@@ -198,11 +198,11 @@ private fun StatePill(story: Story) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (locked) {
-            NIcon(NusakaIcons.Gem, size = 16.dp)
+            NIcon(NusakaIcons.Gem, size = 20.dp)
             Spacer(Modifier.width(3.dp))
             Text("${story.unlockPrice}", style = T.CaptionBold, color = C.DangerText)
         } else {
-            NIcon(NusakaIcons.Download, size = 14.dp, tint = C.OnColor)
+            NIcon(NusakaIcons.Download, size = 20.dp, tint = C.OnColor)
             Spacer(Modifier.width(4.dp))
             Text("Tersimpan", style = T.CaptionBold, color = C.OnColor)
         }

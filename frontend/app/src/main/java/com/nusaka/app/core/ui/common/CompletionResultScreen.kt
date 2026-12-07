@@ -82,7 +82,7 @@ fun CompletionResultScreen(
                 Modifier.clip(CircleShape).background(C.StreakSoft).padding(horizontal = 14.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                NIcon(NusakaIcons.Streak, size = 18.dp)
+                NIcon(NusakaIcons.Streak, size = 24.dp)
                 Spacer(Modifier.width(6.dp))
                 Text("Beruntun $streakDays hari", style = T.Label, color = C.SecondaryText)
             }

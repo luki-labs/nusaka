@@ -62,7 +62,7 @@ fun StoryDownloadsScreen(onBack: () -> Unit, onRead: (String) -> Unit, vm: Story
                             .semantics { liveRegion = LiveRegionMode.Polite },
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        NIcon(NusakaIcons.Offline, size = 20.dp, tint = C.TextPrimary)
+                        NIcon(NusakaIcons.Offline, size = 24.dp, tint = C.TextPrimary)
                         Spacer(Modifier.width(10.dp))
                         Text("Sedang offline. Cerita di bawah tetap bisa dibaca.", style = T.Label)
                     }

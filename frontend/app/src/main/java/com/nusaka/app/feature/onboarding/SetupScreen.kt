@@ -166,7 +166,7 @@ private fun OptionCard(title: String, subtitle: String?, selected: Boolean, onCl
                 Text(title, style = T.BodyBold)
                 if (subtitle != null) Text(subtitle, style = T.Caption, color = C.TextSecondary)
             }
-            if (selected) NIcon(NusakaIcons.Check, size = 20.dp, tint = C.SecondaryText, contentDescription = "Dipilih")
+            if (selected) NIcon(NusakaIcons.Check, size = 24.dp, tint = C.SecondaryText, contentDescription = "Dipilih")
         }
     }
 }

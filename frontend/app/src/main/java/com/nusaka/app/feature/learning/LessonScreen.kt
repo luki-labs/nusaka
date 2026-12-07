@@ -120,7 +120,7 @@ private fun PlayingView(s: PlayingState, vm: LessonViewModel, onQuit: () -> Unit
             ) {
                 if (state.retry) {
                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(bottom = 10.dp)) {
-                        NIcon(NusakaIcons.Retry, size = 16.dp, tint = C.DangerText)
+                        NIcon(NusakaIcons.Retry, size = 20.dp, tint = C.DangerText)
                         Spacer(Modifier.width(6.dp))
                         Text("KESALAHAN SEBELUMNYA", style = T.CaptionBold, color = C.DangerText)
                     }

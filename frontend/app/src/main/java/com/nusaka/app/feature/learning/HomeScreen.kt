@@ -273,7 +273,7 @@ private fun Node(item: PathItem, onClick: () -> Unit, pop: Boolean) {
             color = face, depthColor = depth, shape = CircleShape, depth = 6.dp, onClick = onClick,
         ) {
             Box(Modifier.size(l.size), contentAlignment = Alignment.Center) {
-                NIcon(l.icon, size = l.size * 0.4f, tint = l.tint)
+                NIcon(l.icon, size = l.size * 0.48f, tint = l.tint)
             }
         }
     }
@@ -354,7 +354,7 @@ private fun UnitDivider(unit: UnitInfo) {
                 .padding(horizontal = 14.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            if (!unit.isOpen) { NIcon(NusakaIcons.Locked, size = 14.dp, tint = C.TextSecondary); Spacer(Modifier.width(6.dp)) }
+            if (!unit.isOpen) { NIcon(NusakaIcons.Locked, size = 20.dp, tint = C.TextSecondary); Spacer(Modifier.width(6.dp)) }
             Text("UNIT ${unit.order}: ${unit.title.uppercase()}", style = T.CaptionBold, color = C.TextSecondary,
                 maxLines = 1, overflow = TextOverflow.Ellipsis)
         }

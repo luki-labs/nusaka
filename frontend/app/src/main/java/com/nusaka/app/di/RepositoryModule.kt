@@ -5,8 +5,6 @@ import com.nusaka.app.core.storage.PreferencesRepositoryImpl
 import com.nusaka.app.core.system.AndroidConnectivityMonitor
 import com.nusaka.app.core.system.ConnectivityMonitor
 import com.nusaka.app.core.system.ReminderScheduler
-import com.nusaka.app.core.system.SpeechPlayer
-import com.nusaka.app.core.system.TtsSpeechPlayer
 import com.nusaka.app.feature.auth.AuthRepository
 import com.nusaka.app.feature.auth.AuthRepositoryImpl
 import com.nusaka.app.feature.leaderboard.LeaderboardRepository
@@ -38,7 +36,6 @@ interface RepositoryModule {
     @Binds @Singleton fun bindLearning(impl: LearningRepositoryImpl): LearningRepository
     @Binds @Singleton fun bindStory(impl: StoryRepositoryImpl): StoryRepository
     @Binds @Singleton fun bindConnectivity(impl: AndroidConnectivityMonitor): ConnectivityMonitor
-    @Binds @Singleton fun bindSpeech(impl: TtsSpeechPlayer): SpeechPlayer
     @Binds @Singleton fun bindReward(impl: RewardRepositoryImpl): RewardRepository
     @Binds @Singleton fun bindShop(impl: ShopRepositoryImpl): ShopRepository
     @Binds @Singleton fun bindPreferences(impl: PreferencesRepositoryImpl): PreferencesRepository

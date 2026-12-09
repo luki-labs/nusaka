@@ -24,7 +24,6 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -32,19 +31,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
@@ -145,9 +139,6 @@ private fun ReaderContent(story: StoryContent, vm: StoryReaderViewModel, onBack:
                 pageOffset = offset,
                 page = story.pages[i],
                 textSize = vm.textSize,
-                languageName = story.languageName,
-                languageCode = story.languageCode,
-                onWord = { vm.speakWord(it, story.languageCode) },
                 coverImageUrl = story.coverImageUrl,
                 index = i,
             )
@@ -191,15 +182,8 @@ private fun StoryPageContent(
     textSize: Int,
     coverImageUrl: String?,
     index: Int,
-    languageName: String,
-    languageCode: String,
-    onWord: (String) -> Unit,
 ) {
     val (size, line) = TextSizes[textSize]
-    var picked by rememberSaveable(page.id) { mutableStateOf<Int?>(null) }
-    val words = remember(page.content) { Regex("""\p{L}+(?:['’-]\p{L}+)*""").findAll(page.content).map { it.range }.toList() }
-    val pickedRange = picked?.let { start -> words.firstOrNull { it.first == start } }
-    val pickedWord = pickedRange?.let { page.content.substring(it) }
 
     Column(
         Modifier.fillMaxSize()
@@ -209,15 +193,6 @@ private fun StoryPageContent(
         if (index == 0) {
             StoryCover(Modifier.fillMaxWidth().aspectRatio(4f / 3f), garuSize = 140.dp, imageUrl = page.imageUrl ?: coverImageUrl)
             Spacer(Modifier.height(16.dp))
-            Row(
-                Modifier.clip(CircleShape).background(C.PrimarySoft).padding(horizontal = 12.dp, vertical = 6.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                NIcon(NusakaIcons.Audio, size = 20.dp, tint = C.SecondaryText)
-                Spacer(Modifier.width(6.dp))
-                Text("Ketuk kata untuk mendengar cara membacanya", style = T.CaptionBold, color = C.SecondaryText)
-            }
-            Spacer(Modifier.height(14.dp))
         } else {
             val pageImageUrl = page.imageUrl
             if (!pageImageUrl.isNullOrBlank()) {
@@ -242,49 +217,15 @@ private fun StoryPageContent(
             Spacer(Modifier.height(10.dp))
         }
         Text(
-            storyText(page.content, words, pickedRange, size * 1.8f) { range ->
-                picked = range.first
-                onWord(page.content.substring(range))
-            },
+            storyText(page.content, size * 1.8f),
             style = T.BodyLarge.copy(fontSize = size, lineHeight = line),
         )
-        pickedWord?.let { w ->
-            Spacer(Modifier.height(20.dp))
-            WordCard(w, languageLabel(languageName, languageCode)) { onWord(w) }
-        }
     }
 }
 
-private fun storyText(
-    text: String, words: List<IntRange>, picked: IntRange?, capSize: TextUnit, onWord: (IntRange) -> Unit,
-): AnnotatedString = buildAnnotatedString {
+private fun storyText(text: String, capSize: TextUnit): AnnotatedString = buildAnnotatedString {
     append(text)
     if (text.isNotEmpty()) addStyle(SpanStyle(fontSize = capSize, fontWeight = FontWeight.Bold, color = C.SecondaryText), 0, 1)
-    val plain = TextLinkStyles(SpanStyle(color = C.TextPrimary))
-    words.forEach { r ->
-        addLink(LinkAnnotation.Clickable("w${r.first}", plain) { onWord(r) }, r.first, r.last + 1)
-    }
-    picked?.let { addStyle(SpanStyle(color = C.SecondaryText, fontWeight = FontWeight.Bold, textDecoration = TextDecoration.Underline), it.first, it.last + 1) }
-}
-
-@Composable
-private fun WordCard(word: String, language: String, onPlay: () -> Unit) {
-    Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(D.RadiusLg)).background(C.PrimarySoft)
-            .padding(start = 16.dp, end = 8.dp, top = 10.dp, bottom = 10.dp)
-            .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(Modifier.weight(1f)) {
-            Text(word, style = T.H3, color = C.TextPrimary)
-            Text("Cara baca dalam $language", style = T.Caption, color = C.SecondaryText)
-        }
-        Box(
-            Modifier.size(52.dp).clip(CircleShape).background(C.Primary)
-                .clickable(role = Role.Button, onClickLabel = "Dengar lagi", onClick = onPlay),
-            contentAlignment = Alignment.Center,
-        ) { NIcon(NusakaIcons.Audio, size = 28.dp, tint = C.TextPrimary, contentDescription = "Dengar \"$word\" lagi") }
-    }
 }
 
 @Composable

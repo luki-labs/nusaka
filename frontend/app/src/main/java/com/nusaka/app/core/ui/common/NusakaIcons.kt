@@ -55,7 +55,6 @@ object NusakaIcons {
     val Settings = NusakaIcon(R.drawable.ic_gear_outline)
     val Download = NusakaIcon(R.drawable.ic_download_outline)
     val Delete = NusakaIcon(R.drawable.ic_trash_outline)
-    val Audio = NusakaIcon(R.drawable.ic_speaker_outline)
 }
 
 @Composable

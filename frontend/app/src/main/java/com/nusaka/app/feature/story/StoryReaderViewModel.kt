@@ -12,7 +12,6 @@ import androidx.navigation.toRoute
 import com.nusaka.app.core.model.NoConnectionException
 import com.nusaka.app.core.model.StreakWeek
 import com.nusaka.app.core.model.WeekDay
-import com.nusaka.app.core.system.SpeechPlayer
 import com.nusaka.app.core.ui.common.UiState
 import com.nusaka.app.feature.profile.UserRepository
 import com.nusaka.app.navigation.AppRoute
@@ -32,7 +31,6 @@ sealed interface StoryCompletionPhase {
 class StoryReaderViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val repo: StoryRepository,
-    private val speech: SpeechPlayer,
     private val users: UserRepository,
 ) : ViewModel() {
     private val args = savedStateHandle.toRoute<AppRoute.Story>()
@@ -77,13 +75,10 @@ class StoryReaderViewModel @Inject constructor(
         viewModelScope.launch { repo.saveLastReadPage(storyId, page + 1) }
     }
 
-    fun speakWord(word: String, languageCode: String) = speech.speakWord(word, languageCode)
-
     fun cycleTextSize() { textSize = (textSize + 1) % 3 }
 
     fun finish() {
         if (completionPhase is StoryCompletionPhase.Submitting || completionPhase is StoryCompletionPhase.Done) return
-        speech.stop()
         if (durationMs == 0L && startedAt > 0L) durationMs = System.currentTimeMillis() - startedAt
         completionPhase = StoryCompletionPhase.Submitting
         viewModelScope.launch {
@@ -110,6 +105,4 @@ class StoryReaderViewModel @Inject constructor(
     }
 
     fun openStreak() { showingStreak = true }
-
-    override fun onCleared() { speech.stop() }
 }

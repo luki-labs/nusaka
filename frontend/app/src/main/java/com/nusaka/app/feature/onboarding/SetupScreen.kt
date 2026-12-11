@@ -31,7 +31,6 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -43,6 +42,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
@@ -185,51 +185,53 @@ private fun ColumnScope.LanguageOptions(vm: SetupViewModel) {
 @Composable
 private fun ReminderStep(goal: DailyGoal, saving: Boolean, onBack: () -> Unit, onEnable: () -> Unit, onSkip: () -> Unit) {
     val defaultTime = "%02d.00".format(LearningPreferences.DEFAULT_REMINDER_HOUR)
-    Column(Modifier.fillMaxSize().background(C.PrimarySoft).statusBarsPadding().navigationBarsPadding()) {
+    Column(Modifier.fillMaxSize().background(C.Page).statusBarsPadding().navigationBarsPadding()) {
         SetupHeader(STEPS - 1, onBack)
         Column(
-            Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = D.ScreenMargin),
+            Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = D.ScreenMargin, vertical = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
         ) {
-            Spacer(Modifier.height(16.dp))
-            GaruWithBell(Modifier.size(200.dp))
-            Spacer(Modifier.height(16.dp))
-            Text("Biar Garu bisa mengingatkanmu", style = T.H2, textAlign = TextAlign.Center)
+            GaruWithBell(Modifier.size(D.HeroMascot))
+            Spacer(Modifier.height(D.ControlGap))
+            Text("Biar Garu bisa mengingatkanmu", style = T.H2, textAlign = TextAlign.Center, modifier = Modifier.semantics { heading() })
             Spacer(Modifier.height(8.dp))
             Text(
                 "Garu ingatkan tiap hari pukul $defaultTime. Tanpa spam.",
                 style = T.Body, color = C.TextSecondary, textAlign = TextAlign.Center,
             )
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(D.SectionGap))
             NotificationPreview(goal, defaultTime)
         }
-        Column(Modifier.padding(D.ScreenMargin), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.padding(D.ScreenMargin), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             NusakaButton("Nyalakan pengingat", onClick = onEnable, loading = saving)
-            NusakaButton("Nanti saja", onClick = onSkip, style = ButtonStyle.Ghost, enabled = !saving)
+            NusakaButton("Nanti saja", onClick = onSkip, style = ButtonStyle.Tertiary, enabled = !saving)
         }
     }
 }
 
 @Composable
 private fun NotificationPreview(goal: DailyGoal, time: String) {
-    Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(D.RadiusLg)).background(C.Surface).padding(16.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Box(
-            Modifier.size(40.dp).clip(CircleShape).background(colorResource(R.color.ic_launcher_background)),
-            contentAlignment = Alignment.Center,
+    NusakaCard(Modifier.fillMaxWidth()) {
+        Row(
+            Modifier.fillMaxWidth().padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Image(painterResource(R.drawable.ic_launcher_art), contentDescription = null, modifier = Modifier.size(40.dp))
-        }
-        Spacer(Modifier.width(12.dp))
-        Column(Modifier.weight(1f)) {
-            Row {
-                Text("Nusaka", style = T.Caption, color = C.TextSecondary, modifier = Modifier.weight(1f))
-                Text(time, style = T.Caption, color = C.TextSecondary)
+            Box(
+                Modifier.size(40.dp).clip(CircleShape).background(colorResource(R.color.ic_launcher_background)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Image(painterResource(R.drawable.ic_launcher_art), contentDescription = null, modifier = Modifier.size(40.dp))
             }
-            Text("Jaga beruntunmu! 🔥", style = T.Label)
-            Text("Luangkan ${goal.minutes} menit bareng Garu hari ini.", style = T.Caption, color = C.TextPrimary)
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                Row {
+                    Text("Nusaka", style = T.Caption, color = C.TextSecondary, modifier = Modifier.weight(1f))
+                    Text(time, style = T.Caption, color = C.TextSecondary)
+                }
+                Text("Jaga beruntunmu! 🔥", style = T.Label)
+                Text("Luangkan ${goal.minutes} menit bareng Garu hari ini.", style = T.Caption, color = C.TextPrimary)
+            }
         }
     }
 }

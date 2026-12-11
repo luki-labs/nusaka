@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
@@ -46,7 +47,7 @@ fun StoryDownloadsScreen(onBack: () -> Unit, onRead: (String) -> Unit, vm: Story
 
     Column(Modifier.fillMaxSize().background(C.Page).statusBarsPadding().navigationBarsPadding()) {
         TopBar("Unduhan", onBack, Modifier.padding(start = 8.dp, top = 8.dp))
-        val items = list ?: run { DownloadsSkeleton(); return@Column }
+        val items = list ?: run { LoadingBox(Modifier.weight(1f)); return@Column }
         LazyColumn(
             contentPadding = PaddingValues(horizontal = D.ScreenMargin, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -114,34 +115,13 @@ private fun DownloadRow(story: DownloadedStory, onOpen: () -> Unit, onRemove: ()
 @Composable
 private fun EmptyDownloads() {
     Column(Modifier.fillMaxWidth().padding(vertical = 32.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        GaruReading(Modifier.size(120.dp))
-        Spacer(Modifier.height(12.dp))
-        Text("Belum ada unduhan", style = T.H4)
-        Spacer(Modifier.height(4.dp))
-        Text("Unduh cerita dari pratinjau untuk dibaca offline.",
-            style = T.Body, color = C.TextSecondary, textAlign = TextAlign.Center)
-    }
-}
-
-@Composable
-private fun DownloadsSkeleton() {
-    Column(
-        Modifier.fillMaxSize().shimmer().padding(D.ScreenMargin).semantics { contentDescription = "Memuat unduhan" },
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        SkeletonBlock(Modifier.width(170.dp).height(18.dp))
-        repeat(3) {
-            Row(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
-                SkeletonBlock(Modifier.size(width = 84.dp, height = 112.dp), RoundedCornerShape(D.RadiusSm))
-                Spacer(Modifier.width(12.dp))
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    SkeletonBlock(Modifier.fillMaxWidth(0.75f).height(18.dp))
-                    SkeletonBlock(Modifier.fillMaxWidth(0.9f).height(12.dp))
-                    SkeletonBlock(Modifier.fillMaxWidth().height(10.dp), RoundedCornerShape(D.RadiusSm))
-                    Spacer(Modifier.height(4.dp))
-                    SkeletonBlock(Modifier.width(110.dp).height(14.dp))
-                }
-            }
-        }
+        GaruReading(Modifier.size(D.HeroMascot))
+        Spacer(Modifier.height(D.ControlGap))
+        Text("Belum ada unduhan", style = T.H2, textAlign = TextAlign.Center, modifier = Modifier.semantics { heading() })
+        Spacer(Modifier.height(8.dp))
+        Text(
+            "Unduh cerita dari pratinjau untuk dibaca tanpa internet.",
+            style = T.Body, color = C.TextSecondary, textAlign = TextAlign.Center,
+        )
     }
 }

@@ -80,8 +80,8 @@ internal fun AuthHeroScaffold(
         Column(Modifier.fillMaxSize().imePadding().verticalScroll(scroll)) {
             Box(Modifier.fillMaxWidth()) {
                 Image(
-                    painterResource(R.drawable.auth_hero_bg), contentDescription = null,
-                    contentScale = ContentScale.Crop, alignment = Alignment.BottomCenter,
+                    painterResource(R.drawable.hero_bg), contentDescription = null,
+                    contentScale = ContentScale.Crop, alignment = Alignment.Center,
                     modifier = Modifier.matchParentSize(),
                 )
                 Column(Modifier.fillMaxWidth().statusBarsPadding().padding(bottom = D.RadiusXl + 8.dp)) {

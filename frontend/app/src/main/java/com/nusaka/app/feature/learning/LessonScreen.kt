@@ -60,7 +60,7 @@ fun LessonScreen(onClose: () -> Unit, onOpenShop: () -> Unit, vm: LessonViewMode
         modifier = Modifier.fillMaxSize().background(C.Page),
     ) { phase ->
         when (phase) {
-            LessonPhase.Loading, LessonPhase.Submitting -> LessonLoading(if (phase == LessonPhase.Submitting) "Menyimpan hasilmu…" else "Garu sedang menyiapkan pelajaranmu…")
+            LessonPhase.Loading, LessonPhase.Submitting -> LoadingBox()
             LessonPhase.Error -> Column(Modifier.fillMaxSize().statusBarsPadding()) {
                 NusakaIconButton(NusakaIcons.Close, "Tutup", onClose, Modifier.padding(start = 8.dp, top = 8.dp))
                 ErrorBox(vm.error ?: "Terjadi kesalahan", onRetry = { vm.retry() })

@@ -58,9 +58,7 @@ import com.nusaka.app.core.ui.common.NIcon
 import com.nusaka.app.core.ui.common.NusakaButton
 import com.nusaka.app.core.ui.common.NusakaCard
 import com.nusaka.app.core.ui.common.NusakaIcons
-import com.nusaka.app.core.ui.common.SkeletonBlock
 import com.nusaka.app.core.ui.common.StateContent
-import com.nusaka.app.core.ui.common.shimmer
 import com.nusaka.app.core.ui.theme.NusakaColors as C
 import com.nusaka.app.core.ui.theme.NusakaDimens as D
 import com.nusaka.app.core.ui.theme.NusakaType as T
@@ -71,7 +69,7 @@ import java.util.Locale
 fun LeaderboardScreen(vm: LeaderboardViewModel = hiltViewModel()) {
     LifecycleResumeEffect(Unit) { vm.load(); onPauseOrDispose { } }
 
-    StateContent(vm.state, onRetry = { vm.load() }, loading = { LeaderboardSkeleton() }) { _ ->
+    StateContent(vm.state, onRetry = { vm.load() }) { _ ->
         val me = vm.me
         val rows = vm.entries.map { if (me != null && it.userId == me.userId) it.copy(isCurrentUser = true) else it }
         if (rows.isEmpty()) { EmptyBoard(); return@StateContent }
@@ -244,7 +242,7 @@ private fun Footer(loading: Boolean, failed: Boolean, onRetry: () -> Unit) {
         contentAlignment = Alignment.Center,
     ) {
         when {
-            loading -> CircularProgressIndicator(Modifier.size(28.dp), color = C.PrimaryDepth, strokeWidth = 3.dp)
+            loading -> CircularProgressIndicator(Modifier.size(28.dp), color = C.Secondary, strokeWidth = 3.dp)
             failed -> NusakaButton("Muat lagi", onClick = onRetry, style = ButtonStyle.Outline)
         }
     }
@@ -290,10 +288,10 @@ private fun EmptyBoard() {
         Modifier.fillMaxSize().background(C.Page).padding(D.ScreenMargin).padding(bottom = D.BottomNavClearance),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
     ) {
-        GaruReading(Modifier.size(140.dp), tapToHop = true)
-        Spacer(Modifier.height(12.dp))
-        Text("Papan peringkat masih kosong", style = T.H3, textAlign = TextAlign.Center)
-        Spacer(Modifier.height(6.dp))
+        GaruReading(Modifier.size(D.HeroMascot), tapToHop = true)
+        Spacer(Modifier.height(D.ControlGap))
+        Text("Papan peringkat masih kosong", style = T.H2, textAlign = TextAlign.Center, modifier = Modifier.semantics { heading() })
+        Spacer(Modifier.height(8.dp))
         Text(
             "Selesaikan pelajaran pertamamu untuk masuk ke peringkat.",
             style = T.Body,
@@ -316,46 +314,3 @@ private fun avatarTint(e: LeaderboardEntry): Color =
 
 private val IdLocale = Locale.forLanguageTag("id-ID")
 private fun formatNumber(n: Int): String = String.format(IdLocale, "%,d", n)
-
-@Composable
-private fun LeaderboardSkeleton() {
-    Column(
-        Modifier
-            .fillMaxSize()
-            .background(C.Page)
-            .shimmer()
-            .padding(horizontal = D.ScreenMargin)
-            .semantics { contentDescription = "Memuat peringkat" },
-    ) {
-        Spacer(Modifier.height(D.ScreenMargin))
-        SkeletonBlock(Modifier.width(150.dp).height(32.dp))
-        Spacer(Modifier.height(D.ScreenMargin))
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.Bottom) {
-            listOf(60 to 80, 76 to 104, 60 to 64).forEach { (avatar, step) ->
-                Column(
-                    Modifier.weight(1f),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    SkeletonBlock(Modifier.size(avatar.dp), CircleShape)
-                    SkeletonBlock(Modifier.fillMaxWidth(0.7f).height(12.dp))
-                    SkeletonBlock(Modifier.fillMaxWidth().height(step.dp), RoundedCornerShape(topStart = 14.dp, topEnd = 14.dp))
-                }
-            }
-        }
-        Spacer(Modifier.height(16.dp))
-        repeat(4) {
-            Row(Modifier.fillMaxWidth().padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                SkeletonBlock(Modifier.size(22.dp, 16.dp))
-                Spacer(Modifier.width(14.dp))
-                SkeletonBlock(Modifier.size(44.dp), CircleShape)
-                Spacer(Modifier.width(12.dp))
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    SkeletonBlock(Modifier.fillMaxWidth(0.6f).height(14.dp))
-                    SkeletonBlock(Modifier.fillMaxWidth(0.4f).height(11.dp))
-                }
-                SkeletonBlock(Modifier.size(64.dp, 16.dp))
-            }
-        }
-    }
-}

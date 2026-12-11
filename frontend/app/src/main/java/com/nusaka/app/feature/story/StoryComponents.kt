@@ -20,6 +20,7 @@ import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -197,16 +198,16 @@ internal fun NoConnectionState(downloads: Int, onRetry: () -> Unit, onOpenDownlo
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        GaruReading(Modifier.size(140.dp))
-        Spacer(Modifier.height(16.dp))
-        Text("Yah, koneksi terputus", style = T.H3, textAlign = TextAlign.Center)
+        GaruReading(Modifier.size(D.HeroMascot))
+        Spacer(Modifier.height(D.ControlGap))
+        Text("Yah, koneksi terputus", style = T.H2, textAlign = TextAlign.Center, modifier = Modifier.semantics { heading() })
         Spacer(Modifier.height(8.dp))
         Text(
             if (downloads > 0) "Garu tidak bisa mengambil cerita baru. Cerita yang sudah diunduh tetap bisa dibaca."
             else "Garu tidak bisa mengambil cerita baru. Cek internetmu lalu coba lagi.",
             style = T.Body, color = C.TextSecondary, textAlign = TextAlign.Center,
         )
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(D.SectionGap))
         NusakaButton("Coba lagi", onClick = onRetry)
         if (downloads > 0) {
             Spacer(Modifier.height(12.dp))

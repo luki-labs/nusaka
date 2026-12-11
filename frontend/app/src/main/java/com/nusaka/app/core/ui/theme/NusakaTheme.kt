@@ -70,6 +70,8 @@ object NusakaDimens {
     val RadiusXl = 24.dp
     val Depth = 4.dp
     val BottomNavClearance = 64.dp
+    val HeroMascot = 160.dp
+    val HeroIcon = 96.dp
 }
 
 data class NusakaFonts(

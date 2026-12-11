@@ -12,12 +12,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -34,21 +32,6 @@ import com.nusaka.app.core.ui.theme.NusakaDimens as D
 import com.nusaka.app.core.ui.theme.NusakaType as T
 
 @Composable
-fun MascotLoading(text: String) {
-    Column(
-        Modifier.fillMaxSize().background(C.Page),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        GaruReading(Modifier.size(140.dp))
-        Spacer(Modifier.height(16.dp))
-        CircularProgressIndicator(color = C.Secondary)
-        Spacer(Modifier.height(12.dp))
-        Text(text, style = T.Body, color = C.TextSecondary)
-    }
-}
-
-@Composable
 fun CompletionResultScreen(
     title: String,
     subtitle: String,
@@ -61,16 +44,16 @@ fun CompletionResultScreen(
 ) {
     Column(
         Modifier.fillMaxSize().background(C.Page).statusBarsPadding().navigationBarsPadding()
-            .padding(start = D.ScreenMargin, end = D.ScreenMargin, top = 24.dp, bottom = 12.dp),
+            .padding(D.ScreenMargin),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Spacer(Modifier.weight(1f))
         hero()
-        Spacer(Modifier.height(20.dp))
+        Spacer(Modifier.height(D.ControlGap))
         Text(title, style = T.H2, textAlign = TextAlign.Center, modifier = Modifier.semantics { heading() })
-        Spacer(Modifier.height(6.dp))
+        Spacer(Modifier.height(8.dp))
         Text(subtitle, style = T.Body, color = C.TextSecondary, textAlign = TextAlign.Center)
-        Spacer(Modifier.height(20.dp))
+        Spacer(Modifier.height(D.SectionGap))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), content = tiles)
         if (note != null) {
             Spacer(Modifier.height(10.dp))

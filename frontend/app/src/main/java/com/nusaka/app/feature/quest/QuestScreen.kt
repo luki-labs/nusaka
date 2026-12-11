@@ -49,9 +49,7 @@ import com.nusaka.app.core.ui.common.NusakaDialog
 import com.nusaka.app.core.ui.common.NusakaIcon
 import com.nusaka.app.core.ui.common.NusakaIcons
 import com.nusaka.app.core.ui.common.NusakaProgressBar
-import com.nusaka.app.core.ui.common.SkeletonBlock
 import com.nusaka.app.core.ui.common.StateContent
-import com.nusaka.app.core.ui.common.shimmer
 import com.nusaka.app.core.ui.theme.NusakaColors as C
 import com.nusaka.app.core.ui.theme.NusakaDimens as D
 import com.nusaka.app.core.ui.theme.NusakaType as T
@@ -70,7 +68,7 @@ fun QuestScreen(onGoLearn: () -> Unit = {}, vm: QuestViewModel = hiltViewModel()
         )
     }
 
-    StateContent(vm.state, onRetry = { vm.load() }, loading = { QuestSkeleton() }) { quests ->
+    StateContent(vm.state, onRetry = { vm.load() }) { quests ->
         val daily = quests.filter { it.period == QuestPeriod.DAILY }
         val weekly = quests.firstOrNull { it.period == QuestPeriod.WEEKLY }
         Box(Modifier.fillMaxSize()) {
@@ -80,7 +78,7 @@ fun QuestScreen(onGoLearn: () -> Unit = {}, vm: QuestViewModel = hiltViewModel()
                     start = D.ScreenMargin,
                     end = D.ScreenMargin,
                     top = D.ScreenMargin,
-                    bottom = D.BottomNavClearance + 72.dp,
+                    bottom = D.BottomNavClearance + 84.dp,
                 ),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
@@ -137,7 +135,7 @@ private fun DailyRewardButton(
                 Box(
                     Modifier
                         .align(Alignment.TopEnd)
-                        .padding(top = 2.dp, end = 2.dp)
+                        .padding(top = 4.dp, end = 4.dp)
                         .size(14.dp)
                         .clip(CircleShape)
                         .background(C.Danger)
@@ -332,31 +330,5 @@ private fun timeLeft(resetsAt: Long): String {
         hours >= 48 -> "${hours / 24} hari lagi"
         hours >= 1 -> "$hours jam lagi"
         else -> "${(ms / 60_000).coerceAtLeast(1)} menit lagi"
-    }
-}
-
-@Composable
-private fun QuestSkeleton() {
-    Column(
-        Modifier.fillMaxSize().background(C.Page).shimmer().padding(D.ScreenMargin).semantics { contentDescription = "Memuat misi" },
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        SkeletonBlock(Modifier.padding(bottom = 8.dp).width(90.dp).height(32.dp))
-        SkeletonBlock(Modifier.fillMaxWidth().height(180.dp), RoundedCornerShape(D.RadiusLg))
-        Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            SkeletonBlock(Modifier.width(120.dp).height(22.dp))
-            Spacer(Modifier.weight(1f))
-            SkeletonBlock(Modifier.width(76.dp).height(16.dp))
-        }
-        repeat(3) {
-            Column(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(D.RadiusLg)).background(C.Subtle.copy(alpha = 0.45f)).padding(D.CardPadding),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                SkeletonBlock(Modifier.fillMaxWidth(0.65f).height(16.dp))
-                SkeletonBlock(Modifier.fillMaxWidth().height(10.dp), CircleShape)
-                SkeletonBlock(Modifier.width(90.dp).height(12.dp))
-            }
-        }
     }
 }

@@ -70,7 +70,7 @@ fun StoryReaderScreen(
             ) { phase ->
                 when (phase) {
                     StoryCompletionPhase.Reading -> ReaderContent(s.data, vm, onBack)
-                    StoryCompletionPhase.Submitting -> MascotLoading("Menyimpan hasilmu…")
+                    StoryCompletionPhase.Submitting -> LoadingBox()
                     is StoryCompletionPhase.Done ->
                         if (vm.showingStreak) StreakView(vm.streakDays, vm.week, onContinue = onBack)
                         else StoryCompletionContent(
@@ -84,7 +84,10 @@ fun StoryReaderScreen(
                 }
             }
         }
-        is UiState.Loading -> ReaderSkeleton(onBack)
+        is UiState.Loading -> Column(Modifier.fillMaxSize().background(C.Page).statusBarsPadding()) {
+            NusakaIconButton(NusakaIcons.Close, "Tutup cerita", onBack, Modifier.padding(start = 8.dp, top = 8.dp))
+            LoadingBox(Modifier.weight(1f))
+        }
         else -> Column(Modifier.fillMaxSize().background(C.Page).statusBarsPadding()) {
             NusakaIconButton(NusakaIcons.Close, "Tutup cerita", onBack, Modifier.padding(start = 8.dp, top = 8.dp))
             Box(Modifier.weight(1f)) { StateContent(s, onRetry = { vm.load() }) { } }
@@ -240,7 +243,7 @@ private fun StoryCompletionContent(
         subtitle = "Kamu menyelesaikan \"${story.title}\".",
         hero = {
             Box(contentAlignment = Alignment.BottomEnd) {
-                StoryCover(Modifier.width(176.dp).aspectRatio(0.78f), garuSize = 140.dp, imageUrl = story.coverImageUrl)
+                StoryCover(Modifier.width(D.HeroMascot).aspectRatio(0.78f), garuSize = D.HeroMascot, imageUrl = story.coverImageUrl)
                 Box(
                     Modifier.offset(x = 12.dp, y = 12.dp).size(48.dp).clip(CircleShape).background(C.SuccessStrong)
                         .border(4.dp, C.Page, CircleShape),
@@ -257,32 +260,4 @@ private fun StoryCompletionContent(
         streakDays = completion.currentStreak,
         onContinue = onDone,
     )
-}
-
-@Composable
-private fun ReaderSkeleton(onBack: () -> Unit) {
-    Column(Modifier.fillMaxSize().background(C.Page).statusBarsPadding().navigationBarsPadding()) {
-        Row(Modifier.fillMaxWidth().padding(start = 8.dp, end = 16.dp, top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            NusakaIconButton(NusakaIcons.Close, "Tutup cerita", onBack)
-            Spacer(Modifier.width(4.dp))
-            Column(Modifier.weight(1f).shimmer(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                SkeletonBlock(Modifier.fillMaxWidth(0.5f).height(18.dp))
-                SkeletonBlock(Modifier.fillMaxWidth(0.7f).height(12.dp))
-            }
-        }
-        Column(
-            Modifier.weight(1f).fillMaxWidth().shimmer().padding(horizontal = D.ScreenMargin, vertical = 16.dp)
-                .semantics { contentDescription = "Memuat cerita" },
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { repeat(4) { SkeletonBlock(Modifier.weight(1f).height(6.dp), CircleShape) } }
-            SkeletonBlock(Modifier.fillMaxWidth().aspectRatio(4f / 3f), RoundedCornerShape(D.RadiusLg))
-            Spacer(Modifier.height(8.dp))
-            listOf(1f, 0.95f, 1f, 0.6f).forEach { SkeletonBlock(Modifier.fillMaxWidth(it).height(18.dp)) }
-        }
-        Row(Modifier.fillMaxWidth().shimmer().padding(D.ScreenMargin), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            SkeletonBlock(Modifier.size(width = 60.dp, height = 54.dp), RoundedCornerShape(D.RadiusMd))
-            SkeletonBlock(Modifier.weight(1f).height(54.dp), RoundedCornerShape(D.RadiusMd))
-        }
-    }
 }

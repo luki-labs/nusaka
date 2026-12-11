@@ -16,14 +16,14 @@ import com.nusaka.app.R
 value class NusakaIcon(@DrawableRes val resId: Int)
 
 object NusakaIcons {
-    val NavStory = NusakaIcon(R.drawable.ic_book_outline)
+    val NavStory = NusakaIcon(R.drawable.ic_nav_book_outline)
     val NavStoryActive = NusakaIcon(R.drawable.ic_book_filled)
-    val NavQuest = NusakaIcon(R.drawable.ic_note_outline)
-    val NavQuestActive = NusakaIcon(R.drawable.ic_note_filled)
-    val NavLeaderboard = NusakaIcon(R.drawable.ic_trophy_outline)
-    val NavLeaderboardActive = NusakaIcon(R.drawable.ic_trophy_filled)
-    val NavProfile = NusakaIcon(R.drawable.ic_user_outline)
-    val NavProfileActive = NusakaIcon(R.drawable.ic_user_filled)
+    val NavQuest = NusakaIcon(R.drawable.ic_nav_target_outline)
+    val NavQuestActive = NusakaIcon(R.drawable.ic_nav_target_filled)
+    val NavLeaderboard = NusakaIcon(R.drawable.ic_nav_trophy_outline)
+    val NavLeaderboardActive = NusakaIcon(R.drawable.ic_nav_trophy_filled)
+    val NavProfile = NusakaIcon(R.drawable.ic_nav_person_outline)
+    val NavProfileActive = NusakaIcon(R.drawable.ic_nav_person_filled)
 
     val Streak = NusakaIcon(R.drawable.ic_flame_filled)
     val Energy = NusakaIcon(R.drawable.ic_battery_filled)
@@ -31,7 +31,7 @@ object NusakaIcons {
     val Xp = NusakaIcon(R.drawable.ic_star_filled)
     val StreakFreeze = NusakaIcon(R.drawable.ic_frozen_flame_filled)
     val Reward = NusakaIcon(R.drawable.ic_chest_filled)
-    val TopRank = NusakaIcon(R.drawable.ic_trophy_filled)
+    val TopRank = NusakaIcon(R.drawable.ic_nav_trophy_filled)
     val Story = NusakaIcon(R.drawable.ic_book_filled)
     val Timer = NusakaIcon(R.drawable.ic_stopwatch_outline)
 
@@ -43,7 +43,7 @@ object NusakaIcons {
     val Error = NusakaIcon(R.drawable.ic_frown_outline)
 
     val Email = NusakaIcon(R.drawable.ic_envelope_outline)
-    val Username = NusakaIcon(R.drawable.ic_user_outline)
+    val Username = NusakaIcon(R.drawable.ic_nav_person_outline)
     val Password = NusakaIcon(R.drawable.ic_lock_outline)
     val PasswordShow = NusakaIcon(R.drawable.ic_eye_outline)
     val PasswordHide = NusakaIcon(R.drawable.ic_eye_off_outline)

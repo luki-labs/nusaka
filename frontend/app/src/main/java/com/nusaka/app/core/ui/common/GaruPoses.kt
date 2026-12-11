@@ -137,12 +137,6 @@ fun GaruWithFlag(modifier: Modifier = Modifier, tapToHop: Boolean = true) {
     } else Modifier
 
     Box(modifier.aspectRatio(1f).then(tap).semantics { contentDescription = "Garu membawa bendera Merah Putih" }) {
-        Layer(R.drawable.garu_flag_shadow) {
-            val lift = hopLift(m.hop.value)
-            transformOrigin = TransformOrigin(0.48f, 0.8f)
-            scaleX = 1f - 0.25f * lift; scaleY = 1f - 0.25f * lift
-            alpha = 1f - 0.4f * lift
-        }
         Box(
             Modifier.fillMaxSize().graphicsLayer {
                 val t = m.clock.value

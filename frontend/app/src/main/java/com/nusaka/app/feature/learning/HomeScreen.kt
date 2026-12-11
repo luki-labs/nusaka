@@ -70,7 +70,7 @@ fun HomeScreen(
 ) {
     LifecycleResumeEffect(Unit) { vm.load(); onPauseOrDispose { } }
 
-    StateContent(vm.state, onRetry = { vm.load() }, loading = { HomeSkeleton() }) { data ->
+    StateContent(vm.state, onRetry = { vm.load() }) { data ->
 
         val language = data.languageName.ifBlank { data.languageCode }
         val list = rememberLazyListState()
@@ -359,32 +359,5 @@ private fun UnitDivider(unit: UnitInfo) {
                 maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         Box(Modifier.weight(1f).height(2.dp).background(C.Border))
-    }
-}
-
-@Composable
-private fun HomeSkeleton() {
-    Column(
-        Modifier.fillMaxSize().background(C.Page).statusBarsPadding().shimmer()
-            .semantics { contentDescription = "Memuat Beranda" },
-    ) {
-        Row(
-            Modifier.fillMaxWidth().padding(start = D.ScreenMargin, end = D.ScreenMargin, top = 12.dp, bottom = 18.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            SkeletonBlock(Modifier.size(104.dp, 44.dp), CircleShape)
-            Spacer(Modifier.weight(1f))
-            repeat(3) { SkeletonBlock(Modifier.padding(start = 8.dp).size(60.dp, 40.dp), CircleShape) }
-        }
-        SkeletonBlock(
-            Modifier.padding(horizontal = D.ScreenMargin).fillMaxWidth().height(116.dp),
-            RoundedCornerShape(D.RadiusLg),
-        )
-        Spacer(Modifier.height(28.dp))
-        listOf(0, 60, 80, 60, 0).forEach { x ->
-            Box(Modifier.fillMaxWidth().padding(vertical = 14.dp)) {
-                SkeletonBlock(Modifier.align(Alignment.Center).offset(x = x.dp).size(72.dp), CircleShape)
-            }
-        }
     }
 }

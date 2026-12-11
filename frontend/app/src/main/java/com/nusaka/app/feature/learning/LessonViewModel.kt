@@ -10,7 +10,6 @@ import androidx.navigation.toRoute
 import com.nusaka.app.core.model.InsufficientEnergyException
 import com.nusaka.app.core.model.StreakWeek
 import com.nusaka.app.core.model.WeekDay
-import com.nusaka.app.core.system.SpeechPlayer
 import com.nusaka.app.feature.profile.Achievement
 import com.nusaka.app.feature.profile.User
 import com.nusaka.app.feature.profile.UserRepository
@@ -44,7 +43,6 @@ class LessonViewModel @Inject constructor(
     private val learning: LearningRepository,
     private val users: UserRepository,
     private val shop: ShopRepository,
-    private val speech: SpeechPlayer,
 ) : ViewModel() {
     private val lessonId: String = savedStateHandle.toRoute<AppRoute.Lesson>().lessonId
 
@@ -186,8 +184,6 @@ class LessonViewModel @Inject constructor(
 
     fun next() = showCurrent()
 
-    fun speak(text: String) = speech.speak(text)
-
     fun retry() {
         if (finishFailed) finish() else start()
     }
@@ -240,8 +236,6 @@ class LessonViewModel @Inject constructor(
         }
         return true
     }
-
-    override fun onCleared() { speech.stop() }
 }
 
 internal fun Exercise.correctAnswerText(): String = when (this) {

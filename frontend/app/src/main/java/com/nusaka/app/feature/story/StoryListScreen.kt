@@ -85,14 +85,14 @@ fun StoryListScreen(
     }
     Box(Modifier.fillMaxSize().weight(1f)) {
         when (val s = vm.state) {
-            is UiState.Loading -> StoryListSkeleton()
+            is UiState.Loading -> LoadingBox()
             is UiState.Error ->
                 if (vm.offline) NoConnectionState(downloads, onRetry = { vm.load() }, onOpenDownloads = onOpenDownloads)
                 else ErrorBox(s.message, onRetry = { vm.load() })
             is UiState.Success -> StoryLibrary(
                 stories = s.data,
                 onOpen = vm::openPreview,
-                bottomSpace = GaruClearance + 8.dp + (if (downloads > 0) 72.dp else 0.dp),
+                bottomSpace = GaruClearance + 8.dp + (if (downloads > 0) 84.dp else 0.dp),
             )
         }
         if (downloads > 0) {
@@ -220,34 +220,10 @@ private fun DownloadsButton(count: Int, onClick: () -> Unit, modifier: Modifier 
         badge = if (count > 0) {
             {
                 Box(
-                    Modifier.align(Alignment.TopEnd).size(20.dp).clip(CircleShape).background(C.Secondary).clearAndSetSemantics { },
+                    Modifier.align(Alignment.TopEnd).padding(top = 2.dp, end = 2.dp).size(22.dp).clip(CircleShape).background(C.Secondary).clearAndSetSemantics { },
                     contentAlignment = Alignment.Center,
                 ) { Text("$count", style = T.CaptionBold, color = C.TextPrimary) }
             }
         } else null,
     )
-}
-
-@Composable
-private fun StoryListSkeleton() {
-    Column(
-        Modifier.fillMaxSize().shimmer().padding(horizontal = D.ScreenMargin).semantics { contentDescription = "Memuat cerita" },
-    ) {
-        Spacer(Modifier.height(D.ScreenMargin))
-        SkeletonBlock(Modifier.width(190.dp).height(26.dp))
-        Spacer(Modifier.height(16.dp))
-        repeat(4) {
-            Row(Modifier.fillMaxWidth().padding(bottom = 20.dp)) {
-                SkeletonBlock(Modifier.size(width = 84.dp, height = 112.dp), RoundedCornerShape(D.RadiusSm))
-                Spacer(Modifier.width(12.dp))
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    SkeletonBlock(Modifier.fillMaxWidth(0.75f).height(18.dp))
-                    SkeletonBlock(Modifier.fillMaxWidth().height(12.dp))
-                    SkeletonBlock(Modifier.fillMaxWidth(0.85f).height(12.dp))
-                    Spacer(Modifier.height(4.dp))
-                    SkeletonBlock(Modifier.width(90.dp).height(24.dp), CircleShape)
-                }
-            }
-        }
-    }
 }

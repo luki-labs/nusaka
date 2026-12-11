@@ -38,12 +38,10 @@ import com.nusaka.app.core.ui.common.NusakaCard
 import com.nusaka.app.core.ui.common.NusakaDialog
 import com.nusaka.app.core.ui.common.NusakaIcon
 import com.nusaka.app.core.ui.common.NusakaIcons
-import com.nusaka.app.core.ui.common.SkeletonBlock
 import com.nusaka.app.core.ui.common.StatItem
 import com.nusaka.app.core.ui.common.StateContent
 import com.nusaka.app.core.ui.common.TopBar
 import com.nusaka.app.core.ui.common.UiState
-import com.nusaka.app.core.ui.common.shimmer
 import com.nusaka.app.core.ui.theme.NusakaColors as C
 import com.nusaka.app.core.ui.theme.NusakaDimens as D
 import com.nusaka.app.core.ui.theme.NusakaType as T
@@ -75,7 +73,7 @@ fun ShopScreen(onBack: () -> Unit, vm: ShopViewModel = hiltViewModel()) {
         )
 
         Box(Modifier.weight(1f)) {
-            StateContent(vm.state, onRetry = { vm.load() }, loading = { ShopSkeleton() }) { data ->
+            StateContent(vm.state, onRetry = { vm.load() }) { data ->
                 val gems = data.user.stats.gems
                 val inventory = listOf(
                     InventoryItem(NusakaIcons.StreakFreeze, "Pembeku Beruntun", data.user.streakFreeze),
@@ -198,34 +196,3 @@ private fun PriceButton(price: Int, enabled: Boolean, loading: Boolean, onClick:
         "$price", onClick = onClick, modifier = modifier, enabled = enabled, loading = loading, size = ButtonSize.Small,
         leading = { NIcon(NusakaIcons.Gem, size = 24.dp, modifier = if (enabled) Modifier else Modifier.alpha(0.45f)) },
     )
-
-@Composable
-private fun ShopSkeleton() {
-    Column(
-        Modifier.fillMaxSize().shimmer().padding(horizontal = D.ScreenMargin).semantics { contentDescription = "Memuat toko" },
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        Spacer(Modifier.height(8.dp))
-        SkeletonBlock(Modifier.width(96.dp).height(14.dp))
-        SkeletonBlock(Modifier.size(144.dp), RoundedCornerShape(D.RadiusLg))
-        repeat(2) {
-            Spacer(Modifier.height(8.dp))
-            SkeletonBlock(Modifier.width(120.dp).height(14.dp))
-            repeat(3) {
-                Row(
-                    Modifier.fillMaxWidth().height(80.dp).padding(horizontal = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    SkeletonBlock(Modifier.size(40.dp), RoundedCornerShape(D.RadiusMd))
-                    Spacer(Modifier.width(12.dp))
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        SkeletonBlock(Modifier.fillMaxWidth(0.55f).height(16.dp))
-                        SkeletonBlock(Modifier.fillMaxWidth(0.8f).height(12.dp))
-                    }
-                    Spacer(Modifier.width(12.dp))
-                    SkeletonBlock(Modifier.size(72.dp, 40.dp), RoundedCornerShape(D.RadiusMd))
-                }
-            }
-        }
-    }
-}

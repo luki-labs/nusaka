@@ -48,7 +48,7 @@ fun OnboardingScreen(onStart: () -> Unit, onLogin: () -> Unit) {
                 .background(Brush.verticalGradient(listOf(C.PrimarySoft, C.Primary.copy(alpha = .5f)))),
         ) {
             Image(
-                painterResource(R.drawable.onboarding_hero),
+                painterResource(R.drawable.hero_bg),
                 contentDescription = null,
                 modifier = Modifier.fillMaxSize(),
                 contentScale = ContentScale.Crop,

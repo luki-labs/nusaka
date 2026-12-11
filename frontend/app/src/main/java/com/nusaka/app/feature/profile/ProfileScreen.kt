@@ -45,7 +45,7 @@ import java.util.Locale
 fun ProfileScreen(onOpenShop: () -> Unit, onOpenSettings: () -> Unit, vm: ProfileViewModel = hiltViewModel()) {
     LifecycleResumeEffect(Unit) { vm.load(); onPauseOrDispose { } }
 
-    StateContent(vm.state, onRetry = { vm.load() }, loading = { ProfileSkeleton() }) { data ->
+    StateContent(vm.state, onRetry = { vm.load() }) { data ->
         val user = data.user
         val pagePad = Modifier.padding(horizontal = D.ScreenMargin)
         Column(
@@ -208,39 +208,5 @@ private fun LanguageCard(data: ProfileData, modifier: Modifier = Modifier) {
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun ProfileSkeleton() {
-    Column(
-        Modifier.fillMaxSize().background(C.Page).shimmer().padding(D.ScreenMargin).semantics { contentDescription = "Memuat profil" },
-        verticalArrangement = Arrangement.spacedBy(14.dp),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            SkeletonBlock(Modifier.width(110.dp).height(32.dp))
-            Spacer(Modifier.weight(1f))
-            SkeletonBlock(Modifier.size(40.dp), CircleShape)
-        }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            SkeletonBlock(Modifier.size(80.dp), CircleShape)
-            Spacer(Modifier.width(14.dp))
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                SkeletonBlock(Modifier.width(160.dp).height(22.dp))
-                SkeletonBlock(Modifier.width(110.dp).height(12.dp))
-            }
-        }
-        SkeletonBlock(Modifier.width(100.dp).height(20.dp))
-        repeat(2) {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                repeat(2) { SkeletonBlock(Modifier.weight(1f).height(68.dp), RoundedCornerShape(D.RadiusLg)) }
-            }
-        }
-        SkeletonBlock(Modifier.width(110.dp).height(20.dp))
-        SkeletonBlock(Modifier.fillMaxWidth().height(92.dp), RoundedCornerShape(D.RadiusLg))
-        SkeletonBlock(Modifier.width(180.dp).height(20.dp))
-        SkeletonBlock(Modifier.fillMaxWidth().height(80.dp), RoundedCornerShape(D.RadiusLg))
-        SkeletonBlock(Modifier.width(120.dp).height(20.dp))
-        SkeletonBlock(Modifier.size(136.dp), RoundedCornerShape(D.RadiusLg))
     }
 }

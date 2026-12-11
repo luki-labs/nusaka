@@ -2,11 +2,18 @@ package com.nusaka.app.feature.learning
 
 import android.content.Context
 import android.content.Intent
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
@@ -20,13 +27,12 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.nusaka.app.core.model.WeekDay
 import com.nusaka.app.core.ui.common.*
 import com.nusaka.app.core.ui.theme.NusakaColors as C
 import com.nusaka.app.core.ui.theme.NusakaDimens as D
 import com.nusaka.app.core.ui.theme.NusakaType as T
-
-@Composable
-internal fun LessonLoading(text: String) = MascotLoading(text)
+import kotlinx.coroutines.delay
 
 @Composable
 internal fun NoEnergyView(vm: LessonViewModel, onClose: () -> Unit, onOpenShop: () -> Unit) {
@@ -36,15 +42,15 @@ internal fun NoEnergyView(vm: LessonViewModel, onClose: () -> Unit, onOpenShop: 
             Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = D.ScreenMargin),
             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
         ) {
-            GaruReading(Modifier.size(150.dp))
-            Spacer(Modifier.height(12.dp))
+            GaruReading(Modifier.size(D.HeroMascot))
+            Spacer(Modifier.height(D.ControlGap))
             Text("Energimu habis", style = T.H2, textAlign = TextAlign.Center, modifier = Modifier.semantics { heading() })
             Spacer(Modifier.height(8.dp))
             Text(
                 "Ambil hadiah harian, klaim misi, atau isi energi di Toko.",
                 style = T.Body, color = C.TextSecondary, textAlign = TextAlign.Center,
             )
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(D.SectionGap))
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
                 StatItem(NusakaIcons.Energy, "${vm.energy}", description = "${vm.energy} energi")
                 StatItem(NusakaIcons.Gem, "${vm.gems}", description = "${vm.gems} permata")
@@ -71,8 +77,8 @@ internal fun ResultView(vm: LessonViewModel, onContinue: () -> Unit) {
         title = if (r.isPerfect) "Sempurna!" else "Pelajaran selesai!",
         subtitle = "Kamu menyelesaikan \"${vm.title}\".",
         hero = {
-            Box(Modifier.size(230.dp).clip(CircleShape).background(C.PrimarySoft), contentAlignment = Alignment.Center) {
-                GaruAnimated(Modifier.size(190.dp), playOnStart = GaruAction.Happy, tapAction = GaruAction.Happy)
+            Box(Modifier.size(D.HeroMascot + 40.dp).clip(CircleShape).background(C.PrimarySoft), contentAlignment = Alignment.Center) {
+                GaruAnimated(Modifier.size(D.HeroMascot), playOnStart = GaruAction.Happy, tapAction = GaruAction.Happy)
             }
         },
         tiles = {
@@ -87,23 +93,43 @@ internal fun ResultView(vm: LessonViewModel, onContinue: () -> Unit) {
 }
 
 @Composable
-internal fun StreakView(vm: LessonViewModel, onContinue: () -> Unit) {
-    val days = vm.result?.stats?.currentStreak ?: 0
+internal fun StreakView(days: Int, week: List<WeekDay>, onContinue: () -> Unit) {
     Column(
         Modifier.fillMaxSize().background(C.Page).statusBarsPadding().navigationBarsPadding().padding(D.ScreenMargin),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Spacer(Modifier.weight(1f))
-        NIcon(NusakaIcons.Streak, size = 108.dp)
-        Text("$days", style = T.H1.copy(fontSize = 96.sp, lineHeight = 100.sp), color = C.TextPrimary,
-            modifier = Modifier.semantics { contentDescription = "$days hari beruntun" })
+        NIcon(NusakaIcons.Streak, size = D.HeroIcon)
+        Spacer(Modifier.height(D.ControlGap))
+        StreakCount(days)
         Text("hari beruntun", style = T.H3, color = C.TextPrimary)
-        Spacer(Modifier.height(24.dp))
-        if (vm.week.isNotEmpty()) WeeklyStreakCard(vm.week)
-        Spacer(Modifier.height(20.dp))
+        Spacer(Modifier.height(D.SectionGap))
+        if (week.isNotEmpty()) WeeklyStreakCard(week)
+        Spacer(Modifier.height(D.ControlGap))
         Text("Garu bangga! Lanjut lagi besok, ya.", style = T.Body, color = C.TextSecondary, textAlign = TextAlign.Center)
         Spacer(Modifier.weight(1f))
         NusakaButton("Lanjut", onClick = onContinue)
+    }
+}
+
+@Composable
+private fun StreakCount(days: Int) {
+    val reduced = rememberReducedMotion()
+    var shown by remember { mutableIntStateOf(if (reduced) days else (days - 1).coerceAtLeast(0)) }
+    LaunchedEffect(days) {
+        if (!reduced) delay(450)
+        shown = days
+    }
+    AnimatedContent(
+        targetState = shown,
+        transitionSpec = {
+            (slideInVertically(spring(dampingRatio = 0.6f, stiffness = 300f)) { it } + fadeIn(tween(200))) togetherWith
+                (slideOutVertically(tween(200)) { -it } + fadeOut(tween(150)))
+        },
+        label = "streak-count",
+        modifier = Modifier.semantics { contentDescription = "$days hari beruntun" },
+    ) { n ->
+        Text("$n", style = T.H1.copy(fontSize = 96.sp, lineHeight = 100.sp), color = C.TextPrimary)
     }
 }
 
@@ -117,7 +143,7 @@ internal fun UnitDoneView(vm: LessonViewModel, onContinue: () -> Unit) {
     val p = vm.place
     val stats = vm.result?.stats
     val context = LocalContext.current
-    Column(Modifier.fillMaxSize().background(C.Primary).statusBarsPadding().navigationBarsPadding()) {
+    Column(Modifier.fillMaxSize().background(C.Page).statusBarsPadding().navigationBarsPadding()) {
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
             val minH = maxHeight
             Column(
@@ -126,42 +152,41 @@ internal fun UnitDoneView(vm: LessonViewModel, onContinue: () -> Unit) {
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
             ) {
-                GaruWithFlag(Modifier.size(170.dp))
-                Text("UNIT ${p?.unitOrder ?: ""} SELESAI", style = T.CaptionBold, color = C.PrimaryInk)
+                GaruWithFlag(Modifier.size(D.HeroMascot))
+                Spacer(Modifier.height(D.ControlGap))
+                Text("UNIT ${p?.unitOrder ?: ""} SELESAI", style = T.CaptionBold, color = C.SecondaryText)
+                Spacer(Modifier.height(4.dp))
                 Text(p?.unitTitle ?: vm.title, style = T.H2, textAlign = TextAlign.Center, modifier = Modifier.semantics { heading() })
-                Spacer(Modifier.height(6.dp))
-                Text("Kamu menamatkan ${p?.totalInUnit ?: "semua"} pelajaran di unit ini. Hebat!", style = T.Body, color = C.PrimaryInk, textAlign = TextAlign.Center)
-                Spacer(Modifier.height(16.dp))
+                Spacer(Modifier.height(8.dp))
+                Text("Kamu menamatkan ${p?.totalInUnit ?: "semua"} pelajaran di unit ini. Hebat!", style = T.Body, color = C.TextSecondary, textAlign = TextAlign.Center)
+                Spacer(Modifier.height(D.SectionGap))
                 vm.newBadges.forEach { b ->
-                    Column(
-                        Modifier
-                            .fillMaxWidth()
-                            .padding(bottom = 10.dp)
-                            .clip(RoundedCornerShape(D.RadiusLg))
-                            .background(C.Surface)
-                            .padding(14.dp),
-                    ) {
-                        Text("Lencana baru: ${b.name}", style = T.BodyBold)
-                        b.description?.let { Text(it, style = T.Caption, color = C.TextSecondary) }
+                    NusakaCard(Modifier.fillMaxWidth().padding(bottom = 10.dp)) {
+                        Column(Modifier.fillMaxWidth().padding(14.dp)) {
+                            Text("Lencana baru: ${b.name}", style = T.BodyBold)
+                            b.description?.let { Text(it, style = T.Caption, color = C.TextSecondary) }
+                        }
                     }
                 }
                 p?.nextUnitTitle?.let {
-                    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(D.RadiusLg)).background(C.PrimarySoft).padding(14.dp)) {
-                        Text("BERIKUTNYA", style = T.CaptionBold, color = C.SecondaryText)
-                        Text("Unit ${p.unitOrder + 1}: $it", style = T.BodyBold)
+                    NusakaCard(Modifier.fillMaxWidth()) {
+                        Column(Modifier.fillMaxWidth().padding(14.dp)) {
+                            Text("BERIKUTNYA", style = T.CaptionBold, color = C.SecondaryText)
+                            Text("Unit ${p.unitOrder + 1}: $it", style = T.BodyBold)
+                        }
                     }
                 }
             }
         }
         Column(Modifier.padding(D.ScreenMargin), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            NusakaButton(p?.nextUnitTitle?.let { "Lanjut ke Unit ${p.unitOrder + 1}" } ?: "Kembali ke Beranda", onClick = onContinue, style = ButtonStyle.Tertiary)
+            NusakaButton(p?.nextUnitTitle?.let { "Lanjut ke Unit ${p.unitOrder + 1}" } ?: "Kembali ke Beranda", onClick = onContinue)
             NusakaButton("Bagikan pencapaian", onClick = {
                 shareText(context, buildString {
                     append("Aku menamatkan Unit ${p?.unitOrder ?: ""} \"${p?.unitTitle ?: vm.title}\" di Nusaka!")
                     stats?.let { append(" Beruntun ${it.currentStreak} hari dengan ${it.xp} XP.") }
                     append(" Yuk belajar bahasa daerah bareng Garu.")
                 })
-            }, style = ButtonStyle.Outline)
+            }, style = ButtonStyle.Tertiary)
         }
     }
 }

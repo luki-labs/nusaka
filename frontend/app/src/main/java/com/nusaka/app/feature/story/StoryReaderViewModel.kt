@@ -10,12 +10,14 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
 import com.nusaka.app.core.model.NoConnectionException
-import com.nusaka.app.core.system.SpeechPlayer
+import com.nusaka.app.core.model.StreakWeek
+import com.nusaka.app.core.model.WeekDay
 import com.nusaka.app.core.ui.common.UiState
 import com.nusaka.app.feature.profile.UserRepository
 import com.nusaka.app.navigation.AppRoute
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
+import java.time.LocalDate
 import javax.inject.Inject
 
 sealed interface StoryCompletionPhase {
@@ -29,7 +31,6 @@ sealed interface StoryCompletionPhase {
 class StoryReaderViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val repo: StoryRepository,
-    private val speech: SpeechPlayer,
     private val users: UserRepository,
 ) : ViewModel() {
     private val args = savedStateHandle.toRoute<AppRoute.Story>()
@@ -43,6 +44,9 @@ class StoryReaderViewModel @Inject constructor(
 
     var completionPhase by mutableStateOf<StoryCompletionPhase>(StoryCompletionPhase.Reading); private set
     var durationMs by mutableLongStateOf(0L); private set
+    var streakDays by mutableIntStateOf(0); private set
+    var week by mutableStateOf<List<WeekDay>>(emptyList()); private set
+    var showingStreak by mutableStateOf(false); private set
     private var startedAt = 0L
 
     init { load() }
@@ -71,20 +75,22 @@ class StoryReaderViewModel @Inject constructor(
         viewModelScope.launch { repo.saveLastReadPage(storyId, page + 1) }
     }
 
-    fun speakWord(word: String, languageCode: String) = speech.speakWord(word, languageCode)
-
     fun cycleTextSize() { textSize = (textSize + 1) % 3 }
 
     fun finish() {
         if (completionPhase is StoryCompletionPhase.Submitting || completionPhase is StoryCompletionPhase.Done) return
-        speech.stop()
         if (durationMs == 0L && startedAt > 0L) durationMs = System.currentTimeMillis() - startedAt
         completionPhase = StoryCompletionPhase.Submitting
         viewModelScope.launch {
+            val streakBefore = users.getProfile().getOrNull()?.stats?.currentStreak
             repo.completeStory(storyId).fold(
                 onSuccess = {
+                    val streakAfter = users.getProfile().getOrNull()?.stats?.currentStreak
+                    if (streakBefore != null && streakAfter != null && streakAfter > streakBefore) {
+                        streakDays = streakAfter
+                        week = StreakWeek.of(LocalDate.now(), streakAfter, LocalDate.now()).orEmpty()
+                    }
                     completionPhase = StoryCompletionPhase.Done(it)
-                    launch { users.getProfile() }
                 },
                 onFailure = {
                     val message = if (it is NoConnectionException) {
@@ -98,5 +104,5 @@ class StoryReaderViewModel @Inject constructor(
         }
     }
 
-    override fun onCleared() { speech.stop() }
+    fun openStreak() { showingStreak = true }
 }

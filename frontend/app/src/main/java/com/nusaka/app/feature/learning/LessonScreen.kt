@@ -60,7 +60,7 @@ fun LessonScreen(onClose: () -> Unit, onOpenShop: () -> Unit, vm: LessonViewMode
         modifier = Modifier.fillMaxSize().background(C.Page),
     ) { phase ->
         when (phase) {
-            LessonPhase.Loading, LessonPhase.Submitting -> LessonLoading(if (phase == LessonPhase.Submitting) "Menyimpan hasilmu…" else "Garu sedang menyiapkan pelajaranmu…")
+            LessonPhase.Loading, LessonPhase.Submitting -> LoadingBox()
             LessonPhase.Error -> Column(Modifier.fillMaxSize().statusBarsPadding()) {
                 NusakaIconButton(NusakaIcons.Close, "Tutup", onClose, Modifier.padding(start = 8.dp, top = 8.dp))
                 ErrorBox(vm.error ?: "Terjadi kesalahan", onRetry = { vm.retry() })
@@ -68,7 +68,7 @@ fun LessonScreen(onClose: () -> Unit, onOpenShop: () -> Unit, vm: LessonViewMode
             LessonPhase.NoEnergy -> NoEnergyView(vm, onClose, onOpenShop)
             LessonPhase.Playing -> vm.playing?.let { PlayingView(it, vm, onQuit = { confirmQuit = true }) }
             LessonPhase.Result -> ResultView(vm, onContinue = after)
-            LessonPhase.Streak -> StreakView(vm, onContinue = after)
+            LessonPhase.Streak -> StreakView(vm.result?.stats?.currentStreak ?: 0, vm.week, onContinue = after)
             LessonPhase.UnitDone -> UnitDoneView(vm, onContinue = onClose)
         }
     }
@@ -78,8 +78,6 @@ private val Praise = listOf("Mantap!", "Hebat!", "Benar sekali!", "Keren!", "Sip
 
 private fun praise(combo: Int, step: Int) =
     if (combo >= 3) "${Praise[step % Praise.size].dropLast(1)}! $combo benar berturut-turut" else Praise[step % Praise.size]
-
-private fun spokenWord(prompt: String) = Regex("\"([^\"]+)\"").find(prompt)?.groupValues?.get(1)
 
 @Composable
 private fun PlayingView(s: PlayingState, vm: LessonViewModel, onQuit: () -> Unit) {
@@ -125,12 +123,7 @@ private fun PlayingView(s: PlayingState, vm: LessonViewModel, onQuit: () -> Unit
                         Text("KESALAHAN SEBELUMNYA", style = T.CaptionBold, color = C.DangerText)
                     }
                 }
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(state.current.prompt, style = T.H3, modifier = Modifier.weight(1f).semantics { heading() })
-                    spokenWord(state.current.prompt)?.let { w ->
-                        NusakaIconButton(NusakaIcons.Audio, "Dengarkan \"$w\"", { vm.speak(w) }, tint = C.SecondaryText)
-                    }
-                }
+                Text(state.current.prompt, style = T.H3, modifier = Modifier.semantics { heading() })
                 Spacer(Modifier.height(20.dp))
 
                 state.current.sourceText()?.let { source ->
@@ -138,7 +131,6 @@ private fun PlayingView(s: PlayingState, vm: LessonViewModel, onQuit: () -> Unit
                         GaruAnimated(Modifier.size(88.dp), controller = garu, tapAction = GaruAction.Jump)
                         Spacer(Modifier.width(8.dp))
                         SpeechBubble(source, Modifier.weight(1f))
-                        NusakaIconButton(NusakaIcons.Audio, "Dengarkan kalimat", { vm.speak(source) }, tint = C.SecondaryText)
                     }
                     Spacer(Modifier.height(20.dp))
                 }

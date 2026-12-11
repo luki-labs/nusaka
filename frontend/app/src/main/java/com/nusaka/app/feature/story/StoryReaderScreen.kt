@@ -24,7 +24,6 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -32,19 +31,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
@@ -56,6 +50,7 @@ import com.nusaka.app.core.ui.common.*
 import com.nusaka.app.core.ui.theme.NusakaColors as C
 import com.nusaka.app.core.ui.theme.NusakaDimens as D
 import com.nusaka.app.core.ui.theme.NusakaType as T
+import com.nusaka.app.feature.learning.StreakView
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 
@@ -75,8 +70,13 @@ fun StoryReaderScreen(
             ) { phase ->
                 when (phase) {
                     StoryCompletionPhase.Reading -> ReaderContent(s.data, vm, onBack)
-                    StoryCompletionPhase.Submitting -> MascotLoading("Menyimpan hasilmu…")
-                    is StoryCompletionPhase.Done -> StoryCompletionContent(s.data, phase.completion, vm.durationMs, onDone = onBack)
+                    StoryCompletionPhase.Submitting -> LoadingBox()
+                    is StoryCompletionPhase.Done ->
+                        if (vm.showingStreak) StreakView(vm.streakDays, vm.week, onContinue = onBack)
+                        else StoryCompletionContent(
+                            s.data, phase.completion, vm.durationMs,
+                            onDone = { if (vm.streakDays > 0) vm.openStreak() else onBack() },
+                        )
                     is StoryCompletionPhase.Error -> Column(Modifier.fillMaxSize().background(C.Page).statusBarsPadding()) {
                         NusakaIconButton(NusakaIcons.Close, "Tutup cerita", onBack, Modifier.padding(start = 8.dp, top = 8.dp))
                         ErrorBox(phase.message, onRetry = vm::finish)
@@ -84,7 +84,10 @@ fun StoryReaderScreen(
                 }
             }
         }
-        is UiState.Loading -> ReaderSkeleton(onBack)
+        is UiState.Loading -> Column(Modifier.fillMaxSize().background(C.Page).statusBarsPadding()) {
+            NusakaIconButton(NusakaIcons.Close, "Tutup cerita", onBack, Modifier.padding(start = 8.dp, top = 8.dp))
+            LoadingBox(Modifier.weight(1f))
+        }
         else -> Column(Modifier.fillMaxSize().background(C.Page).statusBarsPadding()) {
             NusakaIconButton(NusakaIcons.Close, "Tutup cerita", onBack, Modifier.padding(start = 8.dp, top = 8.dp))
             Box(Modifier.weight(1f)) { StateContent(s, onRetry = { vm.load() }) { } }
@@ -139,9 +142,6 @@ private fun ReaderContent(story: StoryContent, vm: StoryReaderViewModel, onBack:
                 pageOffset = offset,
                 page = story.pages[i],
                 textSize = vm.textSize,
-                languageName = story.languageName,
-                languageCode = story.languageCode,
-                onWord = { vm.speakWord(it, story.languageCode) },
                 coverImageUrl = story.coverImageUrl,
                 index = i,
             )
@@ -185,15 +185,8 @@ private fun StoryPageContent(
     textSize: Int,
     coverImageUrl: String?,
     index: Int,
-    languageName: String,
-    languageCode: String,
-    onWord: (String) -> Unit,
 ) {
     val (size, line) = TextSizes[textSize]
-    var picked by rememberSaveable(page.id) { mutableStateOf<Int?>(null) }
-    val words = remember(page.content) { Regex("""\p{L}+(?:['’-]\p{L}+)*""").findAll(page.content).map { it.range }.toList() }
-    val pickedRange = picked?.let { start -> words.firstOrNull { it.first == start } }
-    val pickedWord = pickedRange?.let { page.content.substring(it) }
 
     Column(
         Modifier.fillMaxSize()
@@ -203,15 +196,6 @@ private fun StoryPageContent(
         if (index == 0) {
             StoryCover(Modifier.fillMaxWidth().aspectRatio(4f / 3f), garuSize = 140.dp, imageUrl = page.imageUrl ?: coverImageUrl)
             Spacer(Modifier.height(16.dp))
-            Row(
-                Modifier.clip(CircleShape).background(C.PrimarySoft).padding(horizontal = 12.dp, vertical = 6.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                NIcon(NusakaIcons.Audio, size = 20.dp, tint = C.SecondaryText)
-                Spacer(Modifier.width(6.dp))
-                Text("Ketuk kata untuk mendengar cara membacanya", style = T.CaptionBold, color = C.SecondaryText)
-            }
-            Spacer(Modifier.height(14.dp))
         } else {
             val pageImageUrl = page.imageUrl
             if (!pageImageUrl.isNullOrBlank()) {
@@ -236,49 +220,15 @@ private fun StoryPageContent(
             Spacer(Modifier.height(10.dp))
         }
         Text(
-            storyText(page.content, words, pickedRange, size * 1.8f) { range ->
-                picked = range.first
-                onWord(page.content.substring(range))
-            },
+            storyText(page.content, size * 1.8f),
             style = T.BodyLarge.copy(fontSize = size, lineHeight = line),
         )
-        pickedWord?.let { w ->
-            Spacer(Modifier.height(20.dp))
-            WordCard(w, languageLabel(languageName, languageCode)) { onWord(w) }
-        }
     }
 }
 
-private fun storyText(
-    text: String, words: List<IntRange>, picked: IntRange?, capSize: TextUnit, onWord: (IntRange) -> Unit,
-): AnnotatedString = buildAnnotatedString {
+private fun storyText(text: String, capSize: TextUnit): AnnotatedString = buildAnnotatedString {
     append(text)
     if (text.isNotEmpty()) addStyle(SpanStyle(fontSize = capSize, fontWeight = FontWeight.Bold, color = C.SecondaryText), 0, 1)
-    val plain = TextLinkStyles(SpanStyle(color = C.TextPrimary))
-    words.forEach { r ->
-        addLink(LinkAnnotation.Clickable("w${r.first}", plain) { onWord(r) }, r.first, r.last + 1)
-    }
-    picked?.let { addStyle(SpanStyle(color = C.SecondaryText, fontWeight = FontWeight.Bold, textDecoration = TextDecoration.Underline), it.first, it.last + 1) }
-}
-
-@Composable
-private fun WordCard(word: String, language: String, onPlay: () -> Unit) {
-    Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(D.RadiusLg)).background(C.PrimarySoft)
-            .padding(start = 16.dp, end = 8.dp, top = 10.dp, bottom = 10.dp)
-            .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(Modifier.weight(1f)) {
-            Text(word, style = T.H3, color = C.TextPrimary)
-            Text("Cara baca dalam $language", style = T.Caption, color = C.SecondaryText)
-        }
-        Box(
-            Modifier.size(52.dp).clip(CircleShape).background(C.Primary)
-                .clickable(role = Role.Button, onClickLabel = "Dengar lagi", onClick = onPlay),
-            contentAlignment = Alignment.Center,
-        ) { NIcon(NusakaIcons.Audio, size = 28.dp, tint = C.TextPrimary, contentDescription = "Dengar \"$word\" lagi") }
-    }
 }
 
 @Composable
@@ -293,7 +243,7 @@ private fun StoryCompletionContent(
         subtitle = "Kamu menyelesaikan \"${story.title}\".",
         hero = {
             Box(contentAlignment = Alignment.BottomEnd) {
-                StoryCover(Modifier.width(176.dp).aspectRatio(0.78f), garuSize = 140.dp, imageUrl = story.coverImageUrl)
+                StoryCover(Modifier.width(D.HeroMascot).aspectRatio(0.78f), garuSize = D.HeroMascot, imageUrl = story.coverImageUrl)
                 Box(
                     Modifier.offset(x = 12.dp, y = 12.dp).size(48.dp).clip(CircleShape).background(C.SuccessStrong)
                         .border(4.dp, C.Page, CircleShape),
@@ -310,32 +260,4 @@ private fun StoryCompletionContent(
         streakDays = completion.currentStreak,
         onContinue = onDone,
     )
-}
-
-@Composable
-private fun ReaderSkeleton(onBack: () -> Unit) {
-    Column(Modifier.fillMaxSize().background(C.Page).statusBarsPadding().navigationBarsPadding()) {
-        Row(Modifier.fillMaxWidth().padding(start = 8.dp, end = 16.dp, top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            NusakaIconButton(NusakaIcons.Close, "Tutup cerita", onBack)
-            Spacer(Modifier.width(4.dp))
-            Column(Modifier.weight(1f).shimmer(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                SkeletonBlock(Modifier.fillMaxWidth(0.5f).height(18.dp))
-                SkeletonBlock(Modifier.fillMaxWidth(0.7f).height(12.dp))
-            }
-        }
-        Column(
-            Modifier.weight(1f).fillMaxWidth().shimmer().padding(horizontal = D.ScreenMargin, vertical = 16.dp)
-                .semantics { contentDescription = "Memuat cerita" },
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { repeat(4) { SkeletonBlock(Modifier.weight(1f).height(6.dp), CircleShape) } }
-            SkeletonBlock(Modifier.fillMaxWidth().aspectRatio(4f / 3f), RoundedCornerShape(D.RadiusLg))
-            Spacer(Modifier.height(8.dp))
-            listOf(1f, 0.95f, 1f, 0.6f).forEach { SkeletonBlock(Modifier.fillMaxWidth(it).height(18.dp)) }
-        }
-        Row(Modifier.fillMaxWidth().shimmer().padding(D.ScreenMargin), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            SkeletonBlock(Modifier.size(width = 60.dp, height = 54.dp), RoundedCornerShape(D.RadiusMd))
-            SkeletonBlock(Modifier.weight(1f).height(54.dp), RoundedCornerShape(D.RadiusMd))
-        }
-    }
 }
